@@ -1,4 +1,4 @@
-/* Ядро: ҳолат, қоидалар, иконкалар, компонентлар. Сервер йўқ, ҳаммаси браузерда. */
+/* Ядро: ҳолат, қоидалар, иконкалар, компонентлар. Сервер йўқ, ҳаммаси қурилмада. */
 const P = {
   home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', heart:'M12 20S3 14.5 3 8.7A4.7 4.7 0 0 1 12 6.6 4.7 4.7 0 0 1 21 8.7C21 14.5 12 20 12 20z',
   food:'M5 3v6a2.5 2.5 0 0 0 5 0V3M7.500 3v18M19 21V3c-3 1-4.500 4-4.500 8v3H19', pulse:'M2 12h5l3-8 4 16 3-8h5', user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
@@ -20,8 +20,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
 
 /* ---- бошланғич ҳолат: Figma'даги намунавий шахс ---- */
-const TODAY='2026-12-23', DAY=864e5, dt=s=>new Date(s+'T00:00:00Z').getTime();
+const localDay=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let TODAY=localDay(); const DAY=864e5, dt=s=>new Date(s+'T00:00:00Z').getTime();
 const dshift=(d,n)=>new Date(dt(d)+n*DAY).toISOString().slice(0,10);
+/* ҳафта куни: 0 = душанба */
+const wd=(d=TODAY)=>(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;
+const ddot=d=>d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
 function seed(){
   let n=1; const M=[]; const add=(type,d,tm,v,v2,ctx)=>M.push({id:n++,type,d,tm,v,v2:v2??null,ctx:ctx||null});
   const g=[5.7,5.4,5.9,5.5,5.6,5.3,5.4], hi=[125,119,127,124,120,121,122], lo=[82,77,83,80,79,79,78], w=[70,70.2,70.1,70.4,70.1,70,70];
@@ -30,22 +34,39 @@ function seed(){
   [71.2,71,70.9,71.1,70.8,70.6].forEach((v,i)=>add('weight',dshift(TODAY,-85+i*9),'07:40',v));
   [126,128,124,127,125].forEach((v,i)=>add('bp',dshift(TODAY,-84+i*11),'08:30',v,[82,84,80,83,81][i]));
   for(let i=0;i<7;i++){const d=dshift(TODAY,i-6); add('weight',d,'07:40',w[i]); add('glucose',d,i==5?'08:10':'08:20',g[i],null,'fasting'); add('bp',d,i==5?'08:35':'08:30',hi[i],lo[i]);}
-  return {v:5,lang:'cy',onboard:false,profile:{name:'Дилором Каримова',year:1981,sex:'Аёл',region:'Андижон / Балиқчи',mahalla:'Чинобод',h:165,w:70,waist:82,diab:'Билмайман',fbp:'Йўқ',preg:false,limit:null},
+  return {v:5,day:TODAY,demo:true,man:0,lang:'cy',onboard:false,profile:{name:'Дилором Каримова',year:1981,sex:'Аёл',region:'Андижон / Балиқчи',mahalla:'Чинобод',h:165,w:70,waist:82,diab:'Билмайман',fbp:'Йўқ',preg:false,limit:null},
+    walk:{s:0,sec:0,kc:0},hist:Object.fromEntries([2600,4300,3200,4600,3900,5200].map((s,i)=>[dshift(TODAY,i-6),{s,w:{s:0,sec:0,kc:0}}])),
     water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},
-    habit:0,week:[1,1,1,0,0,0,0],metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
+    habit:0,week:Array.from({length:7},(_,i)=>+(i<=wd())),metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
     garden:['sabzi','karam','pomidor','ismaloq','kashnich'],meals:[{slot:0,name:'Тухум ва сабзавот',unit:'',kcal:null},{slot:1,name:'Палов',unit:'1 ликопча',kcal:650}],
     plan:[['Сабзавотли димлама','Мошли таом ва салат','Қайнатма шўрва','Ловия ва сабзавотлар','Томорқа салати'],['Мош шўрва','Карам димлама','Ошқовоқ шўрва','Енгил мошкичири','Лавлаги ва сабзи салати']],saved:[],
     shop:[['Карам',1],['Сабзи',1],['Мош',0],['Ловия',0],['Тухум',0],['Кўкатлар',0]],
     fam:[{n:'Муаззам опа',r:'Она',s:'Улашиш фаол • 2 тур маълумот',c:[1,1,0,0]},{n:'Азизбек',full:'Азизбек Каримов',r:'Фарзанд',s:'Огоҳлантиришга розилик',c:[1,1,0,0]}],
     meds:[{n:'Шифокор белгилаган дори',t:'08:00',note:'Намуна эслатма',done:false}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal']],
-    alerts:[0,0,0,0],clinic:{n:'Оилавий поликлиника',t:''},share:{on:true,h:24,d:'23.12.2026'},dev:[],a11y:{z:1,hc:false,voice:false,calm:false},
-    offline:false,queue:[['Сув қайди','10:30'],['Глюкоза ўлчови','08:20'],['Овқат кундалиги','12:20']],chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
+    goal:{k:'active',steps:6000,min:10},
+    ex:[[-6,300],[-4,420],[-3,300],[-1,600],[0,300]].map(([k,sec])=>({d:dshift(TODAY,k),sec,tm:'17:05',demo:1})),salt:false,seen:[],clinic:{n:'Оилавий поликлиника',t:''},a11y:{z:1,hc:false,voice:false,calm:false},
+    chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
 }
+/* APK бўш ҳолатдан бошланади: намуна шахс ва ўлчовлар фақат веб макетда */
+function blank(){const z={s:0,sec:0,kc:0},d='Билмайман';return{...seed(),demo:false,metrics:[],nid:1,steps:0,walk:z,hist:{},ex:[],water:[],veg:false,hyg:[0,0,0,0],week:[0,0,0,0,0,0,0],sleep:{bed:'22:30',wake:'06:30',done:false},
+  profile:{name:'',year:'',sex:'Аёл',region:'',mahalla:'',h:null,w:null,waist:null,diab:d,fbp:d,preg:false,limit:null},sym:{dry:d,thirst:d,tired:d,head:d,sleepy:d},surveys:0,docs:[],garden:[],meals:[],shop:[],fam:[],meds:[],chat:[],
+  rem:seed().rem.map((r,i)=>[r[0],r[1],i===3?1:0,r[3]])}}
+const fresh=()=>APP?blank():seed();
 const KEY='soglom-maket-5'; let S;
-try{S=JSON.parse(localStorage.getItem(KEY));}catch{} if(!S||S.v!==5)S=seed();
+try{S=JSON.parse(localStorage.getItem(KEY));}catch{} S=S&&S.v===5?{...fresh(),day:'2026-12-23',...S}:fresh();
+if(!APP)S.fam=S.fam.map(f=>f.wait?{...f,wait:0}:f);
+/* янги кун: кечаги қадамлар тарихга ўтади, кунлик белгилар тозаланади */
+function roll(){const d=localDay();TODAY=d;if(S.day===d)return false;
+  S.hist[S.day]={s:S.steps,w:S.walk,x:S.extra||0,e:eaten()};S.extra=0;const ks=Object.keys(S.hist).sort();while(ks.length>90)delete S.hist[ks.shift()];
+  if(dshift(d,-wd(d))!==dshift(S.day,-wd(S.day)))S.week=[0,0,0,0,0,0,0];
+  const h=S.hist[d];delete S.hist[d];S.day=d;S.steps=h?h.s:0;S.walk=h?h.w:{s:0,sec:0,kc:0};S.man=0;S.water=[];S.veg=false;S.hyg=[0,0,0,0];S.sleep.done=false;S.meals=[];S.salt=false;S.meds.forEach(m=>m.done=false);return true}
+/* биринчи ҳақиқий ўлчовда намуна қадам ва машқлар олиб ташланади */
+function real(){if(!S.demo)return;S.demo=false;S.hist={};S.ex=S.ex.filter(e=>!e.demo);if(!S.man)S.steps=0;S.week[wd()]=0}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* қадам ўлчагич ҳолати */
+const PD={on:false,ok:false,cad:0};
 /* экранлар орасидаги вақтинчалик танловлар */
-const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'palov',lesson:0,member:0,rec:null,q:'',wk:0,month:12,find:'',device:0,edit:0,more:false,last:null};
+const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'palov',scan:null,busy:0,scanErr:'',lesson:0,member:0,rec:null,q:'',wk:0,month:+TODAY.slice(5,7),find:'',device:0,edit:0,more:false,last:null};
 
 /* ---- ҳисоб-китоб (PROMPT.md 5-бўлим, shared/medical_rules) ---- */
 const OPS={lt:(a,b)=>a<b,gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lte:(a,b)=>a<=b};
@@ -63,7 +84,7 @@ function mealEq(kcal,k){const c=kcal*k;return{kcal:Math.round(c),steps:Math.roun
 function sleepDur(a,b){const m=t=>{const[h,i]=t.split(':');return h*60+ +i};let d=m(b)-m(a);if(d<=0)d+=1440;return[Math.floor(d/60),d%60];}
 function surveyStatus(){const y=S.sym,R=RULES.survey,a=[y.dry,y.sleepy,y.tired,y.thirst,y.head,S.profile.diab,S.profile.fbp];
   if(a.filter(x=>x==='Билмайман').length>=R.unknown_limit)return'gray';
-  let s=[y.dry,y.sleepy,y.tired,y.thirst,y.head].filter(x=>x==='Ҳа').length; if(2026-S.profile.year>=R.age.from)s+=R.age.points;
+  let s=[y.dry,y.sleepy,y.tired,y.thirst,y.head].filter(x=>x==='Ҳа').length; if(YR()-S.profile.year>=R.age.from)s+=R.age.points;
   const b=bmiVal(S.profile.h,S.profile.w); if(!S.profile.preg)s+=(R.bmi.find(x=>b>=+x.from)||{points:0}).points;
   if(S.profile.diab==='Ҳа')s+=R.family_diabetes_points; if(S.profile.fbp==='Ҳа')s+=R.family_hypertension_points;
   return s>=R.red_from?'red':s>=R.yellow_from?'yellow':'green';}
@@ -71,18 +92,45 @@ const of=t=>S.metrics.filter(m=>m.type===t).sort((a,b)=>(a.d+a.tm).localeCompare
 const last=t=>of(t).at(-1);
 const within=(t,n)=>of(t).filter(m=>dt(TODAY)-dt(m.d)<n*DAY);
 const MON=['янв.','фев.','мар.','апр.','май','июн.','июл.','авг.','сен.','окт.','ноя.','дек.'];
-const dshort=d=>+d.slice(8)+' '+MON[+d.slice(5,7)-1], ddot=d=>d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
+const dshort=d=>+d.slice(8)+' '+MON[+d.slice(5,7)-1];
 const UNIT={glucose:'ммоль/л',bp:'мм сим. уст.',weight:'кг',waist:'см'}, MI={glucose:'glu',bp:'bp',weight:'scale',waist:'scale'};
 const mval=m=>m.type==='bp'?`${m.v}/${m.v2}`:m.type==='waist'?String(m.v):m.v.toFixed(1);
+roll();
 const mstat=m=>!m?{status:'gray',msg:RULES.messages.insufficient_data}:m.type==='weight'?evalBmi(S.profile.h,m.v):m.type==='waist'?evalWaist(m.v):evalMetric(m.type,m.ctx,m.v,m.v2);
-const evalBmi=(h,w)=>S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('bmi',null,bmiVal(h,w));
-const evalWaist=v=>S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('waist',sexKey(),v);
-const doneSteps=()=>[S.water.length>=goal(),S.veg,S.steps>=6000||!!S.week[2],S.hyg.every(Boolean)];
+const evalBmi=(h,w)=>!(h>0&&w>0)?{status:'gray',msg:RULES.messages.insufficient_data}:S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('bmi',null,bmiVal(h,w));
+const evalWaist=v=>!(v>0)?{status:'gray',msg:RULES.messages.insufficient_data}:S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('waist',sexKey(),v);
+const doneSteps=()=>[S.water.length>=goal(),S.veg,S.steps>=S.goal.steps||!!S.week[wd()],S.hyg.every(Boolean)];
 
 /* ---- компонентлар ---- */
 const act=(o)=>(o.go?` data-go="${o.go}"`:'')+(o.act?` data-act="${o.act}"`:'')+(o.arg!=null?` data-arg="${esc(o.arg)}"`:'');
 const STN={green:'Меъёр',yellow:'Эътибор',red:'Хавф сигнали',gray:'Маълумот етарли эмас'}, STI={green:'check',yellow:'alert',red:'alert',gray:'shield'};
 const chip=s=>`<span class="chip ${s}">${ic(STI[s],14)}${STN[s]}</span>`;
+/* светофор: фақат мос чироқ ёнади */
+const LAMP=[['green','Меъёр'],['yellow','Эътибор'],['red','Хавф']];
+const lamps=s=>`<div class="lamps" role="img" aria-label="Ҳолат: ${(LAMP.find(l=>l[0]===s)||[0,'Маълумот етарли эмас'])[1]}">${LAMP.map(([c,t])=>`<span class="lamp ${c} ${c===s?'on':''}"><i></i>${t}</span>`).join('')}</div>`;
+/* умумий ҳолат: охирги ўлчовлар ичидаги энг оғири */
+function overall(){const g=last('glucose'),b=last('bp'),w=last('waist'),l=[];
+  if(g)l.push({n:'Глюкоза',e:mstat(g),m:g});if(b)l.push({n:'Қон босими',e:mstat(b),m:b});
+  if(S.profile.h&&S.profile.w)l.push({n:'ТВИ',e:evalBmi(S.profile.h,S.profile.w)});if(w||S.profile.waist)l.push({n:'Бел айланаси',e:evalWaist(w?w.v:S.profile.waist)});
+  const s=['red','yellow','green'].find(c=>l.some(x=>x.e.status===c))||'gray';return{s,l:l.filter(x=>x.e.status===s).sort((a,b)=>!!b.e.urgent-!!a.e.urgent)}}
+/* фаоллик. ккал/дақ = MET × 3.5 × вазн / 200. Машқ 2.5 MET (2024 Adult Compendium, 02140).
+   Сенсор қадамлари ўлчанган суръат ва вақтдан, қўлда ёзилгани 100 қадам/дақ (3 MET) деб ҳисобланади */
+const kpm=met=>met*3.5*(S.profile.w||70)/200, KMIN=()=>kpm(2.5);
+const stepK=n=>n/100*kpm(walkMET(100));
+const walkK=(n,w)=>!w||!w.s?stepK(n):n<w.s?w.kc*n/w.s:w.kc+stepK(n-w.s);
+const burn=(steps,sec,w)=>Math.round(walkK(steps,w)+sec/60*KMIN());
+const kmOf=steps=>(steps*(S.profile.h||165)*.415/100000).toFixed(2).replace('.',',');
+const dur=s=>s<60?`${s} сония`:s%60?`${Math.floor(s/60)} дақ ${s%60} сония`:`${s/60} дақиқа`;
+const exSec=d=>S.ex.filter(e=>e.d===d).reduce((a,e)=>a+e.sec,0);
+const dayScore=(steps,sec,kc)=>{const G=S.goal,p=[steps/G.steps,sec/60/G.min,kc/burn(G.steps,G.min*60)];return Math.round(p.reduce((a,x)=>a+Math.min(1,x),0)/3*100)};
+const days=()=>Array.from({length:7},(_,i)=>{const d=dshift(TODAY,i-6),now=i===6,h=now?{s:S.steps,w:S.walk}:S.hist[d]||{s:0},sec=exSec(d),kcal=burn(h.s,sec,h.w);return{d,steps:h.s,sec,kcal,p:dayScore(h.s,sec,kcal),now}});
+const MONF=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const todayL=()=>`Бугун, ${+TODAY.slice(8)} ${MONF[+TODAY.slice(5,7)-1]}`;
+/* реал вақтда янгиланадиган қийматлар: draw() кутмасдан paint() ёзади */
+const LIVE={steps:()=>num(S.steps),kcal:()=>'~'+num(burn(S.steps,exSec(TODAY),S.walk)),km:()=>'~'+kmOf(S.steps),eat:()=>'~'+num(eaten()),min:()=>String(Math.floor(S.walk.sec/60)),cad:()=>PD.on&&PD.cad?String(Math.round(PD.cad)):'—'};
+const lv=(k,c='')=>`<b class="notr ${c}" data-live="${k}">${LIVE[k]()}</b>`;
+const src=()=>S.walk.s?'Қадам • телефон сенсори':S.man?'Қадам • қўлда киритилган':S.demo?'Қадамлар • намуна':'Ҳали қадам саналмаган';
+const stars=p=>{const n=p?Math.max(1,Math.round(p/20)):0;return`<span class="stars" role="img" aria-label="${n} / 5">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`};
 const row=o=>`<button class="row"${act(o)}${o.pressed!=null?` aria-pressed="${!!o.pressed}"`:''}>${o.i?`<span class="ib ${o.tone||''}">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b>${o.s!=null?`<small>${o.s}</small>`:''}${o.x||''}</span>${o.ok?ic('check',21,'ok'):ic('next',21)}</button>`;
 const tgl=o=>`<button class="row" role="switch" aria-checked="${!!o.on}"${act(o)}>${o.i?`<span class="ib">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b><small>${o.s||''}</small></span><span class="tgl"></span></button>`;
 const btn=(t,o={})=>`<button class="btn ${o.k||'p'} ${o.c||''}"${act(o)}${o.dis?' disabled':''}>${o.i?ic(o.i,21):''}${t}</button>`;

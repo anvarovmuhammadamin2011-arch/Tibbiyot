@@ -54,3 +54,19 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Admin (8) va shifokor (2) ekranlari egasining so'rovi bilan olib tashlandi.
 - Telefon va SMS bilan kirish olib tashlandi (egasining so'rovi): ilova faqat bitta foydalanuvchi qurilmasida ishlatiladi. `login` va `otp` ekranlari, «Chiqish» tugmasi yo'q. Haqiqiy ilovada ma'lumotni qurilmada himoyalash (telefon qulfi yoki PIN) alohida hal qilinadi.
 - Ruscha matnni loyiha jamoasi tarjima qilgan qoralama. Tibbiy xabarlarni ruscha biladigan shifokor ko'rib chiqishi kerak.
+- Umumiy holat chirog'i: oxirgi glyukoza, bosim, TVI va bel ichidagi eng og'iri. Chegaralar `shared/medical_rules` dan, yangi chegara qo'shilmadi.
+- Qadam telefon akselerometridan sanaladi (`maket/src/pedo.js`, sinov: `node maket/src/pedo.test.mjs`). Signal saqlanmaydi va yuborilmaydi. 8 ta tartibli qadamdan keyin sanay boshlaydi, shunda tasodifiy silkinish qo'shilmaydi.
+- Kaloriya taxminiy: MET x 3.5 x vazn / 200 (daqiqasiga). Yurish suratidan MET: 100 qadam/daq = 3, 130 = 6 (CADENCE-Adults tadqiqotlari), oraliq chiziqli, 60 dan past = 2, 6 dan oshirilmaydi (yugurish kam hisoblanadi). Qo'lda yozilgan qadam 100 qadam/daq deb olinadi. Mashq 2.5 MET (2024 Adult Compendium, 02140). Masofa: bo'y x 0.415. Ovqat ekranidagi «20 qadam = 1 kkal» (PROMPT) o'zgarmadi, shuning uchun ikki hisob farq qiladi. Formulalarni mutaxassis ko'rib chiqishi kerak.
+- Birinchi haqiqiy o'lchovda namunaviy qadam va mashqlar o'chadi. Sana haqiqiy: yangi kunda qadam tarixga o'tadi, kunlik belgilar noldan boshlanadi.
+- Brauzer sensorni ekran yoniq va sahifa ochiq paytda beradi. Kun bo'yi fonda sanash uchun telefonga o'rnatiladigan ilova kerak.
+- Reyting foydalanuvchining o'z kunlarini solishtiradi (qadam, mashq, kaloriya maqsadga nisbatan). Server yo'q, boshqa odamlar bilan solishtirilmaydi. Tibbiy natija va vaznga ball berilmaydi.
+
+## Telefon ilovasi qarorlari (2026-12-25)
+- APK maket sahifasini WebView'da ochadi, telefon imkoniyatlari `MainActivity.Bridge` orqali beriladi. Sabab: kompyuterda Flutter va Gradle yo'q, diskda joy kam, ekranlar esa tayyor. `maket/src/native.js` bitta kod bilan APK va brauzerda ishlaydi.
+- WebView faqat ilova ichidagi `index.html` ni yuklaydi, boshqa har qanday so'rov to'siladi. Internetga faqat Java qismi, faqat Gemini manziliga chiqadi.
+- Taom kaloriyasi uchun Google Gemini (egasining tanlovi). Kalitni foydalanuvchi kiritadi, u Android Keystore bilan shifrlanadi, kodda va git'da yo'q, JavaScript uni o'qiy olmaydi. Rasm yuborishdan oldin bir marta rozilik so'raladi. Rasm 1024 px gacha kichraytiriladi, joylashuv ma'lumoti (EXIF) tushib qoladi.
+- AI javobi taxminiy: gramm va kaloriya chegaradan chiqsa olinmaydi, grammni foydalanuvchi tuzatadi. Homiladorlikda kaloriya ko'rsatilmaydi va saqlanmaydi.
+- Server yo'q, shuning uchun yaqinlarga xabarni foydalanuvchi SMS yoki boshqa ilova orqali o'zi yuboradi. Qizil signal xabarida o'lchov qiymati yo'q. 103 ga avtomatik qo'ng'iroq qilinmaydi, raqam terilgan holda ochiladi.
+- Shifokor havolasi (`share`, `shared`) va oflayn rejim ekranlari olib tashlandi: serversiz ma'nosi yo'q.
+- Qadamni telefonning tizim sensori (`TYPE_STEP_COUNTER`) sanaydi, doimiy bildirishnoma bilan. Sanash o'chiq vaqtdagi qadam qo'shilmaydi.
+- Imzo kaliti `android/keys/` da. Yo'qolsa, o'rnatilgan ilovani yangilab bo'lmaydi, o'chirib qayta o'rnatish kerak, bunda ma'lumot o'chadi.

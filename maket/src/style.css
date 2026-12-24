@@ -71,6 +71,18 @@ button.row:hover,.card.tap:hover{border-color:#A9CDB9}
 .met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .met button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:left}
 .met .h{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;color:#476157;line-height:1.15}.met .ib{width:34px;height:34px;border-radius:10px}
+.met button{display:flex;flex-direction:column;align-items:flex-start}
+.lamps{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;font-weight:600;color:#6b8077}
+.lamp i{display:block;width:30px;height:30px;border-radius:50%;margin-bottom:9px;opacity:.2;border:2px solid #0003}
+.lamp.green i,.dot.green{background:#1FA863;--g:#1fa86399}.lamp.yellow i,.dot.yellow{background:#F2A900;--g:#f2a900a6}.lamp.red i,.dot.red{background:#E3263A;--g:#e3263aa6}.dot.gray{background:#8b9a92;--g:transparent}
+.lamp.on{color:var(--ink);font-weight:700}.lamp.on i{opacity:1;border-color:#fff;box-shadow:0 0 0 2px var(--g),0 0 18px 5px var(--g);animation:lamp 1.8s ease-in-out infinite}
+@keyframes lamp{50%{box-shadow:0 0 0 2px var(--g),0 0 7px 1px var(--g);filter:brightness(.9)}}
+@media(prefers-reduced-motion:reduce){.lamp.on i{animation:none}}
+.dot.lit{box-shadow:0 0 7px 2px var(--g);margin:0 3px 0 2px}
+.why{font-size:15px;font-weight:600;margin:13px 0 2px;line-height:1.35}.lnk{display:block;min-height:44px;color:var(--p);font-weight:700;font-size:14px;text-align:left}.lnk+.lnk{margin-top:-8px}
+.stars{color:#F2A900;letter-spacing:1px;font-size:17px;position:relative}.stars i{font-style:normal;color:#c9d4cd}.hero .stars i{color:#3C7F62}
+.res svg{display:block;margin:0 auto}.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.res .card{padding:13px 8px;text-align:center;color:var(--p)}.res b{display:block;font-size:21px;color:var(--ink);letter-spacing:-.4px;margin:5px 0 1px}.res small{font-size:12.5px;color:var(--mut);line-height:1.2;display:block}
+.rank{padding:4px 12px}.rank>div{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.rank>div:first-child{border:0}.rank em{font-style:normal;font-weight:700;color:var(--mut)}.rank small{display:block;font-size:13px;color:var(--mut)}.rank .now{background:var(--soft);margin:0 -12px;padding:9px 12px;border-radius:12px}.rank .now em{color:var(--p)}
 .met strong{display:block;font-size:25px;letter-spacing:-.5px;margin-top:7px;line-height:1.15}.met small{font-size:13px;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .big{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1}
@@ -130,3 +142,18 @@ input[type=range]{width:100%;accent-color:var(--p);height:44px}
 }
 @media print{body{overflow:visible;background:#fff}#app>*{display:none!important}#print{display:block!important;padding:20px}}
 #print{display:none}
+
+.chat .inp{min-width:0}.chips[style*=wrap] button{flex:1 0 auto}
+/* камера, сурат, AI натижаси */
+.cam{overflow:hidden}.cam video{display:none;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}.cam.live video{display:block}.cam.live .cph{display:none}.cam .cph{display:grid;place-items:center;gap:12px;min-height:200px}.cam .cph svg{margin:0 auto}.cam .cap{display:block;margin-top:14px}
+.shot{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:14px}
+.itm{display:flex;align-items:center;gap:8px;padding:11px 8px 11px 14px}.itm .tx{flex:1}.itm b{display:block;font-size:16px;line-height:1.25}.itm small{color:var(--mut);font-size:14px}.itm .inp{width:74px;text-align:right;padding:0 10px}
+button.mic{display:grid;margin:0 auto;width:auto}
+/* APK: стенд ва намуна ҳолат қатори йўқ */
+@media screen{.app #side,.app .stat{display:none}.app .tabs:after{display:none}.app .tabs{height:70px}.app #app{display:block}.app #frame{inset:0;margin:0;width:100%;height:100%;border-radius:0;padding:0;transform:none!important;box-shadow:none;background:var(--bg)}.app #scr{border-radius:0;max-width:640px;margin:0 auto;padding-top:8px}}
+/* қадам ўлчагич */
+.big b[data-live]{font-weight:inherit}.cadn{font-size:30px;letter-spacing:-.5px}
+.rec{width:9px;height:9px;border-radius:50%;background:#E3263A;animation:rec 1.2s ease-in-out infinite}@keyframes rec{50%{opacity:.25}}
+#pock{position:fixed;inset:0;z-index:99;background:#000;color:#9fb8ac;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pock small{font-size:18px}#pock b{font-size:76px;letter-spacing:-2px;color:#cfe3d8}#pock button{margin-top:56px;min-height:60px;padding:0 30px;border-radius:99px;border:2px solid #3c5a4d;font-size:17px;font-weight:600;transition:background 1.2s linear}#pock .dn{background:#176B4B;color:#fff}
+@media(prefers-reduced-motion:reduce){.rec{animation:none}}

@@ -1,4 +1,4 @@
-# Holat (2026-12-24)
+# Holat (2026-12-25)
 
 | Bosqich | Backend | Web | Mobil |
 |---|---|---|---|
@@ -47,8 +47,18 @@ Hech bir bosqich PROMPT mezoni bo'yicha to'liq yopilmagan, chunki har birida mob
 
 ## 2026-12-24: maket (hozirgi yo'nalish)
 Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va shifokor paneli kerak emas.
-- Tayyor: `maket/index.html`, 77 mobil ekran, uch til (kirill, lotin, rus), ikki marta bosib ochiladi. Manba `maket/src/`, ruscha lug'at `maket/src/ru.js`, yig'ish: `node maket/build.mjs`.
+- Tayyor: `maket/index.html`, 78 ro'yxatdagi mobil ekran, uch til (kirill, lotin, rus), ikki marta bosib ochiladi. Manba `maket/src/`, ruscha lug'at `maket/src/ru.js`, yig'ish: `node maket/build.mjs`.
 - Tekshirildi: har ekrandagi tugmalar bosib chiqildi (983 bosish, JS xatosi yo'q), hisob-kitob `shared/test_vectors` bilan mos, lotin yozuvi va 140% shrift barcha ekranda.
-- Qo'shilmagan: haqiqiy kamera, mikrofon, SMS, qo'ng'iroq, Bluetooth.
+- Qo'shilmagan: Bluetooth qurilmalar.
 - Backend, web va Flutter to'xtatilgan.
+- Qo'shildi: holat chirog'i o'lchovga qarab o'zi yonadi; `goal`, `goaledit`, `dayresult` ekranlari (maqsad va kunlik ishlar, kkal, mashq, km, haftalik reyting).
+- Qadam o'lchagich haqiqiy: `steps` ekrani telefon sensoridan sanaydi, kaloriya, km va vaqt shu o'lchovdan. Sun'iy signal bilan sinalgan, haqiqiy telefonda yurib hali tekshirilmagan.
+- Qurilma ulash yashirildi (`devices`, `deviceconnect` ro'yxatda yo'q): turlari o'rganilgach qaytariladi.
 - Vercel: https://tibbiyot-eta.vercel.app (`tibbiyot` loyihasi, GitHub `main` ga ulangan). Faqat `maket/index.html` joylanadi. Yangilash: `node maket/build.mjs`, commit, push.
+
+## 2026-12-25: telefon ilovasi (APK)
+- `node android/build.mjs` maketni yig'adi, qadam hisobini sinaydi va imzolangan `soglom-hayot-1.0.apk` chiqaradi. Gradle va Flutter kerak emas. APK va `android/keys/` git'ga tushmaydi.
+- Ilova bo'sh boshlanadi, namuna odam faqat veb maketda. Haqiqiy ishlaydigan qismlar: fonda qadam sanash, kamera va galereya, Gemini bilan taom kaloriyasi, bildirishnomali eslatmalar, qo'ng'iroq, SMS, ulashish, PDF, ovozni matnga aylantirish, hujjat rasmlari.
+- Tekshirildi: APK imzosi va tuzilishi; `android/test/` dagi soxta telefon muhitida har bir ekran va tugma uch tilda, bo'sh va to'la ma'lumot bilan, 140% shriftda.
+- Tekshirilmagan: haqiqiy telefonda o'rnatish va ishlatish; Gemini'dan haqiqiy kalit bilan javob (soxta javob va xato kodlari sinalgan).
+- Egasidan kerak: Gemini kaliti (ilovaning sozlamalarida kiritiladi), `android/keys/` papkasining zaxira nusxasi.

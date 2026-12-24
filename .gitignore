@@ -11,3 +11,8 @@ node_modules/
 dist/
 backend/.pgdata/
 .vercel/
+
+# Android
+android/build/
+android/keys/
+*.apk

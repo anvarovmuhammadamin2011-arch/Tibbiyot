@@ -1,0 +1,146 @@
+package uz.soglom.hayot;
+
+import android.Manifest;
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.*;
+import android.print.PrintManager;
+import android.provider.Settings;
+import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
+import android.webkit.*;
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.concurrent.*;
+import org.json.*;
+
+/** Саҳифа (assets/index.html) ва телефон имкониятлари орасидаги кўприк. */
+public class MainActivity extends Activity {
+  static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
+  static final int R_STEP = 1, R_NOTE = 2, R_CAM = 3, A_FILE = 10, A_VOICE = 11;
+  private WebView web; private TextToSpeech tts; private volatile boolean ttsOk;
+  private ValueCallback<Uri[]> file; private PermissionRequest camera;
+  private final ExecutorService io = Executors.newSingleThreadExecutor();
+
+  @Override protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    web = new WebView(this); web.setBackgroundColor(Color.rgb(245, 247, 242));
+    WebSettings s = web.getSettings();
+    s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
+    s.setMediaPlaybackRequiresUserGesture(false); s.setTextZoom(100); s.setGeolocationEnabled(false);
+    web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+    web.addJavascriptInterface(new Bridge(), "Native");
+    web.setWebViewClient(new WebViewClient() {
+      /* саҳифа фақат ўз файлини юклайди, бошқа ҳеч қандай манзилга сўров кетмайди */
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+        Uri u = r.getUrl(); String sc = String.valueOf(u.getScheme());
+        if (sc.equals("data") || sc.equals("blob")) return null;
+        if (HOST.equals(u.getHost()) && "/index.html".equals(u.getPath())) try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); } catch (IOException e) { /* пастда 404 */ }
+        return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
+      }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
+    });
+    web.setWebChromeClient(new WebChromeClient() {
+      @Override public void onPermissionRequest(PermissionRequest r) {
+        if (!HOST.equals(r.getOrigin().getHost()) || r.getResources().length != 1 || !PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r.getResources()[0])) { r.deny(); return; }
+        if (has(Manifest.permission.CAMERA)) r.grant(r.getResources()); else { camera = r; requestPermissions(new String[]{Manifest.permission.CAMERA}, R_CAM); }
+      }
+      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+        if (file != null) file.onReceiveValue(null);
+        file = cb;
+        try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), A_FILE); return true; }
+        catch (ActivityNotFoundException e) { file = null; return false; }
+      }
+    });
+    setContentView(web);
+    web.loadUrl(HOME);
+    tts = new TextToSpeech(this, st -> ttsOk = st == TextToSpeech.SUCCESS);
+    if (StepService.on(this)) StepService.start(this, false);
+  }
+
+  boolean has(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
+  void js(String fn, Object... a) {
+    StringBuilder b = new StringBuilder("window." + fn + "&&window." + fn + "(");
+    for (int i = 0; i < a.length; i++) { if (i > 0) b.append(','); b.append(a[i] instanceof String ? JSONObject.quote((String) a[i]).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") : String.valueOf(a[i])); }
+    String c = b.append(")").toString();
+    runOnUiThread(() -> { if (web != null) web.evaluateJavascript(c, null); });
+  }
+  void open(Intent i) { runOnUiThread(() -> { try { startActivity(i); } catch (ActivityNotFoundException e) { js("onNoApp"); } }); }
+
+  @Override public void onBackPressed() { web.evaluateJavascript("window.onBack?onBack():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); js("onResumeApp"); }
+  @Override protected void onPause() { js("onPauseApp"); super.onPause(); }
+  @Override protected void onStop() { super.onStop(); if (tts != null) tts.stop(); }
+  @Override protected void onDestroy() { if (tts != null) tts.shutdown(); io.shutdownNow(); WebView w = web; web = null; w.destroy(); super.onDestroy(); }
+
+  @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) {
+    boolean ok = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
+    if (code == R_CAM && camera != null) { if (ok) camera.grant(camera.getResources()); else camera.deny(); camera = null; }
+    if (code == R_STEP) { boolean al = StepService.allowed(this); if (al) StepService.start(this, true); js("onSteps", al); }
+    if (code == R_NOTE) js("onNotify", ok);
+  }
+  @Override protected void onActivityResult(int code, int res, Intent d) {
+    if (code == A_FILE && file != null) { file.onReceiveValue(res == RESULT_OK && d != null && d.getData() != null ? new Uri[]{d.getData()} : null); file = null; }
+    if (code == A_VOICE) { ArrayList<String> l = res == RESULT_OK && d != null ? d.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null; js("onVoice", l == null || l.isEmpty() ? "" : l.get(0)); }
+  }
+
+  /** Фақат assets/index.html чақиради: бошқа саҳифа юкланмайди. */
+  class Bridge {
+    /* қадам */
+    @JavascriptInterface public boolean stepsOk() { return StepService.sensor(MainActivity.this) != null; }
+    @JavascriptInterface public String steps() { StepLog l = StepService.log(MainActivity.this); synchronized (l) { return l.json(StepService.on(MainActivity.this) && StepService.allowed(MainActivity.this), System.currentTimeMillis()); } }
+    @JavascriptInterface public void stepStart(String title, String channel) {
+      StepService.prefs(MainActivity.this).edit().putString("title", title).putString("channel", channel).apply();
+      ArrayList<String> p = new ArrayList<>();
+      if (!StepService.allowed(MainActivity.this)) p.add(Manifest.permission.ACTIVITY_RECOGNITION);
+      if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) p.add(Manifest.permission.POST_NOTIFICATIONS);
+      runOnUiThread(() -> { if (p.isEmpty()) { StepService.start(MainActivity.this, true); js("onSteps", true); } else requestPermissions(p.toArray(new String[0]), R_STEP); });
+    }
+    @JavascriptInterface public void stepStop() { StepService.stop(MainActivity.this); }
+    @JavascriptInterface public void stepClear() { StepService.stop(MainActivity.this); StepLog l = StepService.log(MainActivity.this); synchronized (l) { l.days.clear(); l.rebase(); } StepService.prefs(MainActivity.this).edit().remove("log").apply(); }
+    @JavascriptInterface public void battery() { open(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
+    /* эслатма */
+    @JavascriptInterface public boolean reminders(String json, String channel) { try { Reminders.prefs(MainActivity.this).edit().putString("channel", channel).apply(); Reminders.set(MainActivity.this, json); return true; } catch (JSONException e) { return false; } }
+    @JavascriptInterface public boolean notifyOk() { return getSystemService(NotificationManager.class).areNotificationsEnabled(); }
+    @JavascriptInterface public void askNotify() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, R_NOTE); }); }
+    /* алоқа: рақам теришни ва юборишни фойдаланувчининг ўзи тасдиқлайди */
+    @JavascriptInterface public void dial(String n) { if (n.matches("\\+?[0-9]{3,15}")) open(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + n))); }
+    @JavascriptInterface public void sms(String n, String t) { if (n.matches("\\+?[0-9]{3,15}")) open(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + n)).putExtra("sms_body", t)); }
+    @JavascriptInterface public void share(String t) { open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)); }
+    @JavascriptInterface public void print(String title) { runOnUiThread(() -> ((PrintManager) getSystemService(PRINT_SERVICE)).print(title, web.createPrintDocumentAdapter(title), null)); }
+    @JavascriptInterface public void site(String u) { if (u.equals("https://aistudio.google.com/apikey")) open(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); }
+    /* овоз */
+    @JavascriptInterface public void listen(String lang) {
+      runOnUiThread(() -> { try { startActivityForResult(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang), A_VOICE); } catch (ActivityNotFoundException e) { js("onNoApp"); } });
+    }
+    @JavascriptInterface public boolean canSay(String lang) { return ttsOk && tts.isLanguageAvailable(new Locale(lang)) >= TextToSpeech.LANG_AVAILABLE; }
+    @JavascriptInterface public void say(String t, String lang) { if (canSay(lang)) { tts.setLanguage(new Locale(lang)); tts.setSpeechRate(.9f); tts.speak(t.substring(0, Math.min(t.length(), 3500)), TextToSpeech.QUEUE_FLUSH, null, "s"); } }
+    @JavascriptInterface public void hush() { tts.stop(); }
+    /* AI: калит фақат шу ерда қўшилади */
+    @JavascriptInterface public boolean hasKey() { return Secret.has(MainActivity.this); }
+    @JavascriptInterface public boolean setKey(String k) { k = k.trim(); return k.length() < 300 && k.matches("[\\x21-\\x7e]*") && Secret.set(MainActivity.this, k); }
+    @JavascriptInterface public void ai(int id, String model, String body) { io.execute(() -> post(id, model, body)); }
+  }
+
+  private void post(int id, String model, String body) {
+    String k = Secret.get(this);
+    if (k == null || !model.matches("[a-z0-9.-]{3,60}")) { js("onAi", id, 401, ""); return; }
+    HttpURLConnection c = null; int code = 0; String out = "";
+    try {
+      c = (HttpURLConnection) new URL("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").openConnection();
+      c.setRequestMethod("POST"); c.setConnectTimeout(15000); c.setReadTimeout(60000); c.setDoOutput(true); c.setInstanceFollowRedirects(false);
+      c.setRequestProperty("Content-Type", "application/json"); c.setRequestProperty("x-goog-api-key", k);
+      byte[] d = body.getBytes(StandardCharsets.UTF_8); c.setFixedLengthStreamingMode(d.length);
+      try (OutputStream o = c.getOutputStream()) { o.write(d); }
+      code = c.getResponseCode();
+      try (InputStream i = code < 400 ? c.getInputStream() : c.getErrorStream()) { if (i != null) { ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] f = new byte[8192]; int n; while ((n = i.read(f)) > 0 && b.size() < 1_000_000) b.write(f, 0, n); out = b.toString("UTF-8"); } }
+    } catch (IOException e) { code = 0; out = ""; } finally { if (c != null) c.disconnect(); }
+    js("onAi", id, code, out);
+  }
+}
