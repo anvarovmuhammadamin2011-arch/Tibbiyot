@@ -1,0 +1,17 @@
+// src/ ва shared/ дан битта index.html йиғади: node maket/build.mjs
+import{readFileSync as r,writeFileSync as w}from'node:fs';
+const u=p=>new URL(p,import.meta.url),t=p=>r(u(p),'utf8'),j=p=>JSON.parse(t('../shared/'+p));
+const data=`const RULES=${JSON.stringify(j('medical_rules/1.0.0.json'))};\nconst FOODS=${JSON.stringify(j('foods/foods.json').items)};\nconst RECIPES=${JSON.stringify(j('recipes/recipes.json').items)};\nconst SEASON=${JSON.stringify(j('season/calendar.json'))};`;
+const js=[data,...['ru','core','screens1','screens2','app'].map(f=>t(`src/${f}.js`))].join('\n').replaceAll('</script','<\\/script');
+w(u('index.html'),`<!DOCTYPE html>
+<html lang="uz-Cyrl"><head><meta charset="utf-8"><title>Соғлом ҳаёт 30+ макет</title>
+<meta name="claude:search" content="Соғлом ҳаёт 30+ иловасининг босиб кўриладиган макети: телефон рамкасида 77 та экран. Сув, глюкоза, қон босими, овқат, гимнастика ва оила бўлимлари ишлайди, уч тил: кирилл, лотин, рус. Маълумотлар намунавий.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>${t('src/style.css')}</style></head><body>
+<div id="app"><aside id="side" aria-label="Экранлар рўйхати"><div class="brand"><span class="lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20S3 14.500 3 8.700A4.700 4.700 0 0 1 12 6.600 4.700 4.700 0 0 1 21 8.700C21 14.500 12 20 12 20z"/></svg></span><div><b>Соғлом ҳаёт 30+</b><small>Макет • намунавий маълумот</small></div></div>
+<input id="find" type="search" placeholder="Экран қидириш" aria-label="Экран қидириш" autocomplete="off"><div id="list"></div>
+<div class="tools"><button data-step="-1" aria-label="Олдинги экран">←</button><button data-step="1" aria-label="Кейинги экран">→</button><button data-act="reset" style="flex:2">Бошидан</button></div></aside>
+<main id="stage"><div id="frame"><div id="scr"><div class="stat"><span class="tm">9:41</span><button id="menuBtn" data-act="menu">☰ Экранлар</button><span id="net"></span></div><div id="body"></div><nav class="tabs" id="tabs" aria-label="Асосий меню"></nav></div></div></main></div><div id="print"></div>
+<script>
+${js}
+</script></body></html>`);

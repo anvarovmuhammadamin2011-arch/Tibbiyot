@@ -1,0 +1,66 @@
+name: soglom-hayot
+
+x-backend: &backend
+  build: { context: ., dockerfile: backend/Dockerfile }
+  image: soglom-hayot-backend
+  environment: &backend-env
+    APP_ENV: ${APP_ENV:-dev}
+    SECRET_KEY: ${SECRET_KEY:?.env faylida SECRET_KEY ni to'ldiring}
+    SMS_PROVIDER: ${SMS_PROVIDER:-dev}
+    DATABASE_URL: postgresql+asyncpg://soglom:${POSTGRES_PASSWORD:-soglom}@db:5432/soglom
+    REDIS_URL: redis://redis:6379/0
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: soglom
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-soglom}
+      POSTGRES_DB: soglom
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U soglom -h 127.0.0.1"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  migrate:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m app.cli seed"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      # Port faqat 127.0.0.1 va ichki nginx uchun ochiq: IP limiti X-Forwarded-For'dan olinadi
+      FORWARDED_ALLOW_IPS: "*"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      retries: 12
+
+  worker:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker --loglevel=warning --concurrency=2
+    depends_on: [redis, migrate]
+
+  beat:
+    <<: *backend
+    command: celery -A app.workers.celery_app beat --loglevel=warning --schedule=/tmp/beat
+    depends_on: [redis]
+
+  web:
+    build: { context: ., dockerfile: web/Dockerfile }
+    ports: ["8080:80"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:

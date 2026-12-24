@@ -1,0 +1,396 @@
+{
+ "rule_version": "1.0.0",
+ "cases": [
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "2.9",
+   "status": "red",
+   "urgent": true
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "3.0",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "3.9",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "4.0",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "5.9",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "6.0",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "6.9",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "7.0",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "7.7",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "7.8",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "11.0",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "fasting",
+   "primary": "11.1",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "2.9",
+   "status": "red",
+   "urgent": true
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "3.0",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "3.9",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "4.0",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "5.9",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "6.0",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "6.9",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "7.0",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "7.7",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "7.8",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "11.0",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "glucose",
+   "context": "after_meal",
+   "primary": "11.1",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "89",
+   "secondary": "70",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "90",
+   "secondary": "60",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "129",
+   "secondary": "84",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "130",
+   "secondary": "80",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "120",
+   "secondary": "85",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "139",
+   "secondary": "89",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "140",
+   "secondary": "80",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "120",
+   "secondary": "90",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "180",
+   "secondary": "100",
+   "status": "red",
+   "urgent": true
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "150",
+   "secondary": "120",
+   "status": "red",
+   "urgent": true
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "100",
+   "secondary": "59",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "150",
+   "secondary": "55",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "bp",
+   "context": "default",
+   "primary": "179",
+   "secondary": "119",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "18.4",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "18.49",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "18.5",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "24.9",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "24.99",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "25",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "29.9",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "29.99",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "bmi",
+   "context": "default",
+   "primary": "30",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "male",
+   "primary": "94",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "male",
+   "primary": "94.1",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "male",
+   "primary": "102",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "male",
+   "primary": "102.1",
+   "status": "red",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "female",
+   "primary": "80",
+   "status": "green",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "female",
+   "primary": "80.1",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "female",
+   "primary": "88",
+   "status": "yellow",
+   "urgent": false
+  },
+  {
+   "metric": "waist",
+   "context": "female",
+   "primary": "88.1",
+   "status": "red",
+   "urgent": false
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+/* Figma v2.1 tokenlari (PROMPT.md 4-bo'lim) */
+:root {
+  --primary: #176b4b;
+  --brand-dark: #0e4b35;
+  --soft-green: #e1f2e8;
+  --canvas: #f5f7f2;
+  --text: #17362d;
+  --caution: #895309;
+  --alert: #a32c36;
+  --information: #255d82;
+  font: 16px/1.5 Inter, 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+body { margin: 0; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0; }
+button {
+  min-height: 48px; padding: 0 20px; border: 1px solid var(--primary); border-radius: 12px;
+  background: #fff; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button:focus-visible { outline: 3px solid var(--information); outline-offset: 2px; }
+.brand { background: var(--brand-dark); color: #fff; padding: 16px 24px; font-weight: 700; }
+.page { max-width: 640px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.card { background: #fff; border-radius: 16px; padding: 8px 20px; margin: 0; }
+.card div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.card div + div { border-top: 1px solid var(--soft-green); }
+.card dd { margin: 0; font-weight: 600; text-align: right; }
+.ok { color: var(--primary); }
+.bad { color: var(--alert); }
+h2 { font-size: 19px; margin: 0 0 8px; }
+.page.wide { max-width: 860px; }
+.scroll { overflow-x: auto; background: #fff; border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; vertical-align: top; }
+tbody tr { border-top: 1px solid var(--soft-green); }
+.muted { color: #4d6159; font-size: 14px; }
+.status-green { color: var(--primary); }
+.status-yellow { color: var(--caution); }
+.status-red { color: var(--alert); }
+.status-gray { color: #4d6159; }

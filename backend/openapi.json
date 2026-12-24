@@ -1,0 +1,6955 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Соғлом ҳаёт 30+ API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/auth/otp/request": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Otp Request",
+    "operationId": "otp_request_api_v1_auth_otp_request_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OtpRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OtpSent"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/otp/verify": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Otp Verify",
+    "operationId": "otp_verify_api_v1_auth_otp_verify_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OtpVerify"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LoginOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Refresh",
+    "operationId": "refresh_api_v1_auth_refresh_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefreshIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokensOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Logout",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/me": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Get Me",
+    "operationId": "get_me_api_v1_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileOut"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "delete": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Delete Me",
+    "description": "Akkaunt va unga bog'liq barcha yozuvlar darhol va qaytarib bo'lmaydigan tarzda o'chadi.",
+    "operationId": "delete_me_api_v1_me_delete",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeleteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Patch Me",
+    "operationId": "patch_me_api_v1_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfilePatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/me/consents": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "summary": "List Consents",
+    "operationId": "list_consents_api_v1_me_consents_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ConsentOut"
+         },
+         "type": "array",
+         "title": "Response List Consents Api V1 Me Consents Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Grant Consent",
+    "operationId": "grant_consent_api_v1_me_consents_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConsentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/me/consents/{kind}": {
+   "delete": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Revoke Consent",
+    "operationId": "revoke_consent_api_v1_me_consents__kind__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "disclaimer",
+        "medical_data",
+        "family",
+        "mahalla_stats",
+        "cloud_vision"
+       ],
+       "type": "string",
+       "title": "Kind"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/me/export": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Export",
+    "description": "Foydalanuvchining barcha ma'lumoti. Rozilik bekor qilingan bo'lsa ham olish mumkin.",
+    "operationId": "export_api_v1_me_export_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Export Api V1 Me Export Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/me/deletion/otp": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "summary": "Deletion Otp",
+    "operationId": "deletion_otp_api_v1_me_deletion_otp_post",
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OtpSent"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/sync/push": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "Push",
+    "operationId": "push_api_v1_sync_push_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PushIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PushOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/sync/pull": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "Pull",
+    "operationId": "pull_api_v1_sync_pull_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Cursor"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PullOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics": {
+   "get": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "List Metrics",
+    "operationId": "list_metrics_api_v1_metrics_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "metric_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "glucose",
+          "bp",
+          "weight",
+          "waist"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Metric Type"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MetricOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/latest": {
+   "get": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Latest Metrics",
+    "operationId": "latest_metrics_api_v1_metrics_latest_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/MetricOut"
+         },
+         "type": "array",
+         "title": "Response Latest Metrics Api V1 Metrics Latest Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/metrics/summary": {
+   "get": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Metric Summary",
+    "operationId": "metric_summary_api_v1_metrics_summary_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "metric_type",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "enum": [
+        "glucose",
+        "bp",
+        "weight",
+        "waist"
+       ],
+       "type": "string",
+       "title": "Metric Type"
+      }
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        7,
+        30,
+        90
+       ],
+       "type": "integer",
+       "default": 30,
+       "title": "Days"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MetricSummary"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/{metric_id}": {
+   "put": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Put Metric",
+    "operationId": "put_metric_api_v1_metrics__metric_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "metric_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Metric Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MetricIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MetricOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Get Metric",
+    "operationId": "get_metric_api_v1_metrics__metric_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "metric_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Metric Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MetricOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Delete Metric",
+    "operationId": "delete_metric_api_v1_metrics__metric_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "metric_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Metric Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/water": {
+   "get": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Water",
+    "operationId": "water_api_v1_water_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "day",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Day"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WaterDay"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/water/{event_id}": {
+   "put": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Put Water",
+    "operationId": "put_water_api_v1_water__event_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "event_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Event Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WaterIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WaterOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Delete Water",
+    "operationId": "delete_water_api_v1_water__event_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "event_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Event Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/checklist": {
+   "get": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "List Checklist",
+    "operationId": "list_checklist_api_v1_checklist_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 31,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ChecklistOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/checklist/{row_id}": {
+   "put": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Put Checklist",
+    "operationId": "put_checklist_api_v1_checklist__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChecklistIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChecklistOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/habits/catalog": {
+   "get": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Habit Catalog",
+    "operationId": "habit_catalog_api_v1_habits_catalog_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Habit"
+         },
+         "type": "array",
+         "title": "Response Habit Catalog Api V1 Habits Catalog Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/habits": {
+   "get": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "List Habits",
+    "operationId": "list_habits_api_v1_habits_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 12,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_HabitOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/habits/{row_id}": {
+   "put": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Put Habit",
+    "operationId": "put_habit_api_v1_habits__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HabitIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HabitOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sleep": {
+   "get": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "List Sleep",
+    "operationId": "list_sleep_api_v1_sleep_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 31,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_SleepOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sleep/{row_id}": {
+   "put": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Put Sleep",
+    "operationId": "put_sleep_api_v1_sleep__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SleepIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SleepOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "daily"
+    ],
+    "summary": "Delete Sleep",
+    "operationId": "delete_sleep_api_v1_sleep__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/surveys": {
+   "get": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "List Surveys",
+    "operationId": "list_surveys_api_v1_surveys_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 12,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_SurveyOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/surveys/{row_id}": {
+   "put": {
+    "tags": [
+     "metrics"
+    ],
+    "summary": "Put Survey",
+    "operationId": "put_survey_api_v1_surveys__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SurveyIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SurveyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/pdf": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Report Pdf",
+    "operationId": "report_pdf_api_v1_reports_pdf_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/foods": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Foods",
+    "operationId": "foods_api_v1_foods_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/FoodOut"
+         },
+         "title": "Response Foods Api V1 Foods Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/season/current": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Season Current",
+    "operationId": "season_current_api_v1_season_current_get",
+    "parameters": [
+     {
+      "name": "month",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "maximum": 12,
+         "minimum": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Month"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeasonOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/recipes": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Recipes",
+    "operationId": "recipes_api_v1_recipes_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RecipeOut"
+         },
+         "type": "array",
+         "title": "Response Recipes Api V1 Recipes Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/recipes/match": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Recipes Match",
+    "operationId": "recipes_match_api_v1_recipes_match_get",
+    "parameters": [
+     {
+      "name": "have",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1,
+       "maxItems": 30,
+       "title": "Have"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RecipeMatch"
+         },
+         "title": "Response Recipes Match Api V1 Recipes Match Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/shopping/from-plan": {
+   "post": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Shopping From Plan",
+    "operationId": "shopping_from_plan_api_v1_shopping_from_plan_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "start",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "Start"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ShoppingOut"
+         },
+         "title": "Response Shopping From Plan Api V1 Shopping From Plan Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meals": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "List Meal",
+    "operationId": "list_meal_api_v1_meals_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MealOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meals/{row_id}": {
+   "put": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Put Meal",
+    "operationId": "put_meal_api_v1_meals__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MealIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MealOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Delete Meal",
+    "operationId": "delete_meal_api_v1_meals__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meal-plans": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "List Meal Plan",
+    "operationId": "list_meal_plan_api_v1_meal_plans_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MealPlanOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meal-plans/{row_id}": {
+   "put": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Put Meal Plan",
+    "operationId": "put_meal_plan_api_v1_meal_plans__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MealPlanIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MealPlanOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Delete Meal Plan",
+    "operationId": "delete_meal_plan_api_v1_meal_plans__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/shopping": {
+   "get": {
+    "tags": [
+     "food"
+    ],
+    "summary": "List Shopping",
+    "operationId": "list_shopping_api_v1_shopping_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ShoppingOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/shopping/{row_id}": {
+   "put": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Put Shopping",
+    "operationId": "put_shopping_api_v1_shopping__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShoppingIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShoppingOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "food"
+    ],
+    "summary": "Delete Shopping",
+    "operationId": "delete_shopping_api_v1_shopping__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/medications": {
+   "get": {
+    "tags": [
+     "care"
+    ],
+    "summary": "List Medication",
+    "operationId": "list_medication_api_v1_medications_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MedicationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/medications/{row_id}": {
+   "put": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Put Medication",
+    "operationId": "put_medication_api_v1_medications__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MedicationIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MedicationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Delete Medication",
+    "operationId": "delete_medication_api_v1_medications__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/medication-logs": {
+   "get": {
+    "tags": [
+     "care"
+    ],
+    "summary": "List Medication Log",
+    "operationId": "list_medication_log_api_v1_medication_logs_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MedicationLogOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/medication-logs/{row_id}": {
+   "put": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Put Medication Log",
+    "operationId": "put_medication_log_api_v1_medication_logs__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MedicationLogIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MedicationLogOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Delete Medication Log",
+    "operationId": "delete_medication_log_api_v1_medication_logs__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reminders": {
+   "get": {
+    "tags": [
+     "care"
+    ],
+    "summary": "List Reminder",
+    "operationId": "list_reminder_api_v1_reminders_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ReminderOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reminders/{row_id}": {
+   "put": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Put Reminder",
+    "operationId": "put_reminder_api_v1_reminders__row_id__put",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReminderIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReminderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Delete Reminder",
+    "operationId": "delete_reminder_api_v1_reminders__row_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/invites": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Incoming Invites",
+    "operationId": "incoming_invites_api_v1_family_invites_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/IncomingOut"
+         },
+         "type": "array",
+         "title": "Response Incoming Invites Api V1 Family Invites Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Create Invite",
+    "operationId": "create_invite_api_v1_family_invites_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InviteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InviteOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/invites/{link_id}/accept": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Accept Invite",
+    "operationId": "accept_invite_api_v1_family_invites__link_id__accept_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AcceptIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/invites/{link_id}/decline": {
+   "post": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Decline Invite",
+    "operationId": "decline_invite_api_v1_family_invites__link_id__decline_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/members": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Members",
+    "operationId": "members_api_v1_family_members_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/MemberOut"
+         },
+         "type": "array",
+         "title": "Response Members Api V1 Family Members Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/family/members/{link_id}": {
+   "patch": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Change Scopes",
+    "operationId": "change_scopes_api_v1_family_members__link_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScopesIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Revoke Member",
+    "operationId": "revoke_member_api_v1_family_members__link_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/family/members/{link_id}/data": {
+   "get": {
+    "tags": [
+     "family"
+    ],
+    "summary": "Member Data",
+    "operationId": "member_data_api_v1_family_members__link_id__data_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MemberData"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Notifications",
+    "operationId": "notifications_api_v1_notifications_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_NotificationOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notifications/{notification_id}/read": {
+   "post": {
+    "tags": [
+     "care"
+    ],
+    "summary": "Read Notification",
+    "operationId": "read_notification_api_v1_notifications__notification_id__read_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "notification_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Notification Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/share-links": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "List Shares",
+    "operationId": "list_shares_api_v1_share_links_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ShareOut"
+         },
+         "type": "array",
+         "title": "Response List Shares Api V1 Share Links Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Create Share",
+    "operationId": "create_share_api_v1_share_links_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShareIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShareCreated"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/share-links/{link_id}": {
+   "delete": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Revoke Share",
+    "operationId": "revoke_share_api_v1_share_links__link_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "link_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Link Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/shared/open": {
+   "post": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Open Shared",
+    "operationId": "open_shared_api_v1_shared_open_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpenIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SharedReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/mahallas": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Mahallas",
+    "operationId": "mahallas_api_v1_mahallas_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MahallaOut"
+         },
+         "title": "Response Mahallas Api V1 Mahallas Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/rules/current": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Rules",
+    "description": "Mobil ilova oflayn baholash uchun shu to'plamni yuklab oladi.",
+    "operationId": "rules_api_v1_rules_current_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Rules Api V1 Rules Current Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/disclaimer": {
+   "get": {
+    "tags": [
+     "reference"
+    ],
+    "summary": "Disclaimer",
+    "operationId": "disclaimer_api_v1_disclaimer_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DisclaimerOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AcceptIn": {
+    "properties": {
+     "scopes": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "enum": [
+          "red_alert",
+          "glucose_bp",
+          "weight_food"
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scopes"
+     }
+    },
+    "type": "object",
+    "title": "AcceptIn"
+   },
+   "Change": {
+    "properties": {
+     "entity": {
+      "type": "string",
+      "enum": [
+       "metric",
+       "water",
+       "checklist",
+       "habit",
+       "sleep",
+       "survey",
+       "meal",
+       "meal_plan",
+       "shopping",
+       "medication",
+       "medication_log",
+       "reminder"
+      ],
+      "title": "Entity"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "op": {
+      "type": "string",
+      "enum": [
+       "upsert",
+       "delete"
+      ],
+      "title": "Op",
+      "default": "upsert"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "entity",
+     "id"
+    ],
+    "title": "Change"
+   },
+   "ChecklistIn": {
+    "properties": {
+     "log_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Log Date"
+     },
+     "steps_count": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 200000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Steps Count"
+     },
+     "water_done": {
+      "type": "boolean",
+      "title": "Water Done",
+      "default": false
+     },
+     "vegetables_done": {
+      "type": "boolean",
+      "title": "Vegetables Done",
+      "default": false
+     },
+     "activity_done": {
+      "type": "boolean",
+      "title": "Activity Done",
+      "default": false
+     },
+     "hygiene_done": {
+      "type": "boolean",
+      "title": "Hygiene Done",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "log_date"
+    ],
+    "title": "ChecklistIn"
+   },
+   "ChecklistOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "log_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Log Date"
+     },
+     "steps_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Steps Count"
+     },
+     "water_done": {
+      "type": "boolean",
+      "title": "Water Done"
+     },
+     "vegetables_done": {
+      "type": "boolean",
+      "title": "Vegetables Done"
+     },
+     "activity_done": {
+      "type": "boolean",
+      "title": "Activity Done"
+     },
+     "hygiene_done": {
+      "type": "boolean",
+      "title": "Hygiene Done"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "log_date",
+     "steps_count",
+     "water_done",
+     "vegetables_done",
+     "activity_done",
+     "hygiene_done"
+    ],
+    "title": "ChecklistOut"
+   },
+   "ConsentIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "disclaimer",
+       "medical_data",
+       "family",
+       "mahalla_stats",
+       "cloud_vision"
+      ],
+      "title": "Kind"
+     },
+     "version": {
+      "type": "string",
+      "maxLength": 16,
+      "minLength": 1,
+      "title": "Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "version"
+    ],
+    "title": "ConsentIn"
+   },
+   "ConsentOut": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "granted_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Granted At"
+     },
+     "revoked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revoked At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "version",
+     "granted_at",
+     "revoked_at"
+    ],
+    "title": "ConsentOut"
+   },
+   "DeleteIn": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "title": "Code"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code"
+    ],
+    "title": "DeleteIn"
+   },
+   "DisclaimerOut": {
+    "properties": {
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "text"
+    ],
+    "title": "DisclaimerOut"
+   },
+   "FoodOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit"
+     },
+     "kcal": {
+      "type": "integer",
+      "title": "Kcal"
+     },
+     "approximate": {
+      "type": "boolean",
+      "title": "Approximate"
+     },
+     "steps": {
+      "type": "integer",
+      "title": "Steps"
+     },
+     "minutes": {
+      "type": "integer",
+      "title": "Minutes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "unit",
+     "kcal",
+     "approximate",
+     "steps",
+     "minutes"
+    ],
+    "title": "FoodOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Habit": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "title"
+    ],
+    "title": "Habit"
+   },
+   "HabitIn": {
+    "properties": {
+     "week_start": {
+      "type": "string",
+      "format": "date",
+      "title": "Week Start"
+     },
+     "habit_key": {
+      "type": "string",
+      "title": "Habit Key"
+     },
+     "days": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "propertyNames": {
+       "format": "date"
+      },
+      "type": "object",
+      "title": "Days",
+      "default": {}
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "week_start",
+     "habit_key"
+    ],
+    "title": "HabitIn"
+   },
+   "HabitOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "week_start": {
+      "type": "string",
+      "format": "date",
+      "title": "Week Start"
+     },
+     "habit_key": {
+      "type": "string",
+      "title": "Habit Key"
+     },
+     "days": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "propertyNames": {
+       "format": "date"
+      },
+      "type": "object",
+      "title": "Days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "week_start",
+     "habit_key",
+     "days"
+    ],
+    "title": "HabitOut"
+   },
+   "HealthOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "database": {
+      "type": "string",
+      "title": "Database"
+     },
+     "environment": {
+      "type": "string",
+      "title": "Environment"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "database",
+     "environment"
+    ],
+    "title": "HealthOut"
+   },
+   "IncomingOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "from_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "From Name"
+     },
+     "from_phone": {
+      "type": "string",
+      "title": "From Phone"
+     },
+     "relation": {
+      "type": "string",
+      "title": "Relation"
+     },
+     "my_role": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "viewer"
+      ],
+      "title": "My Role"
+     },
+     "scopes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Scopes"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "from_name",
+     "from_phone",
+     "relation",
+     "my_role",
+     "scopes",
+     "expires_at"
+    ],
+    "title": "IncomingOut"
+   },
+   "Ingredient": {
+    "properties": {
+     "tag": {
+      "type": "string",
+      "title": "Tag"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tag",
+     "name",
+     "amount"
+    ],
+    "title": "Ingredient"
+   },
+   "InviteIn": {
+    "properties": {
+     "phone": {
+      "type": "string",
+      "pattern": "^\\+998[0-9]{9}$",
+      "title": "Phone"
+     },
+     "relation": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Relation"
+     },
+     "my_role": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "viewer"
+      ],
+      "title": "My Role"
+     },
+     "scopes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "red_alert",
+        "glucose_bp",
+        "weight_food"
+       ]
+      },
+      "type": "array",
+      "title": "Scopes",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "phone",
+     "relation",
+     "my_role"
+    ],
+    "title": "InviteIn"
+   },
+   "InviteOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "expires_at"
+    ],
+    "title": "InviteOut"
+   },
+   "LoginOut": {
+    "properties": {
+     "access_token": {
+      "type": "string",
+      "title": "Access Token"
+     },
+     "refresh_token": {
+      "type": "string",
+      "title": "Refresh Token"
+     },
+     "is_new": {
+      "type": "boolean",
+      "title": "Is New"
+     }
+    },
+    "type": "object",
+    "required": [
+     "access_token",
+     "refresh_token",
+     "is_new"
+    ],
+    "title": "LoginOut"
+   },
+   "MahallaOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "district": {
+      "type": "string",
+      "title": "District"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "region",
+     "district",
+     "name"
+    ],
+    "title": "MahallaOut"
+   },
+   "MealIn": {
+    "properties": {
+     "food_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Food Id"
+     },
+     "food_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Food Name"
+     },
+     "portion_unit": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "коса",
+         "пиёла",
+         "ликопча",
+         "бурда",
+         "дона",
+         "кафт"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Portion Unit"
+     },
+     "kcal": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 5000.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kcal"
+     },
+     "portion_modifier": {
+      "type": "string",
+      "enum": [
+       "light",
+       "normal",
+       "heavy"
+      ],
+      "title": "Portion Modifier",
+      "default": "normal"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "ai",
+       "manual"
+      ],
+      "title": "Source",
+      "default": "manual"
+     },
+     "logged_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Logged At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "logged_at"
+    ],
+    "title": "MealIn"
+   },
+   "MealOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "food_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Food Id"
+     },
+     "food_name": {
+      "type": "string",
+      "title": "Food Name"
+     },
+     "portion_unit": {
+      "type": "string",
+      "title": "Portion Unit"
+     },
+     "portion_modifier": {
+      "type": "string",
+      "title": "Portion Modifier"
+     },
+     "calories_kcal": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calories Kcal"
+     },
+     "required_steps": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Required Steps"
+     },
+     "walking_minutes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Walking Minutes"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "logged_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Logged At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "food_id",
+     "food_name",
+     "portion_unit",
+     "portion_modifier",
+     "calories_kcal",
+     "required_steps",
+     "walking_minutes",
+     "source",
+     "logged_at"
+    ],
+    "title": "MealOut"
+   },
+   "MealPlanIn": {
+    "properties": {
+     "plan_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Plan Date"
+     },
+     "slots": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "enum": [
+        "breakfast",
+        "lunch",
+        "dinner"
+       ]
+      },
+      "type": "object",
+      "title": "Slots"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "plan_date",
+     "slots"
+    ],
+    "title": "MealPlanIn"
+   },
+   "MealPlanOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "plan_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Plan Date"
+     },
+     "slots": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Slots"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "plan_date",
+     "slots"
+    ],
+    "title": "MealPlanOut"
+   },
+   "MedicationIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "instructions": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instructions"
+     },
+     "times": {
+      "items": {
+       "type": "string",
+       "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      "type": "array",
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Times"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "times"
+    ],
+    "title": "MedicationIn"
+   },
+   "MedicationLogIn": {
+    "properties": {
+     "medication_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Medication Id"
+     },
+     "scheduled_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Scheduled At"
+     },
+     "taken_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Taken At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "medication_id",
+     "scheduled_at",
+     "taken_at"
+    ],
+    "title": "MedicationLogIn"
+   },
+   "MedicationLogOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "medication_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Medication Id"
+     },
+     "scheduled_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Scheduled At"
+     },
+     "taken_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Taken At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "medication_id",
+     "scheduled_at",
+     "taken_at"
+    ],
+    "title": "MedicationLogOut"
+   },
+   "MedicationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "instructions": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instructions"
+     },
+     "times": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Times"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "name",
+     "instructions",
+     "times",
+     "enabled"
+    ],
+    "title": "MedicationOut"
+   },
+   "MemberData": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "phone": {
+      "type": "string",
+      "title": "Phone"
+     },
+     "scopes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Scopes"
+     },
+     "metrics": {
+      "items": {
+       "$ref": "#/components/schemas/MetricOut"
+      },
+      "type": "array",
+      "title": "Metrics"
+     },
+     "meals": {
+      "items": {
+       "$ref": "#/components/schemas/MealOut"
+      },
+      "type": "array",
+      "title": "Meals"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "phone",
+     "scopes",
+     "metrics",
+     "meals"
+    ],
+    "title": "MemberData"
+   },
+   "MemberOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "phone": {
+      "type": "string",
+      "title": "Phone"
+     },
+     "relation": {
+      "type": "string",
+      "title": "Relation"
+     },
+     "my_role": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "viewer"
+      ],
+      "title": "My Role"
+     },
+     "scopes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Scopes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "relation",
+     "my_role",
+     "scopes"
+    ],
+    "title": "MemberOut"
+   },
+   "MetricIn": {
+    "properties": {
+     "metric_type": {
+      "type": "string",
+      "enum": [
+       "glucose",
+       "bp",
+       "weight",
+       "waist"
+      ],
+      "title": "Metric Type"
+     },
+     "val_primary": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Val Primary"
+     },
+     "val_secondary": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Val Secondary"
+     },
+     "pulse": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 250.0,
+        "minimum": 20.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pulse"
+     },
+     "meal_context": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "fasting",
+         "after_meal"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Meal Context"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "device"
+      ],
+      "title": "Source",
+      "default": "manual"
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     },
+     "rule_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule Version"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "metric_type",
+     "val_primary",
+     "client_timestamp"
+    ],
+    "title": "MetricIn"
+   },
+   "MetricOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "metric_type": {
+      "type": "string",
+      "title": "Metric Type"
+     },
+     "val_primary": {
+      "type": "number",
+      "title": "Val Primary"
+     },
+     "val_secondary": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Val Secondary"
+     },
+     "pulse": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pulse"
+     },
+     "meal_context": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Meal Context"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "traffic_status": {
+      "type": "string",
+      "title": "Traffic Status"
+     },
+     "is_urgent": {
+      "type": "boolean",
+      "title": "Is Urgent"
+     },
+     "message_key": {
+      "type": "string",
+      "title": "Message Key"
+     },
+     "rule_version": {
+      "type": "string",
+      "title": "Rule Version"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     },
+     "server_synced_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Server Synced At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "metric_type",
+     "val_primary",
+     "val_secondary",
+     "pulse",
+     "meal_context",
+     "note",
+     "traffic_status",
+     "is_urgent",
+     "message_key",
+     "rule_version",
+     "source",
+     "client_timestamp",
+     "server_synced_at"
+    ],
+    "title": "MetricOut"
+   },
+   "MetricSummary": {
+    "properties": {
+     "days": {
+      "type": "integer",
+      "title": "Days"
+     },
+     "metric_type": {
+      "type": "string",
+      "title": "Metric Type"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/StatusCounts"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/MetricOut"
+      },
+      "type": "array",
+      "title": "Points"
+     }
+    },
+    "type": "object",
+    "required": [
+     "days",
+     "metric_type",
+     "counts",
+     "points"
+    ],
+    "title": "MetricSummary"
+   },
+   "NotificationOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "family_link_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Family Link Id"
+     },
+     "measured_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Measured At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "read_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "family_link_id",
+     "measured_at",
+     "created_at",
+     "read_at"
+    ],
+    "title": "NotificationOut"
+   },
+   "OpenIn": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 20,
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "OpenIn"
+   },
+   "OtpRequest": {
+    "properties": {
+     "phone": {
+      "type": "string",
+      "pattern": "^\\+998[0-9]{9}$",
+      "title": "Phone"
+     }
+    },
+    "type": "object",
+    "required": [
+     "phone"
+    ],
+    "title": "OtpRequest"
+   },
+   "OtpSent": {
+    "properties": {
+     "expires_in": {
+      "type": "integer",
+      "title": "Expires In"
+     },
+     "resend_in": {
+      "type": "integer",
+      "title": "Resend In"
+     }
+    },
+    "type": "object",
+    "required": [
+     "expires_in",
+     "resend_in"
+    ],
+    "title": "OtpSent"
+   },
+   "OtpVerify": {
+    "properties": {
+     "phone": {
+      "type": "string",
+      "pattern": "^\\+998[0-9]{9}$",
+      "title": "Phone"
+     },
+     "code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$",
+      "title": "Code"
+     }
+    },
+    "type": "object",
+    "required": [
+     "phone",
+     "code"
+    ],
+    "title": "OtpVerify"
+   },
+   "Page_ChecklistOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ChecklistOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[ChecklistOut]"
+   },
+   "Page_HabitOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/HabitOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[HabitOut]"
+   },
+   "Page_MealOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MealOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[MealOut]"
+   },
+   "Page_MealPlanOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MealPlanOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[MealPlanOut]"
+   },
+   "Page_MedicationLogOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MedicationLogOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[MedicationLogOut]"
+   },
+   "Page_MedicationOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MedicationOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[MedicationOut]"
+   },
+   "Page_MetricOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MetricOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[MetricOut]"
+   },
+   "Page_NotificationOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/NotificationOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[NotificationOut]"
+   },
+   "Page_ReminderOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ReminderOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[ReminderOut]"
+   },
+   "Page_ShoppingOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ShoppingOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[ShoppingOut]"
+   },
+   "Page_SleepOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/SleepOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[SleepOut]"
+   },
+   "Page_SurveyOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/SurveyOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "total"
+    ],
+    "title": "Page[SurveyOut]"
+   },
+   "Product": {
+    "properties": {
+     "tag": {
+      "type": "string",
+      "title": "Tag"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "in_season": {
+      "type": "boolean",
+      "title": "In Season"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tag",
+     "name",
+     "in_season"
+    ],
+    "title": "Product"
+   },
+   "ProfileOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "phone_number": {
+      "type": "string",
+      "title": "Phone Number"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "birth_year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Birth Year"
+     },
+     "gender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gender"
+     },
+     "height_cm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Height Cm"
+     },
+     "weight_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weight Kg"
+     },
+     "waist_cm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waist Cm"
+     },
+     "family_diabetes_history": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Diabetes History"
+     },
+     "family_hypertension_history": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Hypertension History"
+     },
+     "is_pregnant": {
+      "type": "boolean",
+      "title": "Is Pregnant"
+     },
+     "water_limit_ml": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Limit Ml"
+     },
+     "water_goal_ml": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Goal Ml"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "mahalla_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mahalla Id"
+     },
+     "setup_complete": {
+      "type": "boolean",
+      "title": "Setup Complete"
+     },
+     "bmi": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bmi"
+     },
+     "bmi_status": {
+      "type": "string",
+      "title": "Bmi Status"
+     },
+     "bmi_message_key": {
+      "type": "string",
+      "title": "Bmi Message Key"
+     },
+     "water_target_ml": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Target Ml"
+     },
+     "water_target_glasses": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Target Glasses"
+     },
+     "water_target_source": {
+      "type": "string",
+      "title": "Water Target Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "phone_number",
+     "full_name",
+     "birth_year",
+     "gender",
+     "height_cm",
+     "weight_kg",
+     "waist_cm",
+     "family_diabetes_history",
+     "family_hypertension_history",
+     "is_pregnant",
+     "water_limit_ml",
+     "water_goal_ml",
+     "language",
+     "mahalla_id",
+     "setup_complete",
+     "bmi",
+     "bmi_status",
+     "bmi_message_key",
+     "water_target_ml",
+     "water_target_glasses",
+     "water_target_source"
+    ],
+    "title": "ProfileOut"
+   },
+   "ProfilePatch": {
+    "properties": {
+     "full_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Full Name",
+      "default": ""
+     },
+     "birth_year": {
+      "type": "integer",
+      "title": "Birth Year",
+      "default": 0
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "male",
+       "female"
+      ],
+      "title": "Gender",
+      "default": "female"
+     },
+     "height_cm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Height Cm"
+     },
+     "weight_kg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weight Kg"
+     },
+     "waist_cm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waist Cm"
+     },
+     "family_diabetes_history": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Diabetes History"
+     },
+     "family_hypertension_history": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Hypertension History"
+     },
+     "is_pregnant": {
+      "type": "boolean",
+      "title": "Is Pregnant",
+      "default": false
+     },
+     "water_limit_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 6000.0,
+        "minimum": 250.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Limit Ml"
+     },
+     "water_goal_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 6000.0,
+        "minimum": 250.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Goal Ml"
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "uz_Cyrl",
+       "uz_Latn",
+       "ru"
+      ],
+      "title": "Language",
+      "default": "uz_Cyrl"
+     },
+     "mahalla_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mahalla Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ProfilePatch"
+   },
+   "PullOut": {
+    "properties": {
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/PulledChange"
+      },
+      "type": "array",
+      "title": "Changes"
+     },
+     "cursor": {
+      "type": "integer",
+      "title": "Cursor"
+     },
+     "has_more": {
+      "type": "boolean",
+      "title": "Has More"
+     }
+    },
+    "type": "object",
+    "required": [
+     "changes",
+     "cursor",
+     "has_more"
+    ],
+    "title": "PullOut"
+   },
+   "PulledChange": {
+    "properties": {
+     "entity": {
+      "type": "string",
+      "title": "Entity"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "record": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Record"
+     }
+    },
+    "type": "object",
+    "required": [
+     "entity",
+     "id",
+     "record"
+    ],
+    "title": "PulledChange"
+   },
+   "PushIn": {
+    "properties": {
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/Change"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "title": "Changes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "changes"
+    ],
+    "title": "PushIn"
+   },
+   "PushOut": {
+    "properties": {
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/PushResult"
+      },
+      "type": "array",
+      "title": "Results"
+     }
+    },
+    "type": "object",
+    "required": [
+     "results"
+    ],
+    "title": "PushOut"
+   },
+   "PushResult": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "applied",
+       "duplicate",
+       "deleted",
+       "rejected"
+      ],
+      "title": "Status"
+     },
+     "server_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Server Id"
+     },
+     "code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Code"
+     },
+     "record": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Record"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status"
+    ],
+    "title": "PushResult"
+   },
+   "RecipeMatch": {
+    "properties": {
+     "recipe": {
+      "$ref": "#/components/schemas/RecipeOut"
+     },
+     "missing": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missing"
+     }
+    },
+    "type": "object",
+    "required": [
+     "recipe",
+     "missing"
+    ],
+    "title": "RecipeMatch"
+   },
+   "RecipeOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "title_uz": {
+      "type": "string",
+      "title": "Title Uz"
+     },
+     "cooking_method": {
+      "type": "string",
+      "title": "Cooking Method"
+     },
+     "ingredients": {
+      "items": {
+       "$ref": "#/components/schemas/Ingredient"
+      },
+      "type": "array",
+      "title": "Ingredients"
+     },
+     "steps_uz": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Steps Uz"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title_uz",
+     "cooking_method",
+     "ingredients",
+     "steps_uz",
+     "status",
+     "source"
+    ],
+    "title": "RecipeOut"
+   },
+   "RefreshIn": {
+    "properties": {
+     "refresh_token": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Refresh Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "refresh_token"
+    ],
+    "title": "RefreshIn"
+   },
+   "ReminderIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "water",
+       "gym",
+       "sleep",
+       "checkup"
+      ],
+      "title": "Kind"
+     },
+     "times": {
+      "items": {
+       "type": "string",
+       "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      "type": "array",
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Times"
+     },
+     "weekdays": {
+      "items": {
+       "type": "integer",
+       "maximum": 6.0,
+       "minimum": 0.0
+      },
+      "type": "array",
+      "maxItems": 7,
+      "minItems": 1,
+      "title": "Weekdays",
+      "default": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "kind",
+     "times"
+    ],
+    "title": "ReminderIn"
+   },
+   "ReminderOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "times": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Times"
+     },
+     "weekdays": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Weekdays"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "kind",
+     "times",
+     "weekdays",
+     "enabled"
+    ],
+    "title": "ReminderOut"
+   },
+   "ScopesIn": {
+    "properties": {
+     "scopes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "red_alert",
+        "glucose_bp",
+        "weight_food"
+       ]
+      },
+      "type": "array",
+      "title": "Scopes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "scopes"
+    ],
+    "title": "ScopesIn"
+   },
+   "SeasonOut": {
+    "properties": {
+     "month": {
+      "type": "integer",
+      "title": "Month"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/Product"
+      },
+      "type": "array",
+      "title": "Products"
+     }
+    },
+    "type": "object",
+    "required": [
+     "month",
+     "status",
+     "products"
+    ],
+    "title": "SeasonOut"
+   },
+   "ShareCreated": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     },
+     "revoked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revoked At"
+     },
+     "last_opened_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Opened At"
+     },
+     "open_count": {
+      "type": "integer",
+      "title": "Open Count"
+     },
+     "token": {
+      "type": "string",
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "created_at",
+     "expires_at",
+     "revoked_at",
+     "last_opened_at",
+     "open_count",
+     "token"
+    ],
+    "title": "ShareCreated"
+   },
+   "ShareIn": {
+    "properties": {
+     "hours": {
+      "type": "integer",
+      "maximum": 168.0,
+      "minimum": 1.0,
+      "title": "Hours",
+      "default": 24
+     }
+    },
+    "type": "object",
+    "title": "ShareIn"
+   },
+   "ShareOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     },
+     "revoked_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revoked At"
+     },
+     "last_opened_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Opened At"
+     },
+     "open_count": {
+      "type": "integer",
+      "title": "Open Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "created_at",
+     "expires_at",
+     "revoked_at",
+     "last_opened_at",
+     "open_count"
+    ],
+    "title": "ShareOut"
+   },
+   "SharedReport": {
+    "properties": {
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "birth_year": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Birth Year"
+     },
+     "gender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gender"
+     },
+     "height_cm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Height Cm"
+     },
+     "period_start": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Period Start"
+     },
+     "period_end": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Period End"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer"
+     },
+     "metrics": {
+      "items": {
+       "$ref": "#/components/schemas/MetricOut"
+      },
+      "type": "array",
+      "title": "Metrics"
+     }
+    },
+    "type": "object",
+    "required": [
+     "full_name",
+     "birth_year",
+     "gender",
+     "height_cm",
+     "period_start",
+     "period_end",
+     "expires_at",
+     "disclaimer",
+     "metrics"
+    ],
+    "title": "SharedReport"
+   },
+   "ShoppingIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "checked": {
+      "type": "boolean",
+      "title": "Checked",
+      "default": false
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "plan"
+      ],
+      "title": "Source",
+      "default": "manual"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "ShoppingIn"
+   },
+   "ShoppingOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "checked": {
+      "type": "boolean",
+      "title": "Checked"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "name",
+     "amount",
+     "checked",
+     "source"
+    ],
+    "title": "ShoppingOut"
+   },
+   "SleepIn": {
+    "properties": {
+     "wake_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Wake Date"
+     },
+     "bed_time": {
+      "type": "string",
+      "format": "time",
+      "title": "Bed Time"
+     },
+     "wake_time": {
+      "type": "string",
+      "format": "time",
+      "title": "Wake Time"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "wake_date",
+     "bed_time",
+     "wake_time"
+    ],
+    "title": "SleepIn"
+   },
+   "SleepOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "wake_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Wake Date"
+     },
+     "bed_time": {
+      "type": "string",
+      "format": "time",
+      "title": "Bed Time"
+     },
+     "wake_time": {
+      "type": "string",
+      "format": "time",
+      "title": "Wake Time"
+     },
+     "minutes": {
+      "type": "integer",
+      "title": "Minutes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "wake_date",
+     "bed_time",
+     "wake_time",
+     "minutes"
+    ],
+    "title": "SleepOut"
+   },
+   "StatusCounts": {
+    "properties": {
+     "green": {
+      "type": "integer",
+      "title": "Green",
+      "default": 0
+     },
+     "yellow": {
+      "type": "integer",
+      "title": "Yellow",
+      "default": 0
+     },
+     "red": {
+      "type": "integer",
+      "title": "Red",
+      "default": 0
+     },
+     "gray": {
+      "type": "integer",
+      "title": "Gray",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "title": "StatusCounts"
+   },
+   "SurveyIn": {
+    "properties": {
+     "answers": {
+      "additionalProperties": {
+       "type": "string",
+       "enum": [
+        "yes",
+        "no",
+        "unknown"
+       ]
+      },
+      "type": "object",
+      "title": "Answers"
+     },
+     "family_diabetes": {
+      "type": "boolean",
+      "title": "Family Diabetes"
+     },
+     "family_hypertension": {
+      "type": "boolean",
+      "title": "Family Hypertension"
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     },
+     "rule_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule Version"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "answers",
+     "family_diabetes",
+     "family_hypertension",
+     "client_timestamp"
+    ],
+    "title": "SurveyIn"
+   },
+   "SurveyOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "answers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Answers"
+     },
+     "family_diabetes": {
+      "type": "boolean",
+      "title": "Family Diabetes"
+     },
+     "family_hypertension": {
+      "type": "boolean",
+      "title": "Family Hypertension"
+     },
+     "traffic_status": {
+      "type": "string",
+      "title": "Traffic Status"
+     },
+     "message_key": {
+      "type": "string",
+      "title": "Message Key"
+     },
+     "rule_version": {
+      "type": "string",
+      "title": "Rule Version"
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "answers",
+     "family_diabetes",
+     "family_hypertension",
+     "traffic_status",
+     "message_key",
+     "rule_version",
+     "client_timestamp"
+    ],
+    "title": "SurveyOut"
+   },
+   "TokensOut": {
+    "properties": {
+     "access_token": {
+      "type": "string",
+      "title": "Access Token"
+     },
+     "refresh_token": {
+      "type": "string",
+      "title": "Refresh Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "access_token",
+     "refresh_token"
+    ],
+    "title": "TokensOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "WaterDay": {
+    "properties": {
+     "log_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Log Date"
+     },
+     "total_ml": {
+      "type": "integer",
+      "title": "Total Ml"
+     },
+     "glasses": {
+      "type": "integer",
+      "title": "Glasses"
+     },
+     "target_ml": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Ml"
+     },
+     "target_glasses": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Glasses"
+     },
+     "target_source": {
+      "type": "string",
+      "title": "Target Source"
+     },
+     "over_limit": {
+      "type": "boolean",
+      "title": "Over Limit"
+     }
+    },
+    "type": "object",
+    "required": [
+     "log_date",
+     "total_ml",
+     "glasses",
+     "target_ml",
+     "target_glasses",
+     "target_source",
+     "over_limit"
+    ],
+    "title": "WaterDay"
+   },
+   "WaterIn": {
+    "properties": {
+     "amount_ml": {
+      "type": "integer",
+      "maximum": 2000.0,
+      "minimum": 1.0,
+      "title": "Amount Ml",
+      "default": 250
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "client_timestamp"
+    ],
+    "title": "WaterIn"
+   },
+   "WaterOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     },
+     "deleted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deleted At"
+     },
+     "amount_ml": {
+      "type": "integer",
+      "title": "Amount Ml"
+     },
+     "log_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Log Date"
+     },
+     "client_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Timestamp"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "updated_at",
+     "deleted_at",
+     "amount_ml",
+     "log_date",
+     "client_timestamp"
+    ],
+    "title": "WaterOut"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

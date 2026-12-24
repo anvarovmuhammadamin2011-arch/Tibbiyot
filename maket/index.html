@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl"><head><meta charset="utf-8"><title>Соғлом ҳаёт 30+ макет</title>
+<meta name="claude:search" content="Соғлом ҳаёт 30+ иловасининг босиб кўриладиган макети: телефон рамкасида 77 та экран. Сув, глюкоза, қон босими, овқат, гимнастика ва оила бўлимлари ишлайди, уч тил: кирилл, лотин, рус. Маълумотлар намунавий.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--p:#176B4B;--dark:#0E4B35;--soft:#E1F2E8;--bg:#F5F7F2;--ink:#17362D;--mut:#587065;--line:#DFE8E2;--warn:#895309;--warnbg:#FFF0D2;--red:#A32C36;--redbg:#FCE6E8;--blue:#255D82;--bluebg:#E3F0FA;--card:#fff;--track:#DDE6E1;--z:1;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#E7EEE6;color:var(--ink);font:16px/1.4 Inter,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:inherit;padding:0}
+:focus-visible{outline:3px solid #2f8f6a;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg{display:block;flex:none}
+/* ---- стенд ---- */
+#app{display:grid;grid-template-columns:300px minmax(0,1fr);height:100%}
+#side{background:var(--dark);color:#fff;display:flex;flex-direction:column;height:100%;overflow:hidden}
+.brand{display:flex;gap:12px;align-items:center;padding:20px 20px 14px}
+.brand .lg{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--dark);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:18px;line-height:1.2}.brand small{color:#BFE0B0;font-size:13px}
+#find{margin:0 16px 8px;height:44px;border-radius:11px;border:1px solid #2F7657;background:#0a3a29;padding:0 14px;color:#fff;font-size:16px}
+#find::placeholder{color:#A9CDB9}
+#list{overflow:auto;padding:0 10px 16px;flex:1}
+#list h3{font-size:13px;color:#BFE0B0;font-weight:600;padding:14px 10px 5px}
+#list button{display:block;width:100%;padding:9px 10px;border-radius:9px;font-size:14.5px;line-height:1.25;color:#fff}
+#list button:hover{background:#17593F}#list .on{background:#2A7655;font-weight:700}
+.tools{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #246A4C}
+.tools button{flex:1;min-height:44px;border-radius:11px;background:#1D6145;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600}
+#stage{position:relative;height:100%;overflow:hidden;display:grid;place-items:center}
+/* ---- телефон ---- */
+#frame{position:absolute;left:50%;top:50%;margin:-434px 0 0 -207px;width:414px;height:868px;border-radius:52px;background:#10261f;padding:12px;box-shadow:0 30px 70px -20px #17362d66;transform-origin:center;flex:none}
+#scr{position:relative;width:100%;height:100%;border-radius:41px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.stat{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 24px 0;font-weight:700;font-size:14px}
+.stat span{display:flex;gap:7px;align-items:center}.stat .off{font-size:12px;color:var(--warn);background:var(--warnbg);border-radius:99px;padding:2px 9px}
+#menuBtn{display:none}
+#body{flex:1;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#body::-webkit-scrollbar{display:none}
+.pg{zoom:var(--z);padding:4px 20px 24px;display:flex;flex-direction:column;gap:14px;min-height:100%}
+.top{display:flex;align-items:center;gap:6px;min-height:44px;margin:0 -8px 0 -10px}
+.top h1{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.3px;flex:1}
+.top.root{margin-left:0}
+.icb{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--p);flex:none}.icb.bk{color:var(--ink);width:36px}
+.icb:hover{background:#0000000a}
+.sub{color:var(--mut);font-size:14.5px;margin-top:-12px}
+.sec{font-size:19px;font-weight:700;letter-spacing:-.2px;margin:4px 0 -4px;display:flex;justify-content:space-between;align-items:center}
+.sec button{font-size:14px;color:var(--p);font-weight:700;min-height:44px;margin:-12px 0;padding:0 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-height:70px;text-align:left}
+button.row:hover,.card.tap:hover{border-color:#A9CDB9}
+.row .tx{flex:1}.row b{display:block;font-size:16px;line-height:1.25}.row small{display:block;font-size:13.5px;color:var(--mut);line-height:1.3;margin-top:2px}
+.ib{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--p);display:grid;place-items:center;flex:none;position:relative}
+.ib.blue{background:var(--bluebg);color:var(--blue)}.ib.red{background:var(--redbg);color:var(--red)}.ib.or{background:#F8E9DA;color:#8a5a2a}
+.ib i{position:absolute;right:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;border:2px solid #fff}
+.row>svg:last-child{color:var(--mut)}.row>svg.ok:last-child{color:var(--p)}
+.bar{height:6px;border-radius:9px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--p);border-radius:9px;transition:width .3s}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font-weight:700;font-size:16.5px;padding:8px 46px;text-align:center;position:relative;border:1px solid transparent;line-height:1.2}
+.btn>svg{position:absolute;left:16px}
+.btn.p{background:var(--p);color:#fff}.btn.p:hover{background:#125b3f}.btn.s{background:#fff;border-color:var(--line);color:var(--p)}.btn.f{background:var(--soft);color:var(--dark)}.btn.d{background:var(--red);color:#fff}
+.btn:active{transform:scale(.985)}.btn[disabled]{opacity:.5}
+.btns{display:grid;gap:10px;margin-top:8px}
+.info{border-radius:14px;padding:14px 15px;background:var(--soft);color:var(--dark);font-size:14.5px;line-height:1.35}
+.info b{display:flex;gap:9px;align-items:center;font-size:15.5px;margin-bottom:5px}
+.info.w{background:var(--warnbg);color:#74460a}.info.r{background:var(--redbg);color:#8d2530}
+.fld{display:block}.fld>span{display:block;font-size:14.5px;font-weight:600;color:#476157;margin-bottom:7px}
+.fld input,.fld select,.fld textarea,.inp{width:100%;height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:17px;outline-offset:0}
+.fld textarea{height:auto;padding:12px 14px;resize:vertical}
+.fld select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23587065' stroke-width='2'%3E%3Cpath d='m4 7 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+.fld.bad input{border-color:var(--red);background:#fff8f8}.er{color:var(--red);font-size:14px;font-weight:600;display:flex;gap:6px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.seg button{min-height:50px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--p);font-weight:700;text-align:center;font-size:15.5px}
+.seg .on{background:var(--soft);border-color:var(--soft);color:var(--dark)}
+.chips{display:flex;gap:8px}.chips button{flex:1;min-height:44px;border-radius:99px;background:#F1F4EF;font-size:14px;font-weight:600;text-align:center;padding:0 8px;color:#476157}
+.chips.wh button{background:#fff}.chips .on,.chips.wh .on{background:var(--soft);color:var(--dark);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700;background:var(--soft);color:var(--dark)}
+.chip.yellow{background:var(--warnbg);color:var(--warn)}.chip.red{background:var(--redbg);color:var(--red)}.chip.gray{background:#E4EAE4;color:#4a5f56}
+.met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.met button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:left}
+.met .h{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;color:#476157;line-height:1.15}.met .ib{width:34px;height:34px;border-radius:10px}
+.met strong{display:block;font-size:25px;letter-spacing:-.5px;margin-top:7px;line-height:1.15}.met small{font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.big{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.hero{background:var(--dark);color:#fff;border-radius:20px;padding:17px;position:relative;overflow:hidden;display:block;width:100%}
+.hero .l{color:#DDF0B0;font-size:14.5px;font-weight:600;position:relative}.hero .orb{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.hero .big{margin:4px 0 2px;position:relative}.hero p{font-size:13.5px;position:relative;color:#E4F2E7}
+.tabs{height:86px;flex:none;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 2px 0;position:relative}
+.tabs:after{content:"";position:absolute;bottom:7px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:4px;background:var(--ink)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#476157;height:58px;white-space:nowrap;letter-spacing:-.2px}
+.tabs span{width:50px;height:31px;border-radius:12px;display:grid;place-items:center}.tabs .on{color:var(--p);font-weight:700}.tabs .on span{background:var(--soft)}
+.tgl{width:50px;height:30px;border-radius:99px;background:#CBD6CF;position:relative;flex:none;transition:.2s}.tgl:after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+[aria-checked=true] .tgl{background:var(--p)}[aria-checked=true] .tgl:after{left:23px}
+/* лист ва хабар */
+#ov{position:absolute;inset:0;background:#10261f73;z-index:20;display:flex;align-items:flex-end}
+#ov[hidden],#toast[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-height:86%;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px 26px;display:flex;flex-direction:column;gap:13px;animation:up .22s}
+.sheet h2{font-size:21px;line-height:1.2;display:flex;justify-content:space-between;gap:8px;align-items:center}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#toast{position:absolute;left:16px;right:16px;bottom:98px;z-index:30;background:#17362D;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 10px 30px #0003;animation:up .2s}
+#toast span{flex:1}#toast button{color:#DDF0B0;font-weight:700;min-height:44px;margin:-8px 0;padding:0 4px}
+/* экранларга хос */
+.drops{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}.drops i{width:32px;height:34px;border-radius:9px;background:var(--bluebg)}.drops .on{background:var(--blue)}
+.ring{width:156px;height:156px;border-radius:50%;background:var(--bluebg);margin:4px auto 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--blue)}.ring b{font-size:26px;color:var(--ink);margin-top:6px}.ring small{color:var(--mut);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 0;font-size:13px;font-weight:700}.days i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;margin:7px auto 0;background:var(--track);color:#fff}.days .on i{background:var(--p)}.days .now{border-color:var(--p)}
+.otp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.otp input{height:76px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:center;font-size:30px;font-weight:700;width:100%}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pick button{min-height:49px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;display:flex;align-items:center;gap:9px;padding:0 13px;color:var(--ink)}.pick .on{background:var(--soft);border-color:var(--p);color:var(--dark)}
+.srch{position:relative}.srch svg{position:absolute;left:14px;top:15px;color:var(--mut)}.srch input{padding-left:44px}
+.cam{background:#223F37;border-radius:18px;padding:22px 20px 16px;text-align:center;color:#fff;position:relative;font-weight:600;font-size:14.5px}
+.cam:before{content:"";position:absolute;inset:20px;background:linear-gradient(#CFE8A8,#CFE8A8) 0 0/36px 3px,linear-gradient(#CFE8A8,#CFE8A8) 0 0/3px 36px,linear-gradient(#CFE8A8,#CFE8A8) 100% 0/36px 3px,linear-gradient(#CFE8A8,#CFE8A8) 100% 0/3px 36px,linear-gradient(#CFE8A8,#CFE8A8) 0 100%/36px 3px,linear-gradient(#CFE8A8,#CFE8A8) 0 100%/3px 36px,linear-gradient(#CFE8A8,#CFE8A8) 100% 100%/36px 3px,linear-gradient(#CFE8A8,#CFE8A8) 100% 100%/3px 36px;background-repeat:no-repeat;pointer-events:none}
+.cam svg{margin:26px auto 18px}.cam.on:after{content:"";position:absolute;left:24px;right:24px;height:3px;background:#DDF0B0;top:20%;animation:scan 1.1s infinite alternate}@keyframes scan{to{top:78%}}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}.steps li{display:flex;gap:12px;font-size:16px;line-height:1.35}.steps i{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--dark);font-style:normal;font-weight:700;display:grid;place-items:center;flex:none;font-size:14px}.steps .say{background:var(--soft);border-radius:10px;box-shadow:0 0 0 6px var(--soft)}
+.vbars{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;height:130px}.vbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;color:var(--mut);gap:7px}.vbars i{width:100%;max-width:26px;border-radius:7px;background:#CFE9DA}.vbars .on i{background:var(--p)}.vbars .on{font-weight:700;color:var(--ink)}
+.fig{background:var(--soft);border-radius:18px;position:relative;display:grid;place-items:center;padding:16px;overflow:hidden}.fig.dk{background:var(--dark);color:#fff}.fig>b{position:absolute;left:16px;top:14px;font-size:14.5px}
+.man .a1,.man .a2,.man .hd,.man .g1,.man .g2{transform-box:fill-box}.man .a1{transform-origin:100% 0}.man .a2{transform-origin:0 0}.man .g1{transform-origin:100% 0}.man .g2{transform-origin:0 0}.man .hd{transform-origin:50% 100%}
+.mv .a1{animation:a1 1.6s infinite alternate ease-in-out}.mv .a2{animation:a2 1.6s infinite alternate ease-in-out}@keyframes a1{to{transform:rotate(62deg)}}@keyframes a2{to{transform:rotate(-62deg)}}
+.mv.neck .hd{animation:hd 1.4s infinite alternate ease-in-out}@keyframes hd{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}.mv.joint .g1{animation:g1 1.3s infinite alternate}.mv.joint .g2{animation:g2 1.3s infinite alternate}@keyframes g1{to{transform:rotate(18deg)}}@keyframes g2{to{transform:rotate(-18deg)}}
+.play{position:absolute;bottom:14px;width:62px;height:62px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;border:3px solid var(--soft)}
+.av{width:62px;height:62px;border-radius:50%;background:var(--soft);color:var(--dark);display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.msg{border-radius:16px;padding:12px 14px;font-size:15.5px;max-width:86%;line-height:1.35}.msg.me{background:var(--p);color:#fff;align-self:flex-end}.msg.ai{background:#fff;border:1px solid var(--line);align-self:flex-start;display:grid;gap:10px}
+.chat{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+.mic{width:168px;height:168px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:34px auto 12px}.mic span{width:118px;height:118px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 20px #176b4b22}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15.5px}.kv span:last-child{color:var(--mut);text-align:right}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.lead{font-size:27px;font-weight:700;line-height:1.18;letter-spacing:-.5px}
+input[type=range]{width:100%;accent-color:var(--p);height:44px}
+/* инклюзив */
+.hc{--line:#6c8478;--mut:#2f463c;--p:#0b5136;--ink:#0a1f18;--track:#aebdb4}
+.calm *,.calm *:before,.calm *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.pg h1,.pg h2,.pg b,.pg p,.pg small,.pg .btn{overflow-wrap:anywhere;hyphens:auto}.pg h1{min-width:0}
+/* ---- ҳақиқий телефонда: рамкасиз ---- */
+@media(max-width:900px){#app{grid-template-columns:236px minmax(0,1fr)}}
+@media(max-width:640px){
+#app{display:block}#side{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:60;transform:translateX(-102%);transition:transform .22s;visibility:hidden}#app.open #side{transform:none;visibility:visible}#app.open:after{content:"";position:fixed;inset:0;background:#0007;z-index:50}
+#frame{inset:0;margin:0;width:100%;height:100%;border-radius:0;padding:0;transform:none!important;box-shadow:none}#scr{border-radius:0}
+.stat{padding:0 12px 0 8px}.stat .tm{display:none}#menuBtn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;font-weight:700;color:var(--p)}
+}
+@media print{body{overflow:visible;background:#fff}#app>*{display:none!important}#print{display:block!important;padding:20px}}
+#print{display:none}
+</style></head><body>
+<div id="app"><aside id="side" aria-label="Экранлар рўйхати"><div class="brand"><span class="lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20S3 14.500 3 8.700A4.700 4.700 0 0 1 12 6.600 4.700 4.700 0 0 1 21 8.700C21 14.500 12 20 12 20z"/></svg></span><div><b>Соғлом ҳаёт 30+</b><small>Макет • намунавий маълумот</small></div></div>
+<input id="find" type="search" placeholder="Экран қидириш" aria-label="Экран қидириш" autocomplete="off"><div id="list"></div>
+<div class="tools"><button data-step="-1" aria-label="Олдинги экран">←</button><button data-step="1" aria-label="Кейинги экран">→</button><button data-act="reset" style="flex:2">Бошидан</button></div></aside>
+<main id="stage"><div id="frame"><div id="scr"><div class="stat"><span class="tm">9:41</span><button id="menuBtn" data-act="menu">☰ Экранлар</button><span id="net"></span></div><div id="body"></div><nav class="tabs" id="tabs" aria-label="Асосий меню"></nav></div></div></main></div><div id="print"></div>
+<script>
+const RULES={"version":"1.0.0","status":"draft","note":"Клиник ревьюер тасдиғигача draft. Манба: PROMPT.md 5-бўлим, ТЗ v2.0 3-бўлим.","evaluation":"Bands tartib bilan tekshiriladi, birinchi mos kelgani olinadi. any ichidagi shartlardan bittasi bajarilsa band mos keladi; any yo'q band - standart holat.","metrics":{"glucose":{"unit":"ммоль/л","decimals":1,"input":{"primary":{"min":"1.0","max":"35.0"}},"contexts":{"fasting":[{"any":[{"field":"primary","op":"lt","value":"3.0"}],"status":"red","urgent":true,"message":"glucose_low"},{"any":[{"field":"primary","op":"lt","value":"4.0"}],"status":"yellow","message":"glucose_low"},{"any":[{"field":"primary","op":"gte","value":"7.0"}],"status":"red","message":"glucose_fasting_red"},{"any":[{"field":"primary","op":"gte","value":"6.0"}],"status":"yellow","message":"glucose_fasting_yellow"},{"status":"green","message":"glucose_green"}],"after_meal":[{"any":[{"field":"primary","op":"lt","value":"3.0"}],"status":"red","urgent":true,"message":"glucose_low"},{"any":[{"field":"primary","op":"lt","value":"4.0"}],"status":"yellow","message":"glucose_low"},{"any":[{"field":"primary","op":"gte","value":"11.1"}],"status":"red","message":"glucose_after_meal_red"},{"any":[{"field":"primary","op":"gte","value":"7.8"}],"status":"yellow","message":"glucose_after_meal_yellow"},{"status":"green","message":"glucose_green"}]}},"bp":{"unit":"мм сим. уст.","decimals":0,"input":{"primary":{"min":"50","max":"300"},"secondary":{"min":"30","max":"200"}},"contexts":{"default":[{"any":[{"field":"primary","op":"gte","value":"180"},{"field":"secondary","op":"gte","value":"120"}],"status":"red","urgent":true,"message":"bp_urgent"},{"any":[{"field":"primary","op":"gte","value":"140"},{"field":"secondary","op":"gte","value":"90"}],"status":"red","message":"bp_red"},{"any":[{"field":"primary","op":"gte","value":"130"},{"field":"secondary","op":"gte","value":"85"}],"status":"yellow","message":"bp_yellow"},{"any":[{"field":"primary","op":"lt","value":"90"},{"field":"secondary","op":"lt","value":"60"}],"status":"yellow","message":"bp_low"},{"status":"green","message":"bp_green"}]}},"bmi":{"unit":"кг/м²","decimals":null,"suppressed_in_pregnancy":true,"contexts":{"default":[{"any":[{"field":"primary","op":"gte","value":"30"}],"status":"red","message":"bmi_red"},{"any":[{"field":"primary","op":"gte","value":"25"}],"status":"yellow","message":"bmi_yellow"},{"any":[{"field":"primary","op":"lt","value":"18.5"}],"status":"yellow","message":"bmi_low"},{"status":"green","message":"bmi_green"}]}},"waist":{"unit":"см","decimals":1,"suppressed_in_pregnancy":true,"input":{"primary":{"min":"40","max":"200"}},"contexts":{"male":[{"any":[{"field":"primary","op":"gt","value":"102"}],"status":"red","message":"waist_high"},{"any":[{"field":"primary","op":"gt","value":"94"}],"status":"yellow","message":"waist_high"},{"status":"green","message":"waist_green"}],"female":[{"any":[{"field":"primary","op":"gt","value":"88"}],"status":"red","message":"waist_high"},{"any":[{"field":"primary","op":"gt","value":"80"}],"status":"yellow","message":"waist_high"},{"status":"green","message":"waist_green"}]}}},"profile_input":{"height_cm":{"min":"120","max":"220"},"weight_kg":{"min":"30","max":"250"},"waist_cm":{"min":"40","max":"200"},"min_age":30},"survey":{"symptoms":["dry_mouth","sleepy_after_meal","fatigue","thirst","headache"],"symptom_points":1,"age":{"from":45,"points":1},"bmi":[{"from":"30","points":2},{"from":"25","points":1}],"family_diabetes_points":2,"family_hypertension_points":1,"unknown_limit":3,"red_from":6,"yellow_from":3},"messages":{"glucose_green":"Қанд меъёрда","glucose_low":"Қанд паст. Зудлик билан шифокорга ёки 103 га мурожаат қилинг","glucose_fasting_yellow":"Предиабет хавфи! Ширинлик ва оқ нонни тўхтатинг, 40 дақиқа юринг","glucose_fasting_red":"Диққат! Қанд юқори. Оилавий поликлиника шифокорига кўрининг","glucose_after_meal_yellow":"Кечки овқатни енгил сабзавотли салат билан алмаштиринг","glucose_after_meal_red":"Шифокор кўриги зарур!","bp_green":"Босим меъёрда","bp_low":"Босим меъёрдан паст, шифокорга кўрининг","bp_yellow":"Туз истеъмолини камайтиринг ва дам олинг","bp_red":"Босим меъёрдан юқори, шифокорга кўрининг","bp_urgent":"Кўкрак оғриғи, нафас қисиши, ҳолсизлик ёки нутқ бузилиши бўлса, дарҳол 103 га қўнғироқ қилинг","bmi_low":"Вазн меъёрдан кам, шифокор билан маслаҳатлашинг","bmi_green":"Вазнингиз меъёрда!","bmi_yellow":"Эҳтиёт чораси: ширинлик ва оқ нонни камайтиринг, 30 дақиқа пиёда юринг","bmi_red":"Хавф юқори: оилавий шифокор билан маслаҳатлашинг","waist_green":"Бел айланаси меъёрда","waist_high":"Бел айланаси меъёрдан юқори, шифокорга кўрининг","pregnancy":"Шифокорингиз тавсиясига амал қилинг","insufficient_data":"Маълумот етарли эмас","survey_next_step":"Поликлиникада текширтиринг","survey_green":"Ҳафталик кузатувни давом эттиринг"}};
+const FOODS=[{"id":"palov","name":"Тўй палови (ош)","unit":"ликопча","kcal":650,"approximate":false},{"id":"somsa","name":"Тандир сомса","unit":"дона","kcal":320,"approximate":false},{"id":"shorva","name":"Қайнатма шўрва","unit":"коса","kcal":280,"approximate":false},{"id":"oq_non","name":"Иссиқ оқ нон","unit":"бурда","kcal":140,"approximate":false},{"id":"salat","name":"Томорқа кўкатли салати","unit":"коса","kcal":55,"approximate":false}];
+const RECIPES=[{"slug":"mosh_shorva","title_uz":"Мош шўрва","cooking_method":"dimlama","ingredients":[{"tag":"mosh","name":"мош","amount":"1 пиёла"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"piyoz","name":"пиёз","amount":"1 дона"},{"tag":"kashnich","name":"кашнич","amount":"1 кафт"}],"steps_uz":["Мошни ювиб, сувда юмшагунча қайнатинг.","Тўғралган сабзи ва пиёзни қовурмасдан солинг, паст оловда 20 дақиқа пиширинг.","Кашнич сепиб тортинг."]},{"slug":"ismaloq_bug","title_uz":"Буғда пишган исмалоқли тухум","cooking_method":"steam","ingredients":[{"tag":"ismaloq","name":"исмалоқ","amount":"2 кафт"},{"tag":"tuxum","name":"тухум","amount":"2 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"}],"steps_uz":["Исмалоқни ювиб тўғранг.","Кўпиртирилган тухум ва шивит билан аралаштиринг.","Қолипда буғда 15 дақиқа пиширинг."]},{"slug":"karam_dimlama","title_uz":"Карам димлама","cooking_method":"dimlama","ingredients":[{"tag":"karam","name":"карам","amount":"ярим дона"},{"tag":"sabzi","name":"сабзи","amount":"2 дона"},{"tag":"pomidor","name":"помидор","amount":"2 дона"},{"tag":"piyoz","name":"пиёз","amount":"1 дона"}],"steps_uz":["Сабзавотларни йирик тўғранг.","Қозонга қават-қават териб, ярим пиёла сув қуйинг.","Қопқоғини ёпиб, паст оловда 40 дақиқа димланг."]},{"slug":"oshqovoq_duxovka","title_uz":"Духовкада ошқовоқ","cooking_method":"oven","ingredients":[{"tag":"oshqovoq","name":"ошқовоқ","amount":"4 бўлак"}],"steps_uz":["Ошқовоқни бўлакларга кесинг.","Духовкада юмшагунча, тахминан 40 дақиқа пиширинг.","Шакар қўшмасдан тортинг."]},{"slug":"lavlagi_salat","title_uz":"Лавлаги ва сабзи салати","cooking_method":"salad","ingredients":[{"tag":"lavlagi","name":"лавлаги","amount":"1 дона"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"limon","name":"лимон","amount":"ярим дона"}],"steps_uz":["Лавлагини қайнатиб совутинг.","Лавлаги ва хом сабзини қирғичдан ўтказинг.","Лимон шарбати билан аралаштиринг."]},{"slug":"achchiq_chuchuk","title_uz":"Помидор ва бодринг салати","cooking_method":"salad","ingredients":[{"tag":"pomidor","name":"помидор","amount":"2 дона"},{"tag":"bodring","name":"бодринг","amount":"2 дона"},{"tag":"piyoz","name":"пиёз","amount":"ярим дона"},{"tag":"kashnich","name":"кашнич","amount":"1 кафт"}],"steps_uz":["Сабзавотларни ювиб юпқа тўғранг.","Кашнич қўшиб аралаштиринг.","Туз ўрнига лимон ёки кўкат билан мазаланг."]},{"slug":"loviya_dimlama","title_uz":"Ловия димлама","cooking_method":"dimlama","ingredients":[{"tag":"loviya","name":"ловия","amount":"1 пиёла"},{"tag":"pomidor","name":"помидор","amount":"2 дона"},{"tag":"piyoz","name":"пиёз","amount":"1 дона"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"}],"steps_uz":["Ловияни тунда сувга ивитинг, сувини тўкиб янги сувда тўлиқ юмшагунча қайнатинг.","Тўғралган сабзавотларни қўшинг.","Паст оловда 30 дақиқа димланг."]},{"slug":"karam_salat","title_uz":"Хом карам салати","cooking_method":"salad","ingredients":[{"tag":"karam","name":"карам","amount":"чорак дона"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"},{"tag":"limon","name":"лимон","amount":"ярим дона"}],"steps_uz":["Карамни майда тўғраб, қўл билан юмшатинг.","Қирғичдан ўтган сабзи ва шивит қўшинг.","Лимон шарбати сепинг."]},{"slug":"chalop","title_uz":"Чалоп","cooking_method":"salad","ingredients":[{"tag":"qatiq","name":"қатиқ","amount":"2 пиёла"},{"tag":"bodring","name":"бодринг","amount":"2 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"},{"tag":"kashnich","name":"кашнич","amount":"1 кафт"}],"steps_uz":["Қатиқни совуқ қайнаган сув билан суюлтиринг.","Майда тўғралган бодринг ва кўкатларни қўшинг.","Совуқ ҳолда тортинг."]},{"slug":"sabzi_bug","title_uz":"Буғда пишган сабзи","cooking_method":"steam","ingredients":[{"tag":"sabzi","name":"сабзи","amount":"3 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"}],"steps_uz":["Сабзини узунасига кесинг.","Буғда 15 дақиқа пиширинг.","Шивит сепиб тортинг."]},{"slug":"moshkichiri","title_uz":"Енгил мошкичири","cooking_method":"dimlama","ingredients":[{"tag":"mosh","name":"мош","amount":"1 пиёла"},{"tag":"guruch","name":"гуруч","amount":"ярим пиёла"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"piyoz","name":"пиёз","amount":"1 дона"}],"steps_uz":["Мошни ярим пишгунча қайнатинг.","Гуруч, сабзи ва пиёзни қовурмасдан қўшинг.","Паст оловда юмшагунча димланг."]},{"slug":"oshqovoq_shorva","title_uz":"Ошқовоқ шўрва","cooking_method":"dimlama","ingredients":[{"tag":"oshqovoq","name":"ошқовоқ","amount":"3 бўлак"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"piyoz","name":"пиёз","amount":"1 дона"}],"steps_uz":["Сабзавотларни тўғраб, сувда юмшагунча пиширинг.","Эзиб, бир хил ҳолга келтиринг.","Кўкат билан тортинг."]},{"slug":"ismaloq_salat","title_uz":"Исмалоқ салати","cooking_method":"salad","ingredients":[{"tag":"ismaloq","name":"исмалоқ","amount":"2 кафт"},{"tag":"tuxum","name":"тухум","amount":"1 дона"},{"tag":"bodring","name":"бодринг","amount":"1 дона"}],"steps_uz":["Исмалоқни оқар сувда яхшилаб ювинг.","Тўлиқ қайнатилган тухум ва бодрингни тўғранг.","Аралаштириб дарҳол тортинг."]},{"slug":"tovuq_karam","title_uz":"Товуқли карам димлама","cooking_method":"dimlama","ingredients":[{"tag":"karam","name":"карам","amount":"чорак дона"},{"tag":"tovuq","name":"товуқ гўшти","amount":"2 бўлак"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"pomidor","name":"помидор","amount":"1 дона"}],"steps_uz":["Товуқнинг терисини олиб ташланг.","Сабзавотлар билан қозонга теринг, озгина сув қуйинг.","Гўшт ичигача тўлиқ пишгунча, камида 45 дақиқа димланг."]},{"slug":"loviya_salat","title_uz":"Ловия салати","cooking_method":"salad","ingredients":[{"tag":"loviya","name":"ловия","amount":"1 пиёла"},{"tag":"pomidor","name":"помидор","amount":"1 дона"},{"tag":"piyoz","name":"пиёз","amount":"ярим дона"},{"tag":"kashnich","name":"кашнич","amount":"1 кафт"}],"steps_uz":["Ловияни тунда ивитиб, тўлиқ юмшагунча қайнатинг ва совутинг.","Помидор ва пиёзни тўғранг.","Кашнич билан аралаштиринг."]},{"slug":"lavlagi_duxovka","title_uz":"Духовкада лавлаги","cooking_method":"oven","ingredients":[{"tag":"lavlagi","name":"лавлаги","amount":"2 дона"},{"tag":"suzma","name":"сузма","amount":"2 қошиқ"}],"steps_uz":["Лавлагини ювиб, қоғозга ўранг.","Духовкада юмшагунча, тахминан 1 соат пиширинг.","Тўғраб, сузма билан тортинг."]},{"slug":"pomidor_duxovka","title_uz":"Духовкада помидор ва тухум","cooking_method":"oven","ingredients":[{"tag":"pomidor","name":"помидор","amount":"2 дона"},{"tag":"tuxum","name":"тухум","amount":"2 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"}],"steps_uz":["Помидорни тўғраб идишга солинг.","Устига тухум чақинг.","Духовкада тухум тўлиқ қотгунча пиширинг, шивит сепинг."]},{"slug":"bodring_suzma","title_uz":"Сузмали бодринг","cooking_method":"salad","ingredients":[{"tag":"bodring","name":"бодринг","amount":"3 дона"},{"tag":"suzma","name":"сузма","amount":"3 қошиқ"},{"tag":"shivit","name":"шивит","amount":"1 кафт"}],"steps_uz":["Бодрингни тўғранг.","Сузма ва шивит билан аралаштиринг.","Туз қўшмасдан тортинг."]},{"slug":"sabzavot_dimlama","title_uz":"Сабзавотли димлама","cooking_method":"dimlama","ingredients":[{"tag":"kartoshka","name":"картошка","amount":"2 дона"},{"tag":"sabzi","name":"сабзи","amount":"2 дона"},{"tag":"karam","name":"карам","amount":"чорак дона"},{"tag":"oshqovoq","name":"ошқовоқ","amount":"2 бўлак"},{"tag":"pomidor","name":"помидор","amount":"2 дона"}],"steps_uz":["Ҳамма сабзавотни йирик тўғранг.","Қозонга теринг, ярим пиёла сув қуйинг.","Паст оловда 45 дақиқа димланг."]},{"slug":"mosh_salat","title_uz":"Мош салати","cooking_method":"salad","ingredients":[{"tag":"mosh","name":"мош","amount":"1 пиёла"},{"tag":"bodring","name":"бодринг","amount":"1 дона"},{"tag":"pomidor","name":"помидор","amount":"1 дона"},{"tag":"shivit","name":"шивит","amount":"1 кафт"}],"steps_uz":["Мошни юмшагунча қайнатиб совутинг.","Тўғралган сабзавотларни қўшинг.","Шивит билан аралаштиринг."]},{"slug":"karam_duxovka","title_uz":"Духовкада карам","cooking_method":"oven","ingredients":[{"tag":"karam","name":"карам","amount":"ярим дона"},{"tag":"sarimsoq","name":"саримсоқ","amount":"2 бўлак"}],"steps_uz":["Карамни қалин бўлакларга кесинг.","Майдаланган саримсоқ сепинг.","Духовкада 35 дақиқа пиширинг."]},{"slug":"sabzi_salat","title_uz":"Сабзи ва саримсоқ салати","cooking_method":"salad","ingredients":[{"tag":"sabzi","name":"сабзи","amount":"2 дона"},{"tag":"sarimsoq","name":"саримсоқ","amount":"1 бўлак"},{"tag":"suzma","name":"сузма","amount":"2 қошиқ"}],"steps_uz":["Сабзини қирғичдан ўтказинг.","Саримсоқ ва сузма қўшинг.","Аралаштириб тортинг."]},{"slug":"kokat_shorva","title_uz":"Кўкатли шўрва","cooking_method":"dimlama","ingredients":[{"tag":"kashnich","name":"кашнич","amount":"2 кафт"},{"tag":"shivit","name":"шивит","amount":"1 кафт"},{"tag":"kartoshka","name":"картошка","amount":"1 дона"},{"tag":"sabzi","name":"сабзи","amount":"1 дона"},{"tag":"tuxum","name":"тухум","amount":"1 дона"}],"steps_uz":["Картошка ва сабзини сувда қайнатинг.","Кўпиртирилган тухумни аралаштириб қуйинг, тўлиқ пишиши учун 3 дақиқа қайнатинг.","Кўкатларни қўшиб оловдан олинг."]},{"slug":"oshqovoq_bug","title_uz":"Буғда пишган ошқовоқ ва сабзи","cooking_method":"steam","ingredients":[{"tag":"oshqovoq","name":"ошқовоқ","amount":"3 бўлак"},{"tag":"sabzi","name":"сабзи","amount":"2 дона"}],"steps_uz":["Сабзавотларни бир хил ўлчамда кесинг.","Буғда 20 дақиқа пиширинг.","Кўкат билан тортинг."]}];
+const SEASON={"status":"draft","source":"Лойиҳа жамоаси қоралама рўйхати, агроном текшируви шарт.","products":[{"tag":"ismaloq","name":"исмалоқ"},{"tag":"kashnich","name":"кашнич"},{"tag":"shivit","name":"шивит"},{"tag":"lavlagi","name":"лавлаги"},{"tag":"sabzi","name":"сабзи"},{"tag":"oshqovoq","name":"ошқовоқ"},{"tag":"karam","name":"карам"},{"tag":"pomidor","name":"помидор"},{"tag":"bodring","name":"бодринг"},{"tag":"mosh","name":"мош"},{"tag":"loviya","name":"ловия"}],"months":{"1":["karam","sabzi","lavlagi","oshqovoq","mosh","loviya"],"2":["karam","sabzi","lavlagi","oshqovoq","mosh","loviya"],"3":["ismaloq","kashnich","shivit","sabzi","mosh"],"4":["ismaloq","kashnich","shivit"],"5":["ismaloq","kashnich","shivit","bodring","karam"],"6":["bodring","pomidor","kashnich","shivit","karam"],"7":["pomidor","bodring","kashnich","shivit","sabzi","lavlagi"],"8":["pomidor","bodring","loviya","sabzi","lavlagi"],"9":["pomidor","bodring","loviya","mosh","oshqovoq","sabzi"],"10":["oshqovoq","karam","sabzi","lavlagi","mosh","loviya"],"11":["oshqovoq","karam","sabzi","lavlagi","mosh","loviya"],"12":["karam","sabzi","lavlagi","oshqovoq","mosh","loviya"]}};
+/* Рус тили луғати: «ўзбекча = русча». # — рақам, {бир|икки|беш} — рус тилидаги сон шакли */
+const RU=Object.fromEntries(`
+☰ Экранлар = ☰ Экраны
+Соғлом = Здоровая
+ҳаёт #+ = жизнь #+
+Соғлом ҳаёт #+ = Здоровая жизнь #+
+Саломатлик сари бирга = Вместе к здоровью
+Ҳар куни ўзингизга ғамхўрлик қилинг = Заботьтесь о себе каждый день
+Сув, ҳаракат, овқатланиш ва саломатлик кўрсаткичларини бир жойда кузатинг. = Следите за водой, движением, питанием и показателями здоровья в одном месте.
+Асосий интерфейс = Язык интерфейса
+Бошлаш = Начать
+Интернетсиз режим = Работа без интернета
+Асосий меню = Главное меню
+Макет = Макет
+намунавий маълумот = демоданные
+намунавий маълумотлар = демоданные
+# Кириш ва танишув = # Вход и знакомство
+Хуш келибсиз = Добро пожаловать
+Тилни танланг = Выберите язык
+Муҳим маълумот = Важная информация
+Шахсий маълумотлар = Личные данные
+Тана кўрсаткичлари = Показатели тела
+# Кунлик назорат = # Каждый день
+Бош саҳифа = Главная
+Сув ичиш = Вода
+Сув қўшилди = Вода добавлена
+Ҳафталик одат = Привычка недели
+Одатни танланг = Выберите привычку
+Менинг ютуқларим = Мои достижения
+# Саломатлик = # Здоровье
+Саломатлик харитаси = Карта здоровья
+Янги кўрсаткич = Новый показатель
+Глюкоза = Глюкоза
+Глюкоза киритиш = Ввод глюкозы
+Натижа сақланди = Результат сохранён
+Эътибор талаб этилади = Требуется внимание
+Қон босими = Давление
+Қон босимини киритиш = Ввод давления
+Тана вазни индекси = Индекс массы тела
+Вазн тарихи = История веса
+Вазнни киритиш = Ввод веса
+Ҳафталик саволнома = Опрос недели
+Саволнома = Опрос
+Саволнома хулосаси = Итог опроса
+Ўлчовлар тарихи = История измерений
+Шифокор учун ҳисобот = Отчёт для врача
+Саломатлик паспорти = Паспорт здоровья
+Тиббий ҳужжатлар = Медицинские документы
+Ҳужжатни текшириш = Проверка документа
+Тиббий огоҳлантириш = Медицинское предупреждение
+# Овқатланиш = # Питание
+Овқатланиш = Питание
+AI калория сканери = AI-сканер калорий
+Таом аниқланди = Блюдо распознано
+Таомни киритиш = Ввод блюда
+Уйда нима бор? = Что есть дома?
+Мос рецептлар = Подходящие рецепты
+Мавсумий календарь = Сезонный календарь
+Ликопча қоидаси = Правило тарелки
+Ҳафталик меню = Меню на неделю
+Харид рўйхати = Список покупок
+Овқат кундалиги = Дневник питания
+Туз ва шакар = Соль и сахар
+# Ҳаракат ва гигиена = # Движение и гигиена
+Фаоллик = Активность
+Қадамлар = Шаги
+Гимнастика = Гимнастика
+Енгил ҳаракатлар = Лёгкие движения
+Машқ режими = Режим упражнения
+Гигиена ва уйқу = Гигиена и сон
+Гигиена қўлланмаси = Памятка по гигиене
+Уйқу кузатуви = Наблюдение за сном
+# Оила ва созламалар = # Семья и настройки
+Профиль = Профиль
+Оилавий кабинет = Семейный кабинет
+Оила аъзосини қўшиш = Добавить члена семьи
+Улашиш розилиги = Согласие на доступ
+Дори эслатмалари = Напоминания о лекарствах
+Дори эслатмаси = Напоминание о лекарстве
+Дори қайд этилди = Приём отмечен
+AI ёрдамчи = AI-помощник
+Овозли ёрдамчи = Голосовой помощник
+Хабарномалар = Уведомления
+Эслатмалар = Напоминания
+Поликлиника = Поликлиника
+Поликлиника алоқаси = Контакты поликлиники
+Шошилинч ёрдам = Экстренная помощь
+Қўнғироқ тасдиғи = Подтверждение звонка
+Созламалар = Настройки
+Инклюзив режим = Специальные возможности
+Махфийлик = Конфиденциальность
+Маълумотларни ўчириш = Удаление данных
+Ҳисоботни улашиш = Поделиться отчётом
+Улашиш тайёр = Доступ открыт
+Қурилмалар = Устройства
+Қурилмани улаш = Подключение устройства
+Бошидан = Сначала
+Экранлар рўйхати = Список экранов
+Экран қидириш = Поиск экрана
+Экран топилмади = Экран не найден
+Олдинги экран = Предыдущий экран
+Кейинги экран = Следующий экран
+Интерфейс тилини кейин ҳам ўзгартириш мумкин. = Язык интерфейса можно изменить и позже.
+Давом этиш = Продолжить
+Орқага = Назад
+Ушбу илова тиббий ташхис қўймайди ва шифокор рецепти ўрнини босмайди. У соғлом турмуш тарзига риоя қилиш ва кўрсаткичларни кузатиб бориш учун ёрдамчи воситадир. = Это приложение не ставит медицинский диагноз и не заменяет назначения врача. Оно помогает вести здоровый образ жизни и следить за показателями.
+Маълумотлардан фойдаланиш шартлари = Условия использования данных
+Шошилинч ҳолат = Экстренный случай
+Оғир ёки тўсатдан бошланган аломатларда иловадаги баҳони кутманг. = При тяжёлых или внезапных симптомах не ждите оценки приложения.
+Тушундим ва розиман = Понятно, согласен(на)
+Ассалому алайкум, = Здравствуйте,
+Салом = Здравствуйте
+Бугунги одатлар = Привычки на сегодня
+Ҳар бир кичик қадам муҳим = Важен каждый маленький шаг
+Кунлик # қадам = Ежедневные # {шаг|шага|шагов}
+# стакан = # {стакан|стакана|стаканов}
+# л = # л
+# мл = # мл
+Сабзавотлар = Овощи
+Бугун бажарилди = Сегодня выполнено
+Кунлик ҳаракат = Движение за день
+# қадам = # {шаг|шага|шагов}
+Кечки режа = План на вечер
+Саломатлик = Здоровье
+Овқат = Питание
+белгилаш = отметить
+бажарилди = выполнено
+Маълумотлар шу қурилмада сақланади. Оила, шифокор ва маҳалла статистикаси учун ҳар бир рухсат алоҳида берилади ва исталган вақтда бекор қилинади. = Данные хранятся на этом устройстве. Доступ для семьи, врача и статистики махалли даётся отдельно, и его можно отозвать в любое время.
+Тушундим = Понятно
+Ёпиш = Закрыть
+Фақат керакли маълумотлар = Только нужные данные
+Исм ва фамилия = Имя и фамилия
+Туғилган йил = Год рождения
+Жинс = Пол
+Аёл = Женский
+Эркак = Мужской
+Вилоят / туман = Область / район
+Маҳалла = Махалля
+Сизнинг назоратингизда = Под вашим контролем
+Маҳалла статистикасида шахсий маълумотлар кўрсатилмайди. = В статистике махалли личные данные не показываются.
+Кейинги қадам = Следующий шаг
+Ихтиёрий маълумотлар = Необязательные данные
+Бўй (см) = Рост (см)
+Вазн (кг) = Вес (кг)
+Бел айланаси (см) = Обхват талии (см)
+Оилавий тарих = Семейный анамнез
+Қандли диабет: Билмайман / қон босими: Йўқ = Диабет: не знаю / давление: нет
+Қандли диабет = Диабет
+Билмайман / қон босими = не знаю / давление
+Ҳа / қон босими = да / давление
+Йўқ / қон босими = нет / давление
+Ҳомиладорлик = Беременность
+Ёқилса, вазн ва бел баҳоланмайди = Если включено, вес и талия не оцениваются
+Ихтиёрий = Необязательно
+Билмасангиз, кейинчалик киритинг. Натижалар ташхис эмас. = Если не знаете, введите позже. Результаты не являются диагнозом.
+Профилни якунлаш = Завершить профиль
+Ҳозирча ўтказиб юбориш = Пока пропустить
+Ота-онада диабет = Диабет у родителей
+Билмайман = Не знаю
+Ота-онада қон босими = Гипертония у родителей
+Йўқ = Нет
+Ҳа = Да
+Шифокорингиз тавсиясига амал қилинг = Следуйте рекомендациям вашего врача
+Профиль тайёр = Профиль готов
+Профиль сақланди = Профиль сохранён
+Бугунги хабарлар = Сообщения за сегодня
+демо = демо
+Демо = Демо
+Сув ичиш эслатмаси = Напоминание о воде
+Кунлик одат = Ежедневная привычка
+Режангизни кўринг = Посмотрите свой план
+Қизил сигнал намунаси = Пример красного сигнала
+Хавф огоҳлантириши = Предупреждение о риске
+Оилавий таклиф = Семейное приглашение
+Розиликни текширинг = Проверьте согласие
+Эслатма созламалари = Настройки напоминаний
+Ҳаммасини ўқилган қилиш = Отметить всё прочитанным
+Бу ҳафта = Эта неделя
+Ҳар куни бир оз ҳаракат = Немного движения каждый день
+Ҳар куни бир = Немного движения
+оз ҳаракат = каждый день
+Ҳар куни сабзавот = Овощи каждый день
+Ўзингизга мос суръатда = В удобном для вас темпе
+# кунлик кузатув = Наблюдение за # {день|дня|дней}
+Ду = Пн
+Се = Вт
+Чо = Ср
+Па = Чт
+Жу = Пт
+Ша = Сб
+Як = Вс
+Одатни ўзгартириш = Изменить привычку
+Фақат битта одатни танланг = Выберите только одну привычку
+Ютуқлар = Достижения
+# кун фаоллик = Активность # {день|дня|дней}
+# мл сув қўшилди = Добавлено # мл воды
+Бекор қилиш = Отменить
+Бугун, # декабрь = Сегодня, # декабря
+Кунлик мақсад: # стакан = Цель на день: # {стакан|стакана|стаканов}
++ # стакан (# мл) = + # стакан (# мл)
+Сув тарихи = История воды
+Бугунги киритувлар = Записей за сегодня
+Шифокор чеклови = Ограничение врача
+Киритилмаган = Не указано
+Мослашувчан мақсад = Гибкая цель
+Сув миқдори шахсий эҳтиёжга боғлиқ; шифокор тавсия қилган чеклов бўлса, унга амал қилинг. = Количество воды зависит от личной потребности; если врач установил ограничение, соблюдайте его.
+Ҳали белгиланмаган = Ещё не отмечено
+Белги олиб ташланди = Отметка снята
+Соғлом танловлар ва оилавий режа = Здоровый выбор и семейный план
+Соғлом танловлар = Здоровый выбор
+AI камера = AI-камера
+Таомни суратга олинг ва порцияни аниқлаштиринг. = Сфотографируйте блюдо и уточните порцию.
+Камерани очиш → = Открыть камеру →
+Бугун сабзавот едим = Сегодня ел(а) овощи
+Кунлик # қадамдан бири = Один из # ежедневных шагов
+Маҳсулотлардан рецепт танлаш = Подбор рецепта по продуктам
+Ҳозир нималар етишади? = Что сейчас созревает?
+Оила учун овқатлар режаси = План питания для семьи
+Маҳсулот турларини тақсимлаш = Как распределить продукты
+Тарих ва тахминий порциялар = История и примерные порции
+Ўзингизга қулай ҳаракатни танланг = Выберите удобное для вас движение
+Бугунги қадамлар = Шаги за сегодня
+намуна = пример
+Намуна = Пример
+Анимацион гимнастика = Анимированная гимнастика
+Қисқа машқлар = Короткие упражнения
+Кунлик одатлар = Ежедневные привычки
+Кечаги дам олиш = Отдых прошлой ночью
+Қурилма улаш = Подключить устройство
+Гигиена ва уйқу белгиланди = Гигиена и сон отмечены
+Қўлларни ювиш = Мытьё рук
+Тиш гигиенаси = Гигиена зубов
+Эрталаб ва кечқурун = Утром и вечером
+Сабзавотларни ювиш = Мытьё овощей
+Уйқу режаси = Режим сна
+Кечқурун дам олиш = Вечерний отдых
+Гигиена бўйича йўриқнома = Инструкция по гигиене
+Қисқа ва тушунарли қўлланма = Коротко и понятно
+Кундаликни сақлаш = Сохранить дневник
+Тинглаяпман... = Слушаю...
+Намуна: «Бугун бир стакан сув ичдим». = Пример: «Сегодня я выпил(а) один стакан воды».
+Натижани тасдиқлаш = Подтвердить результат
+Макетда микрофон ёқилмайди. Тасдиқласангиз, кундаликка # мл сув ёзилади. = В макете микрофон не включается. После подтверждения в дневник добавится # мл воды.
+Натижалар тарихини кузатинг = Следите за историей результатов
+Меъёр = Норма
+Эътибор = Внимание
+Хавф = Риск
+Хавф сигнали = Сигнал риска
+Тиббий огоҳлантиришни ўқиш → = Читать медицинское предупреждение →
+ммоль/л = ммоль/л
+мм сим. уст. = мм рт. ст.
+ТВИ = ИМТ
+ТВИ (ИМТ) = ИМТ
+Вазн = Вес
+кг/м² = кг/м²
+кг = кг
+Аломатлар сўрови = Опрос о симптомах
+Аппаратсиз саволнома = Опрос без приборов
+Саломатлик тарихи = История здоровья
+Таҳлиллар ва ҳужжатлар = Анализы и документы
+Кўрсаткич қўшиш = Добавить показатель
+Ҳисобот = Отчёт
+# ёш = # {год|года|лет}
+Шахсий кабинет = Личный кабинет
+Яқин инсонлар билан боғланиш = Связь с близкими
+Шифокор белгилаган режа = План, назначенный врачом
+Овоз ва матн орқали = Голосом и текстом
+Махфийлик ва созламалар = Конфиденциальность и настройки
+Тил, шрифт, розилик = Язык, шрифт, согласие
+Тезкор ёрдам = Быстрая помощь
+Поликлиника ва # = Поликлиника и #
+Офлайн = Офлайн
+Сақланди = Сохранено
+Янги стакан кундаликка қўшилди. = Новый стакан добавлен в дневник.
+Бош саҳифага = На главную
+Бугунги сув = Вода за сегодня
+Бугун ҳали сув қайд этилмаган. = Сегодня вода ещё не отмечена.
+Ўчириш = Удалить
+Юрак ёки буйрак касаллигида шифокор сувни чеклаган бўлса, кунлик чегарани ёзинг. У формуладан устун туради. = Если при болезни сердца или почек врач ограничил воду, укажите дневной предел. Он важнее формулы.
+Кунлик чегара (мл) = Дневной предел (мл)
+Чекловни олиб ташлаш = Снять ограничение
+Сақлаш = Сохранить
+Масалан = Например
+#–# мл оралиғида киритинг = Введите от # до # мл
+#–# оралиғида киритинг = Введите от # до #
+Охирги стакан бекор қилинди = Последний стакан отменён
+Ўзингизга мос битта одат = Одна подходящая вам привычка
+Пиёда юриш = Ходьба пешком
+Қулай суръатда = В удобном темпе
+Эслаб туриш = С напоминанием
+Сабзавот қўшиш = Добавить овощи
+Кундалик овқатга = К ежедневной еде
+Бир вақтда дам олиш = Ложиться в одно время
+Танлаш = Выбрать
+# кун = # {день|дня|дней}
+Саломатлик одатлари кетма-кетлиги = Здоровые привычки подряд
+Биринчи қадам = Первый шаг
+Кунлик кузатувни бошладингиз = Вы начали ежедневное наблюдение
+Оилавий ҳамкорлик = Вместе с семьёй
+Яқин инсон билан боғланиш = Связь с близким человеком
+Менинг режам = Мой план
+Ҳафталик одатни танлаш = Выбор привычки недели
+Рақобат эмас, одат = Не соревнование, а привычка
+Вазн ёки тиббий натижалар учун балл берилмайди. = За вес и медицинские результаты баллы не начисляются.
+Ҳафталик одат танланди = Привычка недели выбрана
+Фақат розилик берилган маълумотлар = Только данные, на которые есть согласие
+Яқинларингиз билан = Вместе с близкими
+Муҳим хабарларни розилик асосида улашинг. = Делитесь важными сообщениями с согласия.
+Она = Мама
+Ота = Папа
+Фарзанд = Ребёнок
+Турмуш ўртоғи = Супруг(а)
+Ака-ука, опа-сингил = Брат или сестра
+Ака-ука = Брат или сестра
+Улашиш фаол = Доступ открыт
+# тур маълумот = # {вид|вида|видов} данных
+Огоҳлантиришга розилик = Согласие на оповещения
+Оила аъзосини таклиф қилиш = Пригласить члена семьи
+Назорат ўзингизда = Контроль у вас
+Ҳар бир аъзо исталган вақтда улашишни тўхтатиши мумкин. = Каждый участник может закрыть доступ в любое время.
+Давр = Период
+Охирги # кун = Последние # {день|дня|дней}
+Саломатлик ҳисоботи = Отчёт о здоровье
+# ўлчов = # {измерение|измерения|измерений}
+Аломатлар = Симптомы
+# сўровнома = # {опрос|опроса|опросов}
+PDF тайёрлаш (демо) = Подготовить PDF (демо)
+Хавфсиз улашиш = Безопасный доступ
+Саломатликни кузатиш = Наблюдение за здоровьем
+Оғир аломатларда иловадаги баҳони кутманг. Шошилинч хизматга мурожаат қилинг. = При тяжёлых симптомах не ждите оценки приложения. Обратитесь в экстренную службу.
+Охирги ўлчов = Последнее измерение
+Оч қоринга = Натощак
+Ўзгариш тарихи = История изменений
+# янв. = # янв.
+# фев. = # фев.
+# мар. = # мар.
+# апр. = # апр.
+# май = # мая
+# май. = # мая
+# июн. = # июн.
+# июл. = # июл.
+# авг. = # авг.
+# сен. = # сен.
+# окт. = # окт.
+# ноя. = # ноя.
+# дек. = # дек.
+# дек. # = # дек. #
+Охирги ўлчовлар = Последние измерения
+Барчаси = Все
+# ммоль/л = # ммоль/л
+Ўлчов қўшиш = Добавить измерение
+График = График
+Ўлчовлар = Измерения
+Охирги натижа = Последний результат
+# кунлик график = График за # {день|дня|дней}
+Юқори = Верхнее
+Паст = Нижнее
+Ўлчов тарихи = История измерений
+Қўшиш = Добавить
+Тахминий кўрсаткич = Примерный показатель
+Эҳтиёт чораси: ширинлик ва оқ нонни камайтиринг, # дақиқа пиёда юринг = Мера предосторожности: меньше сладкого и белого хлеба, ходите пешком # {минуту|минуты|минут}
+Бел айланаси меъёрдан юқори, шифокорга кўрининг = Обхват талии выше нормы, обратитесь к врачу
+Бир кўрсаткич, холос = Это лишь один показатель
+ТВИ соғлиқ ҳолатини тўлиқ тавсифламайди. Шахсий мақсадни шифокор билан белгилаш мумкин. = ИМТ не описывает здоровье полностью. Личную цель можно определить вместе с врачом.
+Маълумотни янгилаш = Обновить данные
+Маълумот янгиланди = Данные обновлены
+Охирги вазн = Последний вес
+Ўзгаришлар = Изменения
+Шахсий кузатув = Личное наблюдение
+Кунлик ўзгаришлар табиий. Илованинг мақсади кузатув, рақобат эмас. = Ежедневные колебания естественны. Цель приложения: наблюдение, а не соревнование.
+Вазн қўшиш = Добавить вес
+Ташхис эмас = Не диагноз
+Оғиз қуриши = Сухость во рту
+Тез чанқаш = Частая жажда
+Тез чарчаш = Быстрая утомляемость
+Бош оғриғи = Головная боль
+Кейинги саволлар = Следующие вопросы
+Шифокор қабули = Приём у врача
+Қабуллар тарихи = История приёмов
+Таҳлил ва расмлар = Анализы и снимки
+Глюкоза, босим, вазн = Глюкоза, давление, вес
+Улашиш ҳуқуқлари = Права доступа
+Розилик ва муддат = Согласие и срок
+Ҳужжат қўшиш = Добавить документ
+Ўлчаган натижангизни киритинг. = Введите измеренный результат.
+Глюкометр натижаси = Результат глюкометра
+Систолик / диастолик = Систолическое / диастолическое
+Тана вазни (кг) = Масса тела (кг)
+Бел айланаси = Обхват талии
+Сантиметрда = В сантиметрах
+Эҳтиёт бўлинг = Будьте внимательны
+Тахминан эмас, ўлчов қурилмасидан олинган рақамни киритинг. = Вводите не приблизительное число, а показание прибора.
+Натижа (ммоль/л) = Результат (ммоль/л)
+Ўлчов вақти = Время измерения
+Овқатдан сўнг = После еды
+Сана ва вақт = Дата и время
+Ўлчов контексти муҳим = Условия измерения важны
+Овқатдан кейинги вақтни ва ўзингизни қандай ҳис қилаётганингизни қайд этинг. = Отметьте, сколько времени прошло после еды и как вы себя чувствуете.
+Натижани сақлаш = Сохранить результат
+Юқори (систолик) = Верхнее (систол.)
+Паст (диастолик) = Нижнее (диастол.)
+Пульс (ихтиёрий) = Пульс (необязательно)
+Ўлчовни қайд этинг = Запишите измерение
+Натижа билан бирга аломатлар ва шифокор кўрсатмаларини ҳисобга олиш муҳим. = Вместе с результатом важно учитывать симптомы и указания врача.
+Сана = Дата
+Изоҳ (ихтиёрий) = Заметка (необязательно)
+Эрталабги ўлчов = Утреннее измерение
+охирги # кун = последние # {день|дня|дней}
+Босим = Давление
+# мм сим. уст. = # мм рт. ст.
+мм сим. уст. • # дек. # = мм рт. ст. • # дек. #
+# кг = # кг
+# см = # см
+PDF ҳисобот = PDF-отчёт
+Қанд меъёрда = Сахар в норме
+Қийматни тузатиш = Исправить значение
+Ўзгаришни сақлаш = Сохранить изменение
+Ўлчовни ўчириш = Удалить измерение
+Ўлчов янгиланди = Измерение обновлено
+Ўлчов ўчирилди = Измерение удалено
+Натижа ташхис эмас = Результат не является диагнозом
+Чегаралар ҳозирча қоралама, улар шифокор тасдиғидан кейин кучга киради. Шубҳа бўлса, шифокорга мурожаат қилинг. = Границы пока черновые и вступят в силу после утверждения врачом. При сомнениях обратитесь к врачу.
+Графикни кўриш = Посмотреть график
+Ўлчов натижаси тарихда = Результат сохранён в истории
+Қизил сигнал = Красный сигнал
+Тиббий кўрсаткични шифокор билан муҳокама қилинг. = Обсудите этот показатель с врачом.
+Илова дори-дармон буюрмайди. Шошилинч аломатларда тез ёрдамга мурожаат қилинг. = Приложение не назначает лекарства. При экстренных симптомах обратитесь в скорую помощь.
+Поликлиника билан алоқа = Связаться с поликлиникой
+# — шошилинч алоқа = # — экстренная связь
+Оилага хабар бериш = Сообщить семье
+Фақат розилик асосида = Только с согласия
+Оилавий поликлиника = Семейная поликлиника
+Ҳудудий алоқа рақамини тасдиқлаш талаб қилинади. = Нужно подтвердить местный номер для связи.
+Рақам киритилмаган = Номер не указан
+Поликлиника рақамини қўшиш = Добавить номер поликлиники
+Рақамни ўзгартириш = Изменить номер
+Шошилинч алоқа = Экстренная связь
+Тез тиббий ёрдам = Скорая медицинская помощь
+Шошилинч ҳолатда = В экстренном случае
+# га қўнғироқ (демо) = Позвонить # (демо)
+Демо хавфсизлиги = Безопасность демо
+Прототипда ҳақиқий қўнғироқ амалга ошмайди. Ҳақиқий ҳолатда телефонингиздан # га ўзингиз қўнғироқ қилинг. = В прототипе настоящий звонок не выполняется. В реальном случае сами позвоните # со своего телефона.
+Шошилинч бўлмаган мурожаат = Неэкстренное обращение
+Хабар тайёр (демо) = Сообщение готово (демо)
+Интернет йўқ, хабар ҳали юборилмади = Нет интернета, сообщение ещё не отправлено
+Аввал розилик беринг = Сначала дайте согласие
+Босим меъёрда = Давление в норме
+Овқатдан кейин уйқучанлик = Сонливость после еды
+Баъзида = Иногда
+Жавоблар ихтиёрий = Ответы необязательны
+Хавфни баҳолашда клиник тасдиқланган саволнома керак. Илова касалликни аниқламайди. = Для оценки риска нужен клинически утверждённый опросник. Приложение не определяет болезни.
+Хулосани кўриш = Посмотреть итог
+Жавоблар сақланди = Ответы сохранены
+Аломатлар турли сабабларга эга бўлиши мумкин. Натижани шифокор билан муҳокама қилинг. = У симптомов могут быть разные причины. Обсудите результат с врачом.
+Ҳафталик кузатувни давом эттиринг = Продолжайте еженедельное наблюдение
+Поликлиникада текширтиринг = Проверьтесь в поликлинике
+Қабул имкониятлари = Возможности приёма
+Шифокорга кўрсатиш = Показать врачу
+Ҳисобот тайёр = Отчёт готов
+Чоп этиш / PDF сақлаш = Печать / сохранить PDF
+Муддатли хавфсиз ҳавола = Безопасная ссылка на срок
+Фақат сиз танлаган ҳисобот = Только выбранный вами отчёт
+Рухсат муддати = Срок доступа
+# соат = # {час|часа|часов}
+Розилик = Согласие
+Ҳисобот олувчисини текширинг. Ҳавола исталган вақтда бекор қилиниши мумкин. = Проверьте получателя отчёта. Ссылку можно отозвать в любое время.
+Ҳавола яратиш (демо) = Создать ссылку (демо)
+Ҳали ҳужжат йўқ = Документов пока нет
+Таҳлилни PDF ёки расм шаклида сақланг. = Сохраните анализ в виде PDF или фото.
+Ҳужжат қўшиш (демо) = Добавить документ (демо)
+Махфий ҳужжат = Конфиденциальный документ
+AI фақат матнни ажратишга ёрдам беради. Ҳужжатни ўзингиз текшириб тасдиқлайсиз. = AI лишь помогает выделить текст. Документ проверяете и подтверждаете вы сами.
+Ҳали қабул қайд этилмаган. = Приёмы ещё не записаны.
+Янги қабул = Новый приём
+терапевт = терапевт
+Сана ва шифокорни ёзинг = Укажите дату и врача
+Фақат шифокор буюрган дорилар = Только лекарства, назначенные врачом
+Шахсий режа = Личный план
+Илова дори ёки дозани танламайди. Белгиланган режани ўзингиз киритинг. = Приложение не подбирает лекарства и дозы. Введите назначенный план сами.
+Шифокор белгилаган дори = Лекарство, назначенное врачом
+Намуна эслатма = Пример напоминания
+Қайд этиш (демо) = Отметить (демо)
+Эслатма қўшиш = Добавить напоминание
+Эслатмани ўчириш = Удалить напоминание
+Шахсий маълумот сизники = Личные данные принадлежат вам
+Маълумотлар фақат мақсад учун ва розилик асосида ишлатилади. = Данные используются только по назначению и с вашего согласия.
+Оилавий рухсатлар = Доступ для семьи
+Ким нимани кўра олади = Кто что может видеть
+Ҳисобот улашиш = Доступ к отчёту
+Фаол ҳавола = Активная ссылка
+Муддатли рухсат = Доступ на срок
+Маълумот экспорти = Экспорт данных
+Сизнинг нусхангиз = Ваша копия
+Алоҳида тасдиқ талаб қилинади = Требуется отдельное подтверждение
+тасдиқланган = подтверждено
+Глюкоза: # ммоль/л (намуна) = Глюкоза: # ммоль/л (пример)
+Ҳужжатни ўчириш = Удалить документ
+Ҳужжат ўчирилди = Документ удалён
+Ажратилган матн = Выделенный текст
+Кўрсаткич = Показатель
+Натижа: # ммоль/л (намуна) = Результат: # ммоль/л (пример)
+AI натижасини текширинг = Проверьте результат AI
+Таҳлилнинг асл ҳужжати асосий манба ҳисобланади. = Основным источником считается оригинал анализа.
+Тасдиқлаш (демо) = Подтвердить (демо)
+Ҳужжат сақланди = Документ сохранён
+Таомни рамка ичига жойланг = Поместите блюдо в рамку
+Суратни таҳлил қилиш (демо) = Анализировать фото (демо)
+Қўлда киритиш = Ввести вручную
+Тахминий баҳолаш = Примерная оценка
+Суратдан порция ёки ингредиентлар тўлиқ аниқланмайди. Бу макетда камера ёқилмайди, намуна расм ишлатилади. = По фото нельзя точно определить порцию и ингредиенты. В этом макете камера не включается, используется пример изображения.
+Маҳсулотларни белгиланг = Отметьте продукты
+Рецепт топиш = Найти рецепт
+# маҳсулот = # {продукт|продукта|продуктов}
+Мавсумий маҳсулотлар = Сезонные продукты
+Маҳсулот излаш = Поиск продукта
+Бундай маҳсулот топилмади = Такой продукт не найден
+қиш мавсуми = зимний сезон
+баҳор мавсуми = весенний сезон
+ёз мавсуми = летний сезон
+куз мавсуми = осенний сезон
+Қишки маҳсулотлар = Зимние продукты
+Баҳорги маҳсулотлар = Весенние продукты
+Ёзги маҳсулотлар = Летние продукты
+Кузги маҳсулотлар = Осенние продукты
+Маҳаллий мавжудликка мос танлов = Выбор по местной доступности
+Январь = Январь
+Февраль = Февраль
+Март = Март
+Апрель = Апрель
+Май = Май
+Июнь = Июнь
+Июль = Июль
+Август = Август
+Сентябрь = Сентябрь
+Октябрь = Октябрь
+Ноябрь = Ноябрь
+Декабрь = Декабрь
+Салат ва димлама = Салат и тушёные блюда
+Хом ёки димланган = Сырая или тушёная
+Қайнатилган салат = Варёная, в салате
+Духовкада ёки буғда = В духовке или на пару
+Шўрва ва димлама = Суп и тушёные блюда
+Димлама ва салат = Тушёные блюда и салат
+Буғда ёки салат = На пару или в салате
+Тайёр таомга = К готовому блюду
+Олдинги ой = Предыдущий месяц
+Кейинги ой = Следующий месяц
+Мослашувчан оилавий режа = Гибкий семейный план
+Кейинги = Следующая
+Сақланган = Сохранено
+Душанба = Понедельник
+Сешанба = Вторник
+Чоршанба = Среда
+Пайшанба = Четверг
+Жума = Пятница
+Мошли таом ва салат = Блюдо из маша и салат
+Қайнатма шўрва = Отварной суп
+Ловия ва сабзавотлар = Фасоль и овощи
+Томорқа салати = Салат с огорода
+Харид рўйхатини очиш = Открыть список покупок
+Режани ўзгартириш = Изменить план
+½ Сабзавот ва кўкат = ½ Овощи и зелень
+Турли рангдаги маҳсулотлар = Продукты разных цветов
+¼ Оқсил = ¼ Белок
+Мош, ловия, тухум, гўшт = Маш, фасоль, яйца, мясо
+¼ Дон маҳсулотлари = ¼ Зерновые
+Дон ёки бутун донли нон = Крупы или цельнозерновой хлеб
+Шахсий эҳтиёж = Личные потребности
+Бу умумий визуал йўриқнома, махсус парҳез ёки шифокор режасини алмаштирмайди. = Это общая наглядная памятка, она не заменяет специальную диету или план врача.
+Ярми сабзавот, чорак оқсил, чорак дон = Половина овощи, четверть белок, четверть зерновые
+Бугун = Сегодня
+Нонушта = Завтрак
+Тухум ва сабзавот = Яйца и овощи
+Тушлик = Обед
+Кечки овқат = Ужин
+Ҳали киритилмаган = Ещё не введено
+Яширин туз ва шакар = Скрытые соль и сахар
+Соғлом муқобиллар = Здоровые альтернативы
+Таом қўшиш = Добавить блюдо
+Таҳлил қилинмоқда… = Анализируем…
+Таом номи = Название блюда
+Тўй палови (ош) = Свадебный плов (ош)
+Тандир сомса = Тандырная самса
+Иссиқ оқ нон = Горячий белый хлеб
+Томорқа кўкатли салати = Салат с огородной зеленью
+Ўлчов бирлиги = Единица измерения
+# коса = # {коса|косы|кос}
+# дона = # шт
+# бурда = # {ломоть|ломтя|ломтей}
+Порция = Порция
+Кичик = Маленькая
+Ўртача = Средняя
+Катта = Большая
+~# ккал = ~# ккал
+Тахминан # қадам ёки # дақиқа юришга тенг. Бир кунда шарт эмас, бўлиб юринг. = Примерно равно # {шагу|шагам|шагам} или # {минуте|минутам|минутам} ходьбы. Необязательно за один день, можно разделить.
+Палов = Плов
+Палов (ош) = Плов (ош)
+# ликопча = # {тарелка|тарелки|тарелок}
+Порцияни аниқлаштиринг = Уточните порцию
+Кичик / ёғи кам = Маленькая / мало масла
+Тахминий = Примерно
+Ўртача порция = Средняя порция
+Танланган = Выбрано
+Катта / ёғли = Большая / жирная
+Бу тахмин = Это оценка
+Тахминан # қадам ёки ўртача тезликда # дақиқа юришга тенг. Бир кунда шарт эмас, бу мажбурий қадам ёки машқ ҳисобланмайди. = Примерно равно # {шагу|шагам|шагам} или # {минуте|минутам|минутам} ходьбы в среднем темпе. Необязательно за один день, это не обязательная норма шагов или упражнений.
+Кундаликка сақлаш = Сохранить в дневник
+Кундаликка сақланди = Сохранено в дневник
+Бошқа таом, қўлда киритиш = Другое блюдо, ввести вручную
+Қовурилмаган таомлар = Блюда без жарки
+# натижа = # {результат|результата|результатов}
+# дақиқа = # {минута|минуты|минут}
+# маҳсулот мос = подходящих продуктов: #
+Рецептни очиш = Открыть рецепт
+Яна # та рецепт = Ещё # {рецепт|рецепта|рецептов}
+Маҳсулотларни ўзгартириш = Изменить продукты
+Димлаш = Тушение
+Димлаш усули = Тушение
+Буғда = На пару
+Буғда пишириш = Приготовление на пару
+Духовкада = В духовке
+Духовкада пишириш = Приготовление в духовке
+Хом салат = Сырой салат
+# порция = # {порция|порции|порций}
+Масаллиқлар = Ингредиенты
+Тайёрлаш = Приготовление
+Овозли ўқиш (демо) = Прочитать вслух (демо)
+Рецептни сақлаш = Сохранить рецепт
+Рецепт сақланди = Рецепт сохранён
+Сақлангандан олиб ташлаш = Убрать из сохранённых
+Сақлангандан олиб ташланди = Убрано из сохранённых
+Рецепт қоралама, мутахассис текширувидан ўтмаган. = Рецепт черновой, специалист его ещё не проверил.
+Сақланган рецепт йўқ. Рецепт саҳифасида «Рецептни сақлаш»ни босинг. = Сохранённых рецептов нет. Нажмите «Сохранить рецепт» на странице рецепта.
+Меню янгиланди = Меню обновлено
+Меню янгиланди, харид рўйхатига # та маҳсулот қўшилди = Меню обновлено, в список покупок добавлено продуктов: #
+Меню асосида = По меню
+Олинди = Куплено
+Оила учун керакли миқдор = Нужное для семьи количество
+Кўкатлар = Зелень
+Маҳсулот қўшиш = Добавить продукт
+Менюга қайтиш = Вернуться к меню
+Қайси кунни ўзгартирамиз? = Какой день изменим?
+Номи = Название
+Номини ёзинг = Введите название
+Тахминий порция = Примерная порция
+Ёзув ўчирилди = Запись удалена
+Ширин чой = Сладкий чай
+Шакарни аста-секин камайтиришни синаб кўринг. = Попробуйте постепенно уменьшать сахар.
+Тузламалар = Соленья
+Янги сабзавотлардан ҳам фойдаланинг. = Используйте и свежие овощи.
+Пишлоқ ва нон = Сыр и хлеб
+Қадоқ маълумотларига назар ташланг. = Смотрите информацию на упаковке.
+Қадам = Шаги
+телефон сенсори (демо) = датчик телефона (демо)
+қўлда киритилган = введено вручную
+Мақсад: # қадам = Цель: # {шаг|шага|шагов}
+Ҳафталик фаоллик = Активность за неделю
+Ўзингизга қулай суръат = Удобный для вас темп
+Ноқулайлик ёки оғриқда машқни тўхтатинг; шифокор тавсиясини ҳисобга олинг. = При дискомфорте или боли прекратите упражнение; учитывайте рекомендации врача.
+Қадамни қўлда киритиш = Ввести шаги вручную
+Анимацион машқлар = Анимированные упражнения
+офлайн режим = офлайн-режим
+ўтирган ҳолда = сидя
+намунавий дарс = пример урока
+Дарсни очиш = Открыть урок
+Бўйин ва елка = Шея и плечи
+Енгил бўғим ҳаракати = Лёгкая разминка суставов
+Мутахассис тасдиғи зарур = Нужно утверждение специалиста
+Махсус ҳолатлар учун индивидуал машқ тавсияси берилмайди. = Индивидуальные рекомендации для особых случаев не даются.
+Кечаги уйқу = Сон прошлой ночью
+# с # д = # ч # мин
+қайд этилган = записано
+Ётиш вақти = Отход ко сну
+Уйғониш = Подъём
+Кечки эслатма = Вечернее напоминание
+фойдаланувчи созламаси = настройка пользователя
+Уйқуни қайд этиш = Записать сон
+Уйқу қайд этилди: # с # д = Сон записан: # ч # мин
+Сенсорлардан фақат рухсат билан = Датчики только с разрешения
+Қадамлар ва фаоллик = Шаги и активность
+Bluetooth тонометр = Bluetooth-тонометр
+Bluetooth глюкометр = Bluetooth-глюкометр
+Мос қурилмалар = Совместимые устройства
+Ақлли тарози = Умные весы
+Рухсат бериш ихтиёрий = Разрешение необязательно
+Қурилма бўлмаса маълумотларни қўлда киритиш мумкин. = Если устройства нет, данные можно ввести вручную.
+Қадамлар сони = Количество шагов
+Анимация превьюси = Просмотр анимации
+Машқ хавфсизлиги = Безопасность упражнения
+Бу намунавий экран. Оғриқ, нафас қисиши ёки ноқулайлик бўлса тўхтанг. = Это демонстрационный экран. При боли, одышке или дискомфорте остановитесь.
+Бошлаш (демо) = Начать (демо)
+Оғриқ ёки нафас қисиши бўлса, тўхтанг. = При боли или одышке остановитесь.
+Тўхтатиш = Пауза
+Давом эттириш = Продолжить
+Якунлаш (демо) = Завершить (демо)
+#-машқ = Упражнение #
+Машқ якунланди, бугунги ҳаракат белгиланди = Упражнение завершено, движение за сегодня отмечено
+Кун давомида = В течение дня
+Оқар сув билан = Проточной водой
+Қўл гигиенаси = Гигиена рук
+Овқат тайёрлашдан олдин ва ҳожатхонадан кейин қўлни совунлаб ювинг. = Мойте руки с мылом перед приготовлением еды и после туалета.
+Тишлар = Зубы
+Оғиз гигиенаси учун мунтазам парвариш режасини танланг. = Выберите регулярный режим ухода за полостью рта.
+Маҳсулотлар = Продукты
+Мева-сабзавотни тоза оқар сувда ювинг. = Мойте фрукты и овощи чистой проточной водой.
+Кундалик сақланди = Дневник сохранён
+фаол = включено
+ўчирилган = выключено
+Уйқу = Сон
+Дори = Лекарство
+Тиббий кўрик = Медосмотр
+Сана танлаш = Выбрать дату
+Вақтни ўзгартириш = Изменить время
+Овозда ёки матнда = Голосом или текстом
+демо мулоқот = демодиалог
+Мен одатлар ва илова бўйича ёрдам бераман. Ташхис қўймайман. = Помогаю с привычками и приложением. Диагнозов не ставлю.
+Бугун # стакан сув ичдим. = Сегодня я выпил(а) # {стакан|стакана|стаканов} воды.
+# мл сувни кундаликка қўшайми? = Добавить # мл воды в дневник?
+Ҳа, тасдиқлайман = Да, подтверждаю
+Овозли киритиш (демо) = Голосовой ввод (демо)
+# стакан сув ичдим = Выпил(а) # {стакан|стакана|стаканов} воды
+Рецепт топиб бер = Найди рецепт
+Қадамларим = Мои шаги
+Хабар ёзинг... = Напишите сообщение...
+Хабар = Сообщение
+Юбориш = Отправить
+Очиш = Открыть
+Тил = Язык
+Катта шрифт ва контраст = Крупный шрифт и контраст
+Розиликлар ва маълумот = Согласия и данные
+Сенсор ва синхронлаш = Датчики и синхронизация
+Кундалик хабарлар = Ежедневные сообщения
+Офлайн ҳолат = Офлайн-режим
+# та ёзув кутмоқда = Ожидает записей: #
+Синхронлашни текшириш = Проверить синхронизацию
+Таклиф кутилмоқда = Ожидается ответ на приглашение
+Маълумот улашиш фаол = Доступ к данным открыт
+Маълумот улашиш тўхтатилган = Доступ к данным закрыт
+Охирги глюкоза = Последняя глюкоза
+Охирги қон босими = Последнее давление
+Розилик созламаси = Настройка согласия
+Рухсат берилган турлар = Разрешённые виды данных
+Қўнғироқ (демо) = Позвонить (демо)
+Қайси маълумотларга рухсат берилади? = К каким данным открыть доступ?
+Қизил сигналлар = Красные сигналы
+Фақат огоҳлантириш = Только оповещение
+Глюкоза ва босим = Глюкоза и давление
+Ўлчов натижалари = Результаты измерений
+Вазн ва овқат = Вес и питание
+Ҳужжатлар = Документы
+PDF ва таҳлиллар = PDF и анализы
+Розиликни сақлаш = Сохранить согласие
+Улашишни бекор қилиш = Закрыть доступ
+Таклиф юборилди (демо). Қарши томон тасдиқлагач, маълумот улашиш бошланади. = Приглашение отправлено (демо). Доступ к данным откроется после подтверждения второй стороной.
+Қабул қилинди деб белгилаш (демо) = Отметить как принятое (демо)
+Таклифни бекор қилиш = Отменить приглашение
+Исми = Имя
+Унинг телефон рақами = Номер телефона
+Қариндошлик = Родство
+Икки томон розилиги = Согласие обеих сторон
+Таклиф қабул қилинмагунча ҳеч қандай тиббий маълумот кўринмайди. = Пока приглашение не принято, медицинские данные не видны.
+Таклиф юбориш (демо) = Отправить приглашение (демо)
+Таклиф тайёр (демо) = Приглашение готово (демо)
+Нодира = Нодира
+Исмини киритинг = Введите имя
+Розилик сақланди = Согласие сохранено
+Улашиш тўхтатилган = Доступ закрыт
+Рухсат йўқ = Нет доступа
+Глюкоза ва босимни кўриш учун розилик берилмаган. = Нет согласия на просмотр глюкозы и давления.
+Прототип = Прототип
+Бу ерда телефон қўнғироғи қилинмади. Реал илова телефон тизимига ўтишдан олдин тасдиқ сўрайди. = Телефонный звонок не выполнялся. Реальное приложение спросит подтверждение перед переходом к звонку.
+Эслатма йўқ = Напоминаний нет
+Эслатма сақланди = Напоминание сохранено
+Эслатма ўчирилди = Напоминание удалено
+Қайд сақланди = Отметка сохранена
+# эслатмаси бажарилган деб белгиланди. = Напоминание на # отмечено как выполненное.
+Режага қайтиш = Вернуться к плану
+Дори номи = Название лекарства
+Қабул вақти = Время приёма
+Шифокор кўрсатмаси = Указание врача
+Шахсий рецепт бўйича = По личному рецепту
+Эҳтиёт = Осторожно
+Дозани ўзгартириш ёки ўтказиб юборилган дозани қоплаш бўйича илова йўриқ бермайди. = Приложение не даёт указаний об изменении дозы или восполнении пропущенной дозы.
+Эслатмани сақлаш = Сохранить напоминание
+Шифокор рецептидаги ном = Название из рецепта врача
+Рецептдаги номни киритинг = Введите название из рецепта
+Уйдаги маҳсулотларни белгиланг, мос рецепт топамиз. = Отметьте продукты, которые есть дома, и мы подберём рецепт.
+Бугун # қадам қайд этилган. = Сегодня записано шагов: #.
+Эслатма вақти = Время напоминания
+Эслатмалар сақланди = Напоминания сохранены
+Поликлиника номи = Название поликлиники
+Тасдиқланган телефон = Подтверждённый телефон
+Сақлаш (демо) = Сохранить (демо)
+Рақамни тўлиқ киритинг: +# = Введите номер полностью: +#
+Поликлиника номини киритинг = Введите название поликлиники
+Матн ўлчами = Размер текста
+Юқори контраст = Высокий контраст
+Рангга қўшимча белги ва матн = Значки и текст в дополнение к цвету
+Овозли ўқиш = Чтение вслух
+Экран матнини ўқиб бериш = Чтение текста с экрана
+Кам ҳаракат = Меньше движения
+Кераксиз анимацияларни ўчириш = Отключить лишнюю анимацию
+Маълумотлар қурилмада = Данные на устройстве
+# та ўзгариш серверга юборишни кутмоқда. Интернет тикланса синхронланади. = Ждут отправки на сервер: #. Синхронизация начнётся, когда вернётся интернет.
+Ҳаммаси синхронланган = Всё синхронизировано
+Сув қайди = Запись о воде
+Глюкоза ўлчови = Измерение глюкозы
+Интернет узилишини синаш = Проверить без интернета
+Янги ёзувлар шу рўйхатга тушади = Новые записи попадут в этот список
+Синхронлаш (демо) = Синхронизировать (демо)
+Синхронланмоқда… = Синхронизация…
+Синхронланди (демо) = Синхронизировано (демо)
+Аввал интернетни ёқинг = Сначала включите интернет
+Экранни ўқиш = Прочитать экран
+Созламалар сақланди = Настройки сохранены
+Демо ҳавола = Демоссылка
+Ҳақиқий тиббий маълумот юборилмади. Реал тизим хавфсизлик ва муддат назоратидан фойдаланади. = Реальные медицинские данные не отправлялись. Настоящая система контролирует безопасность и срок доступа.
+Муддати = Срок
+Ҳисоботни кўриш = Посмотреть отчёт
+Ҳаволани бекор қилиш = Отозвать ссылку
+Рухсатларни бошқариш = Управление доступом
+Маълумотларингизнинг тўлиқ нусхаси. = Полная копия ваших данных.
+Нусха олиш = Копировать
+Нусха олинди = Скопировано
+Матн белгиланди, Ctrl+C босинг = Текст выделен, нажмите Ctrl+C
+Ўчириш оқибатлари = Последствия удаления
+Реал илова шахсий маълумотларни ўчиришдан олдин аниқ тасдиқ ва зарур сақлаш сиёсати ҳақида хабар беради. = Перед удалением личных данных реальное приложение попросит явное подтверждение и сообщит об обязательных правилах хранения.
+Ўчириш сўрови (демо) = Запрос на удаление (демо)
+Ўчиришни тасдиқлаш = Подтвердите удаление
+Барча намунавий маълумотлар бу браузердан ўчади ва макет бошидан бошланади. = Все демоданные удалятся из этого браузера, и макет начнётся сначала.
+Маълумотлар ўчирилди = Данные удалены
+Ҳавола бекор қилинган = Ссылка отозвана
+Шифокор ҳисоботни энди оча олмайди. = Врач больше не сможет открыть отчёт.
+Янги ҳавола яратиш = Создать новую ссылку
+Ҳавола бекор қилинди = Ссылка отозвана
+Қурилма қидирилмоқда (демо) = Поиск устройства (демо)
+Рухсат талаб этилади = Требуется разрешение
+Илова Bluetooth ёки саломатлик маълумотига фақат аниқ рухсат берилганда кириши керак. = Приложение должно получать доступ к Bluetooth и данным о здоровье только с явного разрешения.
+Рухсатни тасдиқлаш (демо) = Подтвердить разрешение (демо)
+Уланган (демо) = Подключено (демо)
+Қурилма уланди (демо) = Устройство подключено (демо)
+Қурилма узилди = Устройство отключено
+Бу хавфли белги бўлиши мумкин. Дарҳол # га мурожаат қилинг. = Это может быть опасный признак. Немедленно обратитесь по номеру #.
+Дори ва доза бўйича маслаҳат бера олмайман, шифокорингизга мурожаат қилинг. Фақат белгиланган режани эслатаман. = Не могу советовать лекарства и дозы, обратитесь к своему врачу. Я только напоминаю о назначенном плане.
+Мен ташхис қўймайман. Поликлиникада текширтиринг. = Я не ставлю диагноз. Проверьтесь в поликлинике.
+Глюкоза ўлчовини қайд этамиз. Ўлчов вақтини танланг. = Запишем измерение глюкозы. Выберите время измерения.
+Қон босимини қайд этамиз, рақамларни текширинг. = Запишем давление, проверьте цифры.
+Вазнни қайд этамиз. = Запишем вес.
+Уйқу вақтини қайд этинг. = Запишите время сна.
+Сув, ўлчов, рецепт, қадам ва уйқу бўйича ёрдам бера оламан. Масалан: «# стакан сув ичдим». = Могу помочь с водой, измерениями, рецептами, шагами и сном. Например: «Выпил(а) # {стакан|стакана|стаканов} воды».
+Қанд паст. Зудлик билан шифокорга ёки # га мурожаат қилинг = Сахар низкий. Срочно обратитесь к врачу или по номеру #
+Предиабет хавфи! Ширинлик ва оқ нонни тўхтатинг, # дақиқа юринг = Риск предиабета! Откажитесь от сладкого и белого хлеба, ходите # {минуту|минуты|минут}
+Диққат! Қанд юқори. Оилавий поликлиника шифокорига кўрининг = Внимание! Сахар высокий. Обратитесь к врачу семейной поликлиники
+Кечки овқатни енгил сабзавотли салат билан алмаштиринг = Замените ужин лёгким овощным салатом
+Шифокор кўриги зарур! = Нужен осмотр врача!
+Босим меъёрдан паст, шифокорга кўрининг = Давление ниже нормы, обратитесь к врачу
+Туз истеъмолини камайтиринг ва дам олинг = Уменьшите потребление соли и отдохните
+Босим меъёрдан юқори, шифокорга кўрининг = Давление выше нормы, обратитесь к врачу
+Кўкрак оғриғи, нафас қисиши, ҳолсизлик ёки нутқ бузилиши бўлса, дарҳол # га қўнғироқ қилинг = При боли в груди, одышке, слабости или нарушении речи немедленно звоните #
+Вазн меъёрдан кам, шифокор билан маслаҳатлашинг = Вес ниже нормы, посоветуйтесь с врачом
+Вазнингиз меъёрда! = Ваш вес в норме!
+Хавф юқори: оилавий шифокор билан маслаҳатлашинг = Риск высокий: посоветуйтесь с семейным врачом
+Бел айланаси меъёрда = Обхват талии в норме
+Оила аъзоси = Член семьи
+Маълумот етарли эмас = Недостаточно данных
+Ҳали ўлчов йўқ = Измерений пока нет
+Бу қурилмада ўзбекча ёки туркча овоз ўрнатилмаган = На этом устройстве не установлен русский голос
+Сана нотўғри. Намуна: # • # (келажак эмас) = Неверная дата. Пример: # • # (не из будущего)
+# дан # гача бутун сон киритинг = Введите целое число от # до #
+Бел айланаси #–# см оралиғида бўлсин = Обхват талии должен быть от # до # см
+Бўй #–# см оралиғида бўлсин = Рост должен быть от # до # см
+Вазн #–# кг оралиғида бўлсин = Вес должен быть от # до # кг
+Вақтни # шаклида киритинг = Введите время в формате #
+Глюкоза #–# ммоль/л оралиғида бўлсин = Глюкоза должна быть от # до # ммоль/л
+Илова # ёш ва ундан катталар учун = Приложение для людей от # лет
+Исмингизни киритинг = Введите ваше имя
+Паст босим #–# ва юқоридан кичик бўлсин = Нижнее давление: от # до # и меньше верхнего
+Паст босим #–# оралиғида бўлсин = Нижнее давление должно быть от # до #
+Пульс #–# оралиғида бўлсин = Пульс должен быть от # до #
+Туғилган йил нотўғри = Неверный год рождения
+Юқори босим #–# оралиғида бўлсин = Верхнее давление должно быть от # до #
+Юқори босим пастки босимдан катта бўлиши керак = Верхнее давление должно быть больше нижнего
+Чеклов сақланди = Ограничение сохранено
+Сабзавот белгиланди = Овощи отмечены
+Ҳаракат белгиланди = Движение отмечено
+# пиёла = # {пиала|пиалы|пиал}
+ярим пиёла = полпиалы
+ярим дона = половина
+чорак дона = четверть
+# кафт = # {горсть|горсти|горстей}
+# бўлак = # {кусок|куска|кусков}
+саримсоқ — # бўлак = чеснок — # {зубчик|зубчика|зубчиков}
+# қошиқ = # {ложка|ложки|ложек}
+# мл дан ошмасин = Не более # мл
+Кутаётган ёзув йўқ. = Нет записей в очереди.
+Духовка усули = В духовке
+Буғ усули = На пару
+Буғда пишириш усули = На пару
+Хом салат усули = Без тепловой обработки
+мош = маш
+сабзи = морковь
+пиёз = лук
+кашнич = кинза
+исмалоқ = шпинат
+тухум = яйца
+шивит = укроп
+карам = капуста
+помидор = помидоры
+ошқовоқ = тыква
+лавлаги = свёкла
+лимон = лимон
+бодринг = огурцы
+ловия = фасоль
+қатиқ = катык
+гуруч = рис
+товуқ гўшти = курица
+сузма = сузьма
+картошка = картофель
+саримсоқ = чеснок
+Сабзавотли димлама = Овощная димлама
+Сабзи, карам, помидор, кўкат ва оз миқдорда ёғ. = Морковь, капуста, помидоры, зелень и немного масла.
+Маҳсулотларни оқар сувда ювинг. = Вымойте продукты проточной водой.
+Сабзавотларни тўғранг ва димланг. = Нарежьте и потушите овощи.
+Тайёр таомга кўкат қўшинг. = Добавьте зелень в готовое блюдо.
+Карам ва сабзи салати = Салат из капусты и моркови
+Исмалоқли таом = Блюдо со шпинатом
+Мош шўрва = Суп из маша
+Мошни ювиб, сувда юмшагунча қайнатинг. = Промойте маш и варите в воде до мягкости.
+Тўғралган сабзи ва пиёзни қовурмасдан солинг, паст оловда # дақиқа пиширинг. = Положите нарезанные морковь и лук без обжаривания, варите на слабом огне # {минуту|минуты|минут}.
+Кашнич сепиб тортинг. = Подавайте, посыпав кинзой.
+Буғда пишган исмалоқли тухум = Яйца со шпинатом на пару
+Исмалоқни ювиб тўғранг. = Вымойте и нарежьте шпинат.
+Кўпиртирилган тухум ва шивит билан аралаштиринг. = Смешайте со взбитыми яйцами и укропом.
+Қолипда буғда # дақиқа пиширинг. = Готовьте в форме на пару # {минуту|минуты|минут}.
+Карам димлама = Тушёная капуста
+Сабзавотларни йирик тўғранг. = Крупно нарежьте овощи.
+Қозонга қават-қават териб, ярим пиёла сув қуйинг. = Уложите слоями в казан и влейте полпиалы воды.
+Қопқоғини ёпиб, паст оловда # дақиқа димланг. = Накройте крышкой и тушите на слабом огне # {минуту|минуты|минут}.
+Духовкада ошқовоқ = Тыква в духовке
+Ошқовоқни бўлакларга кесинг. = Нарежьте тыкву кусками.
+Духовкада юмшагунча, тахминан # дақиқа пиширинг. = Запекайте в духовке до мягкости, примерно # {минуту|минуты|минут}.
+Шакар қўшмасдан тортинг. = Подавайте без сахара.
+Лавлаги ва сабзи салати = Салат из свёклы и моркови
+Лавлагини қайнатиб совутинг. = Отварите и остудите свёклу.
+Лавлаги ва хом сабзини қирғичдан ўтказинг. = Натрите свёклу и сырую морковь.
+Лимон шарбати билан аралаштиринг. = Перемешайте с лимонным соком.
+Помидор ва бодринг салати = Салат из помидоров и огурцов
+Сабзавотларни ювиб юпқа тўғранг. = Вымойте овощи и тонко нарежьте.
+Кашнич қўшиб аралаштиринг. = Добавьте кинзу и перемешайте.
+Туз ўрнига лимон ёки кўкат билан мазаланг. = Вместо соли приправьте лимоном или зеленью.
+Ловия димлама = Тушёная фасоль
+Ловияни тунда сувга ивитинг, сувини тўкиб янги сувда тўлиқ юмшагунча қайнатинг. = Замочите фасоль на ночь, слейте воду и варите в свежей воде до полной мягкости.
+Тўғралган сабзавотларни қўшинг. = Добавьте нарезанные овощи.
+Паст оловда # дақиқа димланг. = Тушите на слабом огне # {минуту|минуты|минут}.
+Хом карам салати = Салат из сырой капусты
+Карамни майда тўғраб, қўл билан юмшатинг. = Мелко нашинкуйте капусту и помните руками.
+Қирғичдан ўтган сабзи ва шивит қўшинг. = Добавьте тёртую морковь и укроп.
+Лимон шарбати сепинг. = Сбрызните лимонным соком.
+Чалоп = Чалоп
+Қатиқни совуқ қайнаган сув билан суюлтиринг. = Разбавьте катык холодной кипячёной водой.
+Майда тўғралган бодринг ва кўкатларни қўшинг. = Добавьте мелко нарезанные огурцы и зелень.
+Совуқ ҳолда тортинг. = Подавайте холодным.
+Буғда пишган сабзи = Морковь на пару
+Сабзини узунасига кесинг. = Нарежьте морковь вдоль.
+Буғда # дақиқа пиширинг. = Готовьте на пару # {минуту|минуты|минут}.
+Шивит сепиб тортинг. = Подавайте, посыпав укропом.
+Енгил мошкичири = Лёгкая машкичири
+Мошни ярим пишгунча қайнатинг. = Отварите маш до полуготовности.
+Гуруч, сабзи ва пиёзни қовурмасдан қўшинг. = Добавьте рис, морковь и лук без обжаривания.
+Паст оловда юмшагунча димланг. = Тушите на слабом огне до мягкости.
+Ошқовоқ шўрва = Тыквенный суп
+Сабзавотларни тўғраб, сувда юмшагунча пиширинг. = Нарежьте овощи и варите в воде до мягкости.
+Эзиб, бир хил ҳолга келтиринг. = Разомните до однородности.
+Кўкат билан тортинг. = Подавайте с зеленью.
+Исмалоқ салати = Салат из шпината
+Исмалоқни оқар сувда яхшилаб ювинг. = Тщательно вымойте шпинат проточной водой.
+Тўлиқ қайнатилган тухум ва бодрингни тўғранг. = Нарежьте сваренные вкрутую яйца и огурцы.
+Аралаштириб дарҳол тортинг. = Перемешайте и сразу подавайте.
+Товуқли карам димлама = Тушёная капуста с курицей
+Товуқнинг терисини олиб ташланг. = Снимите с курицы кожу.
+Сабзавотлар билан қозонга теринг, озгина сув қуйинг. = Уложите в казан вместе с овощами, влейте немного воды.
+Гўшт ичигача тўлиқ пишгунча, камида # дақиқа димланг. = Тушите не менее # {минуты|минут|минут}, пока мясо полностью не приготовится внутри.
+Ловия салати = Салат из фасоли
+Ловияни тунда ивитиб, тўлиқ юмшагунча қайнатинг ва совутинг. = Замочите фасоль на ночь, сварите до полной мягкости и остудите.
+Помидор ва пиёзни тўғранг. = Нарежьте помидоры и лук.
+Кашнич билан аралаштиринг. = Перемешайте с кинзой.
+Духовкада лавлаги = Свёкла в духовке
+Лавлагини ювиб, қоғозга ўранг. = Вымойте свёклу и заверните в бумагу.
+Духовкада юмшагунча, тахминан # соат пиширинг. = Запекайте в духовке до мягкости, примерно # {час|часа|часов}.
+Тўғраб, сузма билан тортинг. = Нарежьте и подавайте с сузьмой.
+Духовкада помидор ва тухум = Помидоры с яйцом в духовке
+Помидорни тўғраб идишга солинг. = Нарежьте помидоры и выложите в форму.
+Устига тухум чақинг. = Сверху разбейте яйца.
+Духовкада тухум тўлиқ қотгунча пиширинг, шивит сепинг. = Запекайте в духовке, пока яйца полностью не схватятся, посыпьте укропом.
+Сузмали бодринг = Огурцы с сузьмой
+Бодрингни тўғранг. = Нарежьте огурцы.
+Сузма ва шивит билан аралаштиринг. = Смешайте с сузьмой и укропом.
+Туз қўшмасдан тортинг. = Подавайте без соли.
+Ҳамма сабзавотни йирик тўғранг. = Крупно нарежьте все овощи.
+Қозонга теринг, ярим пиёла сув қуйинг. = Уложите в казан, влейте полпиалы воды.
+Мош салати = Салат из маша
+Мошни юмшагунча қайнатиб совутинг. = Отварите маш до мягкости и остудите.
+Шивит билан аралаштиринг. = Перемешайте с укропом.
+Духовкада карам = Капуста в духовке
+Карамни қалин бўлакларга кесинг. = Нарежьте капусту толстыми кусками.
+Майдаланган саримсоқ сепинг. = Посыпьте измельчённым чесноком.
+Духовкада # дақиқа пиширинг. = Запекайте в духовке # {минуту|минуты|минут}.
+Сабзи ва саримсоқ салати = Салат из моркови с чесноком
+Сабзини қирғичдан ўтказинг. = Натрите морковь.
+Саримсоқ ва сузма қўшинг. = Добавьте чеснок и сузьму.
+Аралаштириб тортинг. = Перемешайте и подавайте.
+Кўкатли шўрва = Суп с зеленью
+Картошка ва сабзини сувда қайнатинг. = Отварите картофель и морковь в воде.
+Кўпиртирилган тухумни аралаштириб қуйинг, тўлиқ пишиши учун # дақиқа қайнатинг. = Помешивая, влейте взбитое яйцо и варите # {минуту|минуты|минут} до полной готовности.
+Кўкатларни қўшиб оловдан олинг. = Добавьте зелень и снимите с огня.
+Буғда пишган ошқовоқ ва сабзи = Тыква и морковь на пару
+Сабзавотларни бир хил ўлчамда кесинг. = Нарежьте овощи кусками одного размера.
+`.trim().split('\n').map(l=>{const i=l.indexOf(' = ');return[l.slice(0,i),l.slice(i+3)]}));
+
+/* Ядро: ҳолат, қоидалар, иконкалар, компонентлар. Сервер йўқ, ҳаммаси браузерда. */
+const P = {
+  home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', heart:'M12 20S3 14.5 3 8.7A4.7 4.7 0 0 1 12 6.6 4.7 4.7 0 0 1 21 8.7C21 14.5 12 20 12 20z',
+  food:'M5 3v6a2.5 2.5 0 0 0 5 0V3M7.500 3v18M19 21V3c-3 1-4.500 4-4.500 8v3H19', pulse:'M2 12h5l3-8 4 16 3-8h5', user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+  back:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', check:'M4 12.500 9.500 18 20 6.500', plus:'M12 5v14M5 12h14', drop:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3z',
+  glu:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3zM12 11.500v5.500M9.200 14.200h5.600', leaf:'M5 19C4 10 9 4 20 4c.500 11-5 16-13 14M5 21c1-5 4-8.500 9-11', shoe:'M3 18V9.500l3 1.500 3-5 3 6c2 3 9 2.500 9 6zM3 18v1.500h18V18',
+  moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z', mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500', bell:'M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15zM10 21h4',
+  shield:'M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5', alert:'M12 3.500 22 20.500H2zM12 10v5M12 17.800v.2', doc:'M6 2.500h8l4.500 4.500v14.500H6zM14 2.500V7h4.500M9 12.500h6M9 16.500h6',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2', cal:'M4 5.500h16v15H4zM4 10h16M8 3v4M16 3v4', book:'M12 6C9 4 6 4 3 4.500v14c3-.500 6-.500 9 1.500 3-2 6-2 9-1.500v-14C18 4 15 4 12 6zM12 6v14',
+  cam:'M3 7.500h4L8.500 5h7L17 7.500h4v12H3zM12 17a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400z', search:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21',
+  hand:'M8 13V5.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-6a1.500 1.500 0 0 1 3 0V11M14 6.500a1.500 1.500 0 0 1 3 0V14c0 4-2 7-6 7-3.500 0-4.500-2-7-6.500 0-1.500 2-2 3-.500l1 1.500', watch:'M7 7.500h10v9H7zM9 7.500 9.500 3h5l.500 4.500M9 16.500l.500 4.500h5l.500-4.500M12 10v2.500h1.500',
+  users:'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20v-1A5 5 0 0 1 7.500 14h3a5 5 0 0 1 5 5v1M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.500a5 5 0 0 1 3.500 4.500v1', lock:'M5 10.500h14v10H5zM8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.500',
+  phone:'M5 3.500h4l1.500 5L8 10.500c1 2.500 3 4.500 5.500 5.500l2-2.500 5 1.500v4c0 1-1 1.700-2 1.500C10.500 19.500 4.500 13.500 3.500 5.500c0-1 .500-2 1.500-2z', pill:'M4.500 13.500l9-9a4.200 4.200 0 0 1 6 6l-9 9a4.200 4.200 0 0 1-6-6zM9 9l6 6',
+  chart:'M4 3v17.500h17M8.500 17v-5M13 17V8M17.500 17V5.500', scale:'M4 4h16v16H4zM8 8.500h8l-2.500 4h-3z', bp:'M3.500 4h17v15h-17zM6 12h2.500l2-4 3 7 2-3H18', globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3.500 6 3.500 9S15 18 12 21c-3-3-3.500-6-3.500-9S9 6 12 3z',
+  sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700', sync:'M4 9a8.500 8.500 0 0 1 15-2.500L20.500 8M20.500 3.500V8H16M20 15a8.500 8.500 0 0 1-15 2.500L3.500 16M3.500 20.500V16H8',
+  share:'M12 15V3M8 6.500 12 3l4 3.500M5 11.500v9h14v-9', star:'M12 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z', play:'M7 4.500 19 12 7 19.500z', x:'M6 6l12 12M18 6 6 18', trash:'M4 6.500h16M9 6.500V4h6v2.500M6 6.500 7 21h10l1-14.500', menu:'M4 6.500h16M4 12h16M4 17.500h16', wifi:'M2.500 9a14 14 0 0 1 19 0M5.500 12.500a9.500 9.500 0 0 1 13 0M8.700 16a5 5 0 0 1 6.600 0M12 19.500v.1', edit:'M4 20l1-4.500L16.500 4 20 7.500 8.500 19z',
+};
+const ic=(n,s=22,c='')=>`<svg class="${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]||P.star}"/></svg>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+
+/* ---- бошланғич ҳолат: Figma'даги намунавий шахс ---- */
+const TODAY='2026-12-23', DAY=864e5, dt=s=>new Date(s+'T00:00:00Z').getTime();
+const dshift=(d,n)=>new Date(dt(d)+n*DAY).toISOString().slice(0,10);
+function seed(){
+  let n=1; const M=[]; const add=(type,d,tm,v,v2,ctx)=>M.push({id:n++,type,d,tm,v,v2:v2??null,ctx:ctx||null});
+  const g=[5.7,5.4,5.9,5.5,5.6,5.3,5.4], hi=[125,119,127,124,120,121,122], lo=[82,77,83,80,79,79,78], w=[70,70.2,70.1,70.4,70.1,70,70];
+  /* 90 кунлик график учун 30 кундан олдинги намуналар */
+  [5.8,5.6,6,5.7,5.9,5.5,5.8,5.6].forEach((v,i)=>add('glucose',dshift(TODAY,-86+i*7),'08:15',v,null,'fasting'));
+  [71.2,71,70.9,71.1,70.8,70.6].forEach((v,i)=>add('weight',dshift(TODAY,-85+i*9),'07:40',v));
+  [126,128,124,127,125].forEach((v,i)=>add('bp',dshift(TODAY,-84+i*11),'08:30',v,[82,84,80,83,81][i]));
+  for(let i=0;i<7;i++){const d=dshift(TODAY,i-6); add('weight',d,'07:40',w[i]); add('glucose',d,i==5?'08:10':'08:20',g[i],null,'fasting'); add('bp',d,i==5?'08:35':'08:30',hi[i],lo[i]);}
+  return {v:5,lang:'cy',onboard:false,profile:{name:'Дилором Каримова',year:1981,sex:'Аёл',region:'Андижон / Балиқчи',mahalla:'Чинобод',h:165,w:70,waist:82,diab:'Билмайман',fbp:'Йўқ',preg:false,limit:null},
+    water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},
+    habit:0,week:[1,1,1,0,0,0,0],metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
+    garden:['sabzi','karam','pomidor','ismaloq','kashnich'],meals:[{slot:0,name:'Тухум ва сабзавот',unit:'',kcal:null},{slot:1,name:'Палов',unit:'1 ликопча',kcal:650}],
+    plan:[['Сабзавотли димлама','Мошли таом ва салат','Қайнатма шўрва','Ловия ва сабзавотлар','Томорқа салати'],['Мош шўрва','Карам димлама','Ошқовоқ шўрва','Енгил мошкичири','Лавлаги ва сабзи салати']],saved:[],
+    shop:[['Карам',1],['Сабзи',1],['Мош',0],['Ловия',0],['Тухум',0],['Кўкатлар',0]],
+    fam:[{n:'Муаззам опа',r:'Она',s:'Улашиш фаол • 2 тур маълумот',c:[1,1,0,0]},{n:'Азизбек',full:'Азизбек Каримов',r:'Фарзанд',s:'Огоҳлантиришга розилик',c:[1,1,0,0]}],
+    meds:[{n:'Шифокор белгилаган дори',t:'08:00',note:'Намуна эслатма',done:false}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal']],
+    alerts:[0,0,0,0],clinic:{n:'Оилавий поликлиника',t:''},share:{on:true,h:24,d:'23.12.2026'},dev:[],a11y:{z:1,hc:false,voice:false,calm:false},
+    offline:false,queue:[['Сув қайди','10:30'],['Глюкоза ўлчови','08:20'],['Овқат кундалиги','12:20']],chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
+}
+const KEY='soglom-maket-5'; let S;
+try{S=JSON.parse(localStorage.getItem(KEY));}catch{} if(!S||S.v!==5)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* экранлар орасидаги вақтинчалик танловлар */
+const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'palov',lesson:0,member:0,rec:null,q:'',wk:0,month:12,find:'',device:0,edit:0,more:false,last:null};
+
+/* ---- ҳисоб-китоб (PROMPT.md 5-бўлим, shared/medical_rules) ---- */
+const OPS={lt:(a,b)=>a<b,gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lte:(a,b)=>a<=b};
+function evalMetric(metric,ctx,primary,secondary){
+  const m=RULES.metrics[metric], v={primary:+primary,secondary:+secondary};
+  const b=m.contexts[ctx||'default'].find(b=>!b.any||b.any.some(c=>OPS[c.op](v[c.field],+c.value)));
+  return {status:b.status,urgent:!!b.urgent,msg:RULES.messages[b.message]};
+}
+const sexKey=()=>S.profile.sex==='Эркак'?'male':'female';
+const bmiVal=(h,w)=>w/((h/100)**2);
+function waterGoal(w,limit){ if(limit)return Math.max(1,Math.floor(limit/250)); return w?Math.round(w*30/250):8; }
+const goal=()=>waterGoal(S.profile.w,S.profile.limit);
+const PORT=[['Кичик / ёғи кам',.8,'Кичик'],['Ўртача порция',1,'Ўртача'],['Катта / ёғли',1.25,'Катта']];
+function mealEq(kcal,k){const c=kcal*k;return{kcal:Math.round(c),steps:Math.round(c*20),min:Math.round(c/5/5)*5};}
+function sleepDur(a,b){const m=t=>{const[h,i]=t.split(':');return h*60+ +i};let d=m(b)-m(a);if(d<=0)d+=1440;return[Math.floor(d/60),d%60];}
+function surveyStatus(){const y=S.sym,R=RULES.survey,a=[y.dry,y.sleepy,y.tired,y.thirst,y.head,S.profile.diab,S.profile.fbp];
+  if(a.filter(x=>x==='Билмайман').length>=R.unknown_limit)return'gray';
+  let s=[y.dry,y.sleepy,y.tired,y.thirst,y.head].filter(x=>x==='Ҳа').length; if(2026-S.profile.year>=R.age.from)s+=R.age.points;
+  const b=bmiVal(S.profile.h,S.profile.w); if(!S.profile.preg)s+=(R.bmi.find(x=>b>=+x.from)||{points:0}).points;
+  if(S.profile.diab==='Ҳа')s+=R.family_diabetes_points; if(S.profile.fbp==='Ҳа')s+=R.family_hypertension_points;
+  return s>=R.red_from?'red':s>=R.yellow_from?'yellow':'green';}
+const of=t=>S.metrics.filter(m=>m.type===t).sort((a,b)=>(a.d+a.tm).localeCompare(b.d+b.tm)||a.id-b.id);
+const last=t=>of(t).at(-1);
+const within=(t,n)=>of(t).filter(m=>dt(TODAY)-dt(m.d)<n*DAY);
+const MON=['янв.','фев.','мар.','апр.','май','июн.','июл.','авг.','сен.','окт.','ноя.','дек.'];
+const dshort=d=>+d.slice(8)+' '+MON[+d.slice(5,7)-1], ddot=d=>d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
+const UNIT={glucose:'ммоль/л',bp:'мм сим. уст.',weight:'кг',waist:'см'}, MI={glucose:'glu',bp:'bp',weight:'scale',waist:'scale'};
+const mval=m=>m.type==='bp'?`${m.v}/${m.v2}`:m.type==='waist'?String(m.v):m.v.toFixed(1);
+const mstat=m=>!m?{status:'gray',msg:RULES.messages.insufficient_data}:m.type==='weight'?evalBmi(S.profile.h,m.v):m.type==='waist'?evalWaist(m.v):evalMetric(m.type,m.ctx,m.v,m.v2);
+const evalBmi=(h,w)=>S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('bmi',null,bmiVal(h,w));
+const evalWaist=v=>S.profile.preg?{status:'gray',msg:RULES.messages.pregnancy}:evalMetric('waist',sexKey(),v);
+const doneSteps=()=>[S.water.length>=goal(),S.veg,S.steps>=6000||!!S.week[2],S.hyg.every(Boolean)];
+
+/* ---- компонентлар ---- */
+const act=(o)=>(o.go?` data-go="${o.go}"`:'')+(o.act?` data-act="${o.act}"`:'')+(o.arg!=null?` data-arg="${esc(o.arg)}"`:'');
+const STN={green:'Меъёр',yellow:'Эътибор',red:'Хавф сигнали',gray:'Маълумот етарли эмас'}, STI={green:'check',yellow:'alert',red:'alert',gray:'shield'};
+const chip=s=>`<span class="chip ${s}">${ic(STI[s],14)}${STN[s]}</span>`;
+const row=o=>`<button class="row"${act(o)}${o.pressed!=null?` aria-pressed="${!!o.pressed}"`:''}>${o.i?`<span class="ib ${o.tone||''}">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b>${o.s!=null?`<small>${o.s}</small>`:''}${o.x||''}</span>${o.ok?ic('check',21,'ok'):ic('next',21)}</button>`;
+const tgl=o=>`<button class="row" role="switch" aria-checked="${!!o.on}"${act(o)}>${o.i?`<span class="ib">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b><small>${o.s||''}</small></span><span class="tgl"></span></button>`;
+const btn=(t,o={})=>`<button class="btn ${o.k||'p'} ${o.c||''}"${act(o)}${o.dis?' disabled':''}>${o.i?ic(o.i,21):''}${t}</button>`;
+const btns=(...b)=>`<div class="btns">${b.join('')}</div>`;
+const info=(t,x,k='',i='shield')=>`<div class="info ${k}"><b>${ic(i,21)}<span>${t}</span></b>${x}</div>`;
+const fld=(l,id,v,o={})=>`<label class="fld"><span>${l}</span>${o.opts?`<select id="${id}">${o.opts.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`}).join('')}</select>`:`<input id="${id}" value="${esc(v)}" type="${o.type==='time'?'text':o.type||'text'}"${o.type==='time'?' class="tin" inputmode="numeric" maxlength="5"':''} autocomplete="off"${o.im?` inputmode="${o.im}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.max?` maxlength="${o.max}"`:''}>`}</label>`;
+const sec=(t,r='')=>`<h2 class="sec"><span>${t}</span>${r}</h2>`;
+const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+const DISC='Ушбу илова тиббий ташхис қўймайди ва шифокор рецепти ўрнини босмайди. У соғлом турмуш тарзига риоя қилиш ва кўрсаткичларни кузатиб бориш учун ёрдамчи воситадир.';
+const LOGO=`<span class="lg">${ic('heart',24)}</span>`;
+const ORB=s=>`<svg class="orb" width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="64" cy="60" r="52" fill="#2A7655" opacity=".75"/><circle cx="64" cy="60" r="28" fill="#A3D08F"/><circle cx="15" cy="92" r="8" fill="#DDF0B0"/><path d="M55 69c-2-14 5-20 19-20 1 14-5 21-16 18M54 72c2-8 7-12 12-15" fill="none" stroke="#0E4B35" stroke-width="2.200" stroke-linecap="round"/></svg>`;
+/* чизиқли график: ser=[{c,p:[[кун,қиймат]]}] */
+function chart(ser,lo,hi,days,W=322,H=150,dec=1){
+  const L=34,R=8,Tt=10,B=24,x0=dt(TODAY)-(days-1)*DAY,X=d=>L+(dt(d)-x0)/((days-1)*DAY)*(W-L-R),Y=v=>Tt+(hi-v)/(hi-lo)*(H-Tt-B);
+  let g='';for(let i=0;i<4;i++){const v=hi-(hi-lo)*i/3,y=Y(v);g+=`<path d="M${L} ${y}H${W-R}" stroke="#DFE8E2"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+v.toFixed(dec)}</text>`}
+  const step=days<=7?1:days<=30?7:22;for(let i=days-1;i>=0;i-=step){const d=dshift(TODAY,-i);g+=`<text x="${X(d)}" y="${H-5}" text-anchor="middle">${days<=7?+d.slice(8):+d.slice(8)+'.'+d.slice(5,7)}</text>`}
+  for(const s of ser){g+=`<polyline points="${s.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.200"/>`+s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.600" fill="${s.c}" stroke="#fff"><title>${dshort(p[0])}: ${p[1]}</title></circle>`).join('')}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График" style="font:11px Inter,'Segoe UI',sans-serif;fill:#587065;overflow:visible">${g}</svg>`;
+}
+const daily=(t,n,k='v')=>{const o={};within(t,n).forEach(m=>o[m.d]=m[k]);return Object.entries(o)};
+function gChart(n,W,H){const p=daily('glucose',n);if(!p.length)return'<p class="sub" style="margin:0">Ҳали ўлчов йўқ</p>';const v=p.map(x=>x[1]);let a=Math.floor(Math.min(...v)),b=Math.ceil(Math.max(...v));if(a===b)b++;return chart([{c:'#176B4B',p}],a,b,n,W,H)}
+const MAN=(c,k,s=180)=>`<svg class="man ${c}" width="${s}" height="${s*1.06}" viewBox="0 0 170 180" aria-hidden="true"><path d="M30 172H140" stroke="${k.g}" stroke-width="2"/><g stroke="${k.b}" stroke-width="11" stroke-linecap="round" fill="none"><path class="a1" d="M70 72 30 90"/><path class="a2" d="M100 72l40 18"/><path class="g1" d="M78 118 58 168"/><path class="g2" d="M92 118l20 50"/></g><rect x="68" y="58" width="34" height="66" rx="15" fill="${k.t}"/><circle class="hd" cx="85" cy="32" r="21" fill="${k.h}"/></svg>`;
+const M1={g:'#8fc3a7',b:'#176B4B',t:'#176B4B',h:'#5F9F68'},M2={g:'#2A7655',b:'#DDF0B0',t:'#A3D08F',h:'#DDF0B0'};
+const PLATE=s=>{let r=7,g='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*66;g+=`<rect x="${90+Math.cos(a)*d-5}" y="${90+Math.sin(a)*d-2}" width="10" height="4.500" rx="2" fill="${i%11==0?'#9a5b34':i%3?'#C9A35B':'#E0963F'}" transform="rotate(${rnd()*180} ${90+Math.cos(a)*d} ${90+Math.sin(a)*d})"/>`}return`<svg width="${s}" height="${s}" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="88" fill="#fff"/><circle cx="90" cy="90" r="76" fill="#EBD9AE"/>${g}</svg>`};
+const VEG=s=>{let r=11,g='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<30;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*58;g+=`<rect x="${82+Math.cos(a)*d}" y="${84+Math.sin(a)*d}" width="17" height="12" rx="3" fill="${['#4E8B4F','#E08A4A','#C2574A'][i%3]}"/>`}return`<svg width="${s}" height="${s}" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="88" fill="#fff"/><circle cx="90" cy="90" r="76" fill="#CFE0A0"/>${g}</svg>`};
+
+/* ---- кирилл → лотин: экрандаги матн узлари алмаштирилади ---- */
+const LM={'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ч':'ch','ш':'sh','щ':'sh','ъ':'’','ь':'','э':'e','ю':'yu','я':'ya','ё':'yo','ў':'o‘','қ':'q','ғ':'g‘','ҳ':'h','ы':'i','ц':'ts'};
+function lat(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],l=c.toLowerCase();let r;
+  if(l==='е'){const p=(s[i-1]||' ').toLowerCase();r=/[аеёиоуўэюяъь]/.test(p)||!/[а-яёўқғҳ]/.test(p)?'ye':'e'}else r=LM[l];
+  if(r===undefined){o+=c;continue}
+  if(c!==l){const nx=s[i+1]||'',up=nx&&nx!==nx.toLowerCase();r=up?r.toUpperCase():r.charAt(0).toUpperCase()+r.slice(1)}o+=r}return o}
+/* ---- рус тили: RU луғати (ru.js). Рақамлар # билан алмаштирилган қолиплар ҳам шу луғатда ---- */
+const MISS=new Set(), NUM=/\d+(?:[.,:\/ \u00a0]\d+)*/g, CYR=/[а-яёўқғҳ]/i, SEPS=[' • ',' · ',', ',' — ',': ',' / ','. '];
+const plural=s=>s.replace(/(\d[\d \u00a0]*(?:[.,]\d+)?)([^\d{]*)\{([^|}]*)\|([^|}]*)\|([^}]*)\}/g,(_,n,m,a,b,c)=>{const v=n.trim(),x=+v.replace(/\D/g,'');const f=/[.,]/.test(v)?b:x%10===1&&x%100!==11?a:x%10>1&&x%10<5&&(x%100<12||x%100>14)?b:c;return n+m+f});
+function ruFind(k){if(k in RU)return RU[k];const l=k[0].toLowerCase()+k.slice(1),u=k[0].toUpperCase()+k.slice(1);if(l!==k&&l in RU){const r=RU[l];return r[0].toUpperCase()+r.slice(1)}if(u!==k&&u in RU){const r=RU[u];return r[0].toLowerCase()+r.slice(1)}return null}
+function ruPart(s){if(!CYR.test(s))return s;let r=ruFind(s);if(r!=null)return r;const ns=s.match(NUM)||[];if(ns.length){r=ruFind(s.replace(NUM,'#'));if(r!=null){let i=0;return plural(r.replace(/#/g,()=>ns[i++]??''))}}
+  const e=s.match(/[.:!?…]+$/);if(e&&s.length>e[0].length){const c=s.slice(0,-e[0].length),ks=[c,c.replace(NUM,'#')];if(ks.some(k=>ruFind(k)!=null))return ruPart(c)+e[0]}
+  for(const p of SEPS)if(s.includes(p))return s.split(p).map(x=>x&&ruPart(x)).join(p);MISS.add(s);return s}
+const ru=s=>String(s).replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,a,m,b)=>a+(m?ruPart(m.replace(/\s+/g,' ')):'')+b);
+const lng=s=>S.lang==='la'?lat(s):S.lang==='ru'?ru(s):s;
+/* аслий матн сақланади: тил алмашганда қайта ўгирилади */
+function applyLang(root){const one=(o,k,get,set)=>{const st=o._l||(o._l={}),v=get();const src=st[k]&&st[k][1]===v?st[k][0]:v,t=lng(src);st[k]=[src,t];if(t!==v)set(t)};
+  const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode()){const x=n;if(CYR.test(x.nodeValue)||x._l)if(!x.parentElement.closest('.notr'))one(x,'t',()=>x.nodeValue,v=>x.nodeValue=v)}
+  [root,...$$('[placeholder],[aria-label]',root)].forEach(e=>['placeholder','aria-label'].forEach(a=>{if(e.hasAttribute&&e.hasAttribute(a)&&!e.closest('.notr'))one(e,a,()=>e.getAttribute(a),v=>e.setAttribute(a,v))}))}
+
+/* Экранлар: 01–04. Ҳар бири: id → {t: сарлавҳа, s: изоҳ, tab, r: ўнг тугма, p: орқага манзил, h(): таркиб} */
+const SC={};
+const def=(id,t,tab,p,h,o={})=>SC[id]=Object.defineProperties({t,tab,p,h},Object.getOwnPropertyDescriptors(o)); /* getter'лар сақланиши учун */
+
+/* 01 Кириш */
+def('welcome','Хуш келибсиз',null,null,()=>`
+ <div class="hero" style="min-height:204px;margin-top:6px"><span class="lg" style="width:50px;height:50px;border-radius:14px;background:#fff;color:var(--dark);display:grid;place-items:center">${ic('heart',27)}</span>
+ <div style="font-size:33px;font-weight:700;line-height:1.16;margin-top:18px;position:relative">Соғлом<br>ҳаёт 30+</div><p style="margin-top:6px;color:#DDF0B0;font-size:15px">Саломатлик сари бирга</p>${ORB(148)}</div>
+ <div class="lead" style="margin-top:10px">Ҳар куни ўзингизга ғамхўрлик қилинг</div>
+ <p style="color:var(--mut);font-size:16.5px;margin-top:-4px">Сув, ҳаракат, овқатланиш ва саломатлик кўрсаткичларини бир жойда кузатинг.</p>
+ <div style="height:14px"></div>${row({i:'globe',t:`<span class="notr">${{cy:'Ўзбекча (Кирилл)',la:'O‘zbekcha (Lotin)',ru:'Русский'}[S.lang]}</span>`,s:'Асосий интерфейс',go:'language'})}
+ ${btn('Бошлаш',{go:'disclaimer'})}
+ <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:14px">Android • iOS • Интернетсиз режим</p>`,{bare:1});
+def('language','Тилни танланг',null,'welcome',()=>[['cy','Ўзбекча','Кирилл алифбоси'],['la','O‘zbekcha','Lotin alifbosi'],['ru','Русский','Русский язык']].map(([k,t,s])=>`<div class="notr">${row({i:'globe',t,s,act:'lang',arg:k,ok:S.lang===k})}</div>`).join('')+`<div style="flex:1"></div>${btn('Давом этиш',{act:'back'})}<div style="height:40px"></div>`,{s:'Интерфейс тилини кейин ҳам ўзгартириш мумкин.'});
+def('disclaimer','Муҳим маълумот',null,'welcome',()=>`
+ <div class="card" style="padding:17px"><span class="ib" style="width:50px;height:50px">${ic('shield',26)}</span><h2 class="sec" style="font-size:21px;margin:16px 0 8px">Тиббий огоҳлантириш</h2><p style="color:#476157;font-size:16px;line-height:1.42">${DISC}</p></div>
+ ${row({i:'lock',t:'Махфийлик',s:'Маълумотлардан фойдаланиш шартлари',act:'privSheet'})}
+ ${info('Шошилинч ҳолат','Оғир ёки тўсатдан бошланган аломатларда иловадаги баҳони кутманг.','w','alert')}
+ <div style="height:16px"></div>${btns(btn('Тушундим ва розиман',{go:'setup'}),btn('Орқага',{k:'s',act:'back'}))}`);
+def('setup','Шахсий маълумотлар',null,'disclaimer',()=>{const p=S.profile;return`
+ ${fld('Исм ва фамилия','name',p.name)}<div class="two">${fld('Туғилган йил','year',p.year,{im:'numeric',max:4})}${fld('Жинс','sex',p.sex,{opts:['Аёл','Эркак']})}</div>
+ ${fld('Вилоят / туман','region',p.region)}${fld('Маҳалла','mahalla',p.mahalla)}<div id="err"></div>
+ ${info('Сизнинг назоратингизда','Маҳалла статистикасида шахсий маълумотлар кўрсатилмайди.')}<div style="height:8px"></div>${btn('Кейинги қадам',{act:'saveSetup'})}`},{s:'Фақат керакли маълумотлар • 1/2'});
+def('bodysetup','Тана кўрсаткичлари',null,'setup',()=>{const p=S.profile;return`
+ <div class="two">${fld('Бўй (см)','h',p.h,{im:'decimal'})}${fld('Вазн (кг)','w',p.w,{im:'decimal'})}</div>${fld('Бел айланаси (см)','waist',p.waist,{im:'decimal'})}<div id="err"></div>
+ ${row({i:'users',t:'Оилавий тарих',s:`Қандли диабет: ${p.diab} / қон босими: ${p.fbp}`,act:'famHist'})}
+ ${p.sex==='Аёл'?tgl({i:'heart',t:'Ҳомиладорлик',s:'Ёқилса, вазн ва бел баҳоланмайди',on:p.preg,act:'preg'}):''}
+ ${info('Ихтиёрий','Билмасангиз, кейинчалик киритинг. Натижалар ташхис эмас.')}<div style="height:8px"></div>${btns(btn('Профилни якунлаш',{act:'saveBody'}),btn('Ҳозирча ўтказиб юбориш',{k:'s',act:'skipBody'}))}`},{s:'Ихтиёрий маълумотлар • 2/2'});
+
+/* 02 Кунлик назорат */
+const first=()=>S.profile.name.trim().split(/\s+/)[0]||'';
+def('home','Бош саҳифа','home',null,()=>{const d=doneSteps(),g=goal(),h=S.hyg.filter(Boolean).length;
+ const st=(i,ico,t,s,p,go,tone)=>`<div class="row" style="padding:0;gap:0"><button class="ib ${tone||''}" style="margin-left:12px" data-act="quick" data-arg="${i}" aria-label="${t}: ${d[i]?'бажарилди':'белгилаш'}" aria-pressed="${d[i]}">${ic(ico,24)}${d[i]?`<i>${ic('check',11)}</i>`:''}</button><button data-go="${go}" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left"><span class="tx"><b>${t}</b><small style="margin-bottom:7px">${s}</small>${bar(p)}</span>${ic('next',21)}</button></div>`;
+ return`<div style="display:flex;justify-content:space-between;align-items:center"><div><p style="color:var(--mut);font-size:15px">Ассалому алайкум,</p><h1 style="font-size:26px;letter-spacing:-.4px;line-height:1.15">${esc(first())}${S.lang==='ru'?'':S.profile.sex==='Аёл'?' опа':' ака'}!</h1></div><button class="icb" style="background:#fff;border:1px solid var(--line);position:relative" data-go="alerts" aria-label="Хабарномалар">${ic('bell',22)}${S.alerts.some(x=>!x)?'<i class="dot" style="position:absolute;right:9px;top:9px;background:var(--red)"></i>':''}</button></div>
+ <button class="hero" data-go="weekly" style="text-align:left"><span class="l">Бугунги одатлар</span><div class="big">${d.filter(Boolean).length} / 4</div><p>${d.every(Boolean)?'Бугунги тўртта қадам бажарилди':'Ҳар бир кичик қадам муҳим'}</p>${ORB(118)}</button>
+ ${sec('Кунлик 4 қадам')}
+ ${st(0,'drop','Сув ичиш',`${S.water.length} стакан • ${String(S.water.length*.25).replace('.',',')} л`,S.water.length/g*100,'water','blue')}
+ ${st(1,'leaf','Сабзавотлар',S.veg?'Бугун бажарилди':'Ҳали белгиланмаган',S.veg?100:0,'food')}
+ ${st(2,'shoe','Кунлик ҳаракат',num(S.steps)+' қадам',S.steps/60,'activity')}
+ ${st(3,'moon','Гигиена ва уйқу',h===4?'Бажарилди':'Кечки режа',h*25,'hygiene')}
+ ${btn('Овозли ёрдамчи',{k:'f',i:'mic',go:'voice'})}`},{bare:1});
+const waterTop=()=>{const n=S.water.length,g=goal();return`<div class="card" style="padding:18px 12px 18px"><div class="ring">${ic('drop',40)}<b>${n} стакан</b><small>${num(n*250)} мл</small></div><div class="drops">${Array.from({length:Math.max(g,Math.min(n,16))},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><p style="text-align:center;color:var(--mut);font-size:14px;margin-top:12px">Кунлик мақсад: ${g} стакан</p></div>`};
+def('water','Сув ичиш','home','home',()=>`${waterTop()}${btn('+ 1 стакан (250 мл)',{i:'plus',act:'addWater'})}
+ ${row({i:'clock',t:'Сув тарихи',s:`Бугунги киритувлар: ${S.water.length}`,act:'waterLog'})}${row({i:'shield',t:'Шифокор чеклови',s:S.profile.limit?`${num(S.profile.limit)} мл дан ошмасин`:'Киритилмаган',act:'waterLimit'})}
+ ${info('Мослашувчан мақсад','Сув миқдори шахсий эҳтиёжга боғлиқ; шифокор тавсия қилган чеклов бўлса, унга амал қилинг.')}`,{s:'Бугун, 23 декабрь'});
+def('waterlogged','Сув ичиш','home','water',()=>`${waterTop()}${info('Сақланди','Янги стакан кундаликка қўшилди.')}${btns(btn('Бош саҳифага',{go:'home'}),btn('Бекор қилиш',{k:'s',act:'undoWater'}))}`,{s:'Бугун, 23 декабрь'});
+const HAB=[['shoe','Пиёда юриш','Қулай суръатда'],['drop','Сув ичиш','Эслаб туриш'],['leaf','Сабзавот қўшиш','Кундалик овқатга'],['moon','Уйқу режаси','Бир вақтда дам олиш']];
+const HT=['Ҳар куни бир оз ҳаракат','Ҳар куни етарли сув','Ҳар куни сабзавот','Ҳар куни вақтида уйқу'];
+def('weekly','Ҳафталик одат','home','home',()=>`<div class="hero" style="min-height:166px"><span class="l">Бу ҳафта</span><div style="font-size:23px;font-weight:700;line-height:1.25;margin:12px 0 18px;max-width:180px;position:relative">${HT[S.habit]}</div><p>Ўзингизга мос суръатда</p>${ORB(140)}</div>
+ ${sec('7 кунлик кузатув')}<div class="days">${['Ду','Се','Чо','Па','Жу','Ша','Як'].map((d,i)=>`<div class="${S.week[i]?'on':''} ${i===2?'now':''}">${d}<i>${S.week[i]?ic('check',13):''}</i></div>`).join('')}</div>
+ ${row({i:'sun',t:'Одатни ўзгартириш',s:'Фақат битта одатни танланг',go:'habits'})}${row({i:'chart',t:'Ютуқлар',s:`${S.week.filter(Boolean).length} кун фаоллик`,go:'achievements'})}
+ <div></div>${btn('Бугун бажарилди',{act:'habitDone',i:S.week[2]?'check':''})}`);
+def('habits','Одатни танланг','home','weekly',()=>HAB.map((h,i)=>row({i:h[0],t:h[1],s:h[2],act:'pickHabit',arg:i,ok:(T.hab??S.habit)===i})).join('')+`<div style="height:60px"></div>${btn('Танлаш',{act:'saveHabit'})}`,{s:'Ўзингизга мос битта одат'});
+def('achievements','Менинг ютуқларим','home','weekly',()=>{const n=S.week.filter(Boolean).length;return`<div class="info" style="display:flex;gap:16px;padding:20px 18px">${ic('star',40)}<div><div style="font-size:28px;font-weight:700;line-height:1.1">${n} кун</div><p style="margin-top:6px;font-size:15px">Саломатлик одатлари кетма-кетлиги</p></div></div>
+ ${sec('Ютуқлар')}${row({i:'shoe',t:'Биринчи қадам',s:'Кунлик кузатувни бошладингиз',go:'home',ok:1})}${row({i:'users',t:'Оилавий ҳамкорлик',s:'Яқин инсон билан боғланиш',go:'family',ok:S.fam.length>2})}${row({i:'cal',t:'Менинг режам',s:'Ҳафталик одатни танлаш',go:'habits'})}
+ ${info('Рақобат эмас, одат','Вазн ёки тиббий натижалар учун балл берилмайди.')}`});
+
+/* 03 Саломатлик */
+const dotc={green:'#176B4B',yellow:'#895309',red:'#A32C36',gray:'#8b9a92'};
+def('health','Саломатлик харитаси','health',null,()=>{const g=last('glucose'),b=last('bp'),w=last('weight');
+ const m=(i,t,v,s,go,st)=>`<button data-go="${go}"><span class="h"><span class="ib">${ic(i,19)}</span>${t}</span><strong>${v}</strong><small><i class="dot" style="background:${dotc[st]}"></i> ${STN[st]==='Маълумот етарли эмас'?'—':STN[st]} · ${s}</small></button>`;
+ const bs=evalBmi(S.profile.h,S.profile.w);
+ return`<button class="card tap" data-go="healthdisclaimer" style="text-align:left"><div style="display:grid;grid-template-columns:repeat(3,1fr);font-weight:700;font-size:14px">${[['green','Меъёр'],['yellow','Эътибор'],['red','Хавф']].map(([c,t])=>`<span><i class="dot" style="background:${dotc[c]};width:22px;height:22px;display:block;margin-bottom:8px"></i>${t}</span>`).join('')}</div><p style="color:var(--p);font-weight:700;font-size:13.5px;margin-top:10px">Тиббий огоҳлантиришни ўқиш →</p></button>
+ <div class="met">${m('glu','Глюкоза',g?mval(g):'—','ммоль/л','glucose',mstat(g).status)}${m('bp','Қон босими',b?mval(b):'—','мм сим. уст.','bp',mstat(b).status)}${m('scale','ТВИ',bmiVal(S.profile.h,S.profile.w).toFixed(1),'кг/м²','bmi',bs.status)}${m('scale','Вазн',w?mval(w):'—','кг','weight',mstat(w).status)}</div>
+ ${row({i:'heart',t:'Аломатлар сўрови',s:'Аппаратсиз саволнома',go:'symptoms'})}${row({i:'doc',t:'Саломатлик тарихи',s:'Таҳлиллар ва ҳужжатлар',go:'passport'})}${btn('Кўрсаткич қўшиш',{i:'plus',go:'measure'})}`},{s:'Натижалар тарихини кузатинг',r:['doc','report','Ҳисобот']});
+def('measure','Янги кўрсаткич','health','health',()=>[['glu','Глюкоза','Глюкометр натижаси','glucoseentry'],['bp','Қон босими','Систолик / диастолик','bpentry'],['scale','Вазн','Тана вазни (кг)','weightentry'],['scale','Бел айланаси','Сантиметрда','bmi']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join('')+info('Эҳтиёт бўлинг','Тахминан эмас, ўлчов қурилмасидан олинган рақамни киритинг.'),{s:'Ўлчаган натижангизни киритинг.'});
+const CTX={fasting:'Оч қоринга',after_meal:'Овқатдан сўнг'};
+const mrow=m=>row({i:MI[m.type],t:`${mval(m)} ${UNIT[m.type]}`,s:`${dshort(m.d)} • ${m.tm}${m.ctx?' • '+CTX[m.ctx].toLowerCase():''} • ${STN[mstat(m).status]}`,act:'mSheet',arg:m.id});
+def('glucose','Глюкоза','health','health',()=>{const g=last('glucose');if(!g)return`<div class="card" style="text-align:center;padding:36px 16px">${RULES.messages.insufficient_data}</div>${btn('Ўлчов қўшиш',{i:'plus',go:'glucoseentry'})}`;return`<div class="card"><p style="font-size:14.5px;font-weight:600;color:#476157">${CTX[g.ctx]}</p><div style="display:flex;align-items:baseline;gap:26px"><span class="big">${mval(g)}</span><span style="color:var(--mut)">ммоль/л</span></div><div style="margin-top:6px">${chip(mstat(g).status)}</div></div>
+ ${sec('Ўзгариш тарихи')}<div class="card"><div class="chips" style="margin-bottom:12px">${[7,30,90].map(n=>`<button class="${T.gper===n?'on':''}" data-act="gper" data-arg="${n}" aria-pressed="${T.gper===n}">${n} кун</button>`).join('')}</div>${gChart(T.gper)}</div>
+ ${sec('Охирги ўлчовлар','<button data-go="history">Барчаси</button>')}${mrow(g)}${btn('Ўлчов қўшиш',{i:'plus',go:'glucoseentry'})}`},{get s(){const g=last('glucose');return g?'Охирги ўлчов • '+dshort(g.d):''},r:['plus','glucoseentry','Ўлчов қўшиш']});
+def('glucoseentry','Глюкоза киритиш','health','glucose',()=>`${fld('Натижа (ммоль/л)','v',T.pre||'5.4',{im:'decimal'})}${sec('Ўлчов вақти')}<div class="seg">${Object.entries(CTX).map(([k,t])=>`<button class="${T.mode===k?'on':''}" data-act="gmode" data-arg="${k}" aria-pressed="${T.mode===k}">${t}</button>`).join('')}</div>
+ ${fld('Сана ва вақт','dtm','23.12.2026 • 08:20')}<div id="err"></div>${info('Ўлчов контексти муҳим','Овқатдан кейинги вақтни ва ўзингизни қандай ҳис қилаётганингизни қайд этинг.')}<div></div>${btn('Натижани сақлаш',{act:'saveGlu'})}`);
+const empty=()=>`<div class="card" style="text-align:center;padding:36px 16px">${RULES.messages.insufficient_data}</div>${btn('Кўрсаткич қўшиш',{i:'plus',go:'measure'})}`;
+def('result','Натижа сақланди','health','health',()=>{const m=T.last||last('glucose');if(!m)return empty();const e=mstat(m),k={yellow:'w',red:'r'}[e.status]||'';const back={glucose:'glucose',bp:'bp',weight:'weight',waist:'bmi'}[m.type];
+ return`<div class="info ${k}" style="padding:20px 18px">${ic(STI[e.status],34)}<div style="font-size:27px;font-weight:700;margin:12px 0 4px">${mval(m)} ${UNIT[m.type]}</div><p style="font-size:15px">${{glucose:'Глюкоза',bp:'Қон босими',weight:'Вазн',waist:'Бел айланаси'}[m.type]}${m.ctx?' • '+CTX[m.ctx].toLowerCase():''}</p><div style="margin:12px 0 8px">${chip(e.status)}</div><p style="font-size:16px;font-weight:600">${e.msg}</p></div>
+ ${info('Натижа ташхис эмас','Чегаралар ҳозирча қоралама, улар шифокор тасдиғидан кейин кучга киради. Шубҳа бўлса, шифокорга мурожаат қилинг.')}
+ ${row({i:'chart',t:'Графикни кўриш',s:'Ўлчов натижаси тарихда',go:back})}${btn('Саломатлик харитаси',{go:'health'})}`});
+def('redalert','Эътибор талаб этилади','health','health',()=>{const m=T.last,e=m&&mstat(m),u=e&&e.urgent;const a=btn('103 — шошилинч алоқа',{k:'d',i:'phone',go:'emergency'}),b=btn('Поликлиника билан алоқа',{i:'phone',go:'clinic'});
+ return`<div class="info r" style="padding:20px 18px">${ic('alert',36)}<div style="font-size:25px;font-weight:700;margin:12px 0 6px">Қизил сигнал</div>${m?`<p style="font-weight:700;font-size:17px;margin-bottom:6px">${mval(m)} ${UNIT[m.type]}</p>`:''}<p style="font-size:16px">${e&&e.status==='red'?e.msg:'Тиббий кўрсаткични шифокор билан муҳокама қилинг.'}</p></div>
+ ${info('Ташхис эмас','Илова дори-дармон буюрмайди. Шошилинч аломатларда тез ёрдамга мурожаат қилинг.','w','alert')}${btns(...(u?[a,b]:[b,a]))}
+ ${row({i:'users',t:'Оилага хабар бериш',s:'Фақат розилик асосида',act:'tellFamily'})}`});
+def('bp','Қон босими','health','health',()=>{const b=last('bp');if(!b)return btn('Қон босимини киритиш',{i:'plus',go:'bpentry'});const h=daily('bp',7),l=daily('bp',7,'v2'),v=[...h,...l].map(x=>x[1]);const lo=v.length?Math.floor((Math.min(...v)-1)/20)*20:60,hi=v.length?Math.ceil((Math.max(...v)+1)/20)*20:140;return`
+ <div class="card"><p style="font-size:14.5px;font-weight:600;color:#476157">Охирги натижа</p><div class="big" style="margin:2px 0">${b.v} / ${b.v2}</div><p style="color:var(--mut);font-size:14px;margin-bottom:8px">мм сим. уст. • ${dshort(b.d)} ${b.tm}${b.p?' • пульс '+b.p:''}</p>${chip(mstat(b).status)}</div>
+ ${sec('7 кунлик график')}<div class="card"><div class="two" style="font-size:14px;color:var(--mut);margin-bottom:8px"><span><i class="dot" style="background:#176B4B"></i>&nbsp; Юқори</span><span><i class="dot" style="background:#255D82"></i>&nbsp; Паст</span></div>${v.length?chart([{c:'#176B4B',p:h},{c:'#255D82',p:l}],lo,hi,7,322,150,0):'Ҳали ўлчов йўқ'}</div>
+ ${row({i:'clock',t:'Ўлчов тарихи',s:`${dshort(b.d)} • ${mval(b)}`,act:'histOf',arg:'bp'})}${btn('Қон босимини киритиш',{i:'plus',go:'bpentry'})}`},{s:'Ўлчовлар • намунавий маълумотлар',r:['plus','bpentry','Қўшиш']});
+def('bpentry','Қон босимини киритиш','health','bp',()=>`<div class="two">${fld('Юқори (систолик)','v',T.pre||'122',{im:'numeric'})}${fld('Паст (диастолик)','v2',T.pre2||'78',{im:'numeric'})}</div>${fld('Пульс (ихтиёрий)','pulse','72',{im:'numeric'})}${fld('Сана ва вақт','dtm','23.12.2026 • 08:30')}<div id="err"></div>${info('Ўлчовни қайд этинг','Натижа билан бирга аломатлар ва шифокор кўрсатмаларини ҳисобга олиш муҳим.')}<div></div>${btn('Сақлаш',{act:'saveBp'})}`);
+const bmiCard=(h,w,wa)=>{const v=bmiVal(h,w),e=evalBmi(h,w),q=wa?evalWaist(wa):null;return`<p style="font-size:14.5px;font-weight:600;color:#476157">ТВИ (ИМТ)</p><div class="big">${isFinite(v)?v.toFixed(1):'—'}</div><p style="color:var(--mut);font-size:14px;margin-bottom:9px">кг/м² · Тахминий кўрсаткич</p>${isFinite(v)?chip(e.status)+`<p style="font-size:15px;margin-top:9px">${e.msg}</p>`:''}${q?`<p style="font-size:15px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap">${chip(q.status)} <span>${q.msg}</span></p>`:''}`};
+def('bmi','Тана вазни индекси','health','health',()=>{const p=S.profile;return`<div class="card" id="bmiC">${bmiCard(p.h,p.w,p.waist)}</div><div class="two">${fld('Бўй (см)','h',p.h,{im:'decimal'})}${fld('Вазн (кг)','w',p.w,{im:'decimal'})}</div>${fld('Бел айланаси (см)','waist',p.waist,{im:'decimal'})}<div id="err"></div>
+ ${info('Бир кўрсаткич, холос','ТВИ соғлиқ ҳолатини тўлиқ тавсифламайди. Шахсий мақсадни шифокор билан белгилаш мумкин.')}${btn('Маълумотни янгилаш',{act:'saveBmi'})}`},{mount(){['h','w','waist'].forEach(i=>$('#'+i).oninput=()=>{const n=k=>nval($('#'+k).value);$('#bmiC').innerHTML=bmiCard(n('h'),n('w'),n('waist'));applyLang($('#bmiC'))})}});
+def('weight','Вазн тарихи','health','health',()=>{const w=last('weight');if(!w)return btn('Вазн қўшиш',{i:'plus',go:'weightentry'});const p=daily('weight',7),v=p.map(x=>x[1]);let a=Math.min(...v),b=Math.max(...v);if(a===b){a-=.5;b+=.5}return`<div class="met" style="grid-template-columns:1fr"><div class="card"><span class="h"><span class="ib">${ic('scale',19)}</span>Охирги вазн</span><strong>${mval(w)}</strong><small>кг • ${dshort(w.d)}</small></div></div>${sec('Ўзгаришлар')}<div class="card">${v.length?chart([{c:'#176B4B',p}],a,b,7,322,185,b-a>6?0:1):'Ҳали ўлчов йўқ'}</div>${info('Шахсий кузатув','Кунлик ўзгаришлар табиий. Илованинг мақсади кузатув, рақобат эмас.')}${btn('Вазн қўшиш',{i:'plus',go:'weightentry'})}`});
+def('weightentry','Вазнни киритиш','health','weight',()=>`${fld('Вазн (кг)','v',T.pre||'70.0',{im:'decimal'})}${fld('Сана','dtm','23.12.2026')}${fld('Изоҳ (ихтиёрий)','note',lng('Эрталабги ўлчов'))}<div id="err"></div><div></div>${btn('Сақлаш',{act:'saveW'})}`);
+def('symptoms','Ҳафталик саволнома','health','health',()=>`<div style="margin-top:-4px">${bar(50)}</div>`+[['dry','Оғиз қуриши'],['thirst','Тез чанқаш'],['tired','Тез чарчаш'],['head','Бош оғриғи']].map(([k,t])=>`<div class="card" style="padding:12px 14px"><b style="font-size:16px">${t}</b><div class="chips" style="margin-top:10px">${['Ҳа','Йўқ','Билмайман'].map(a=>`<button style="flex:${a.length>4?1.6:1}" class="${S.sym[k]===a?'on':''}" aria-pressed="${S.sym[k]===a}" data-act="sym" data-arg="${k}|${a}">${a}</button>`).join('')}</div></div>`).join('')+btn('Кейинги саволлар',{go:'symptoms2',c:'mt'}),{s:'Ташхис эмас • 1/2'});
+def('symptoms2','Оилавий тарих','health','symptoms',()=>`<div style="margin-top:-4px">${bar(100)}</div>${row({i:'users',t:'Ота-онада диабет',s:S.profile.diab,act:'ask',arg:'diab'})}${row({i:'heart',t:'Ота-онада қон босими',s:S.profile.fbp,act:'ask',arg:'fbp'})}${row({i:'moon',t:'Овқатдан кейин уйқучанлик',s:S.sym.sleepy,act:'ask',arg:'sleepy'})}${info('Жавоблар ихтиёрий','Хавфни баҳолашда клиник тасдиқланган саволнома керак. Илова касалликни аниқламайди.')}<div></div>${btn('Хулосани кўриш',{act:'symDone'})}`,{s:'Саволнома • 2/2'});
+def('symptomresult','Саволнома хулосаси','health','health',()=>{const s=surveyStatus(),M=RULES.messages;return`${info('Жавоблар сақланди','Аломатлар турли сабабларга эга бўлиши мумкин. Натижани шифокор билан муҳокама қилинг.')}<div class="card"><div style="margin-bottom:9px">${chip(s)}</div><b>${s==='green'?M.survey_green:s==='gray'?M.insufficient_data:M.survey_next_step}</b></div>${row({i:'phone',t:'Поликлиника алоқаси',s:'Қабул имкониятлари',go:'clinic'})}${row({i:'doc',t:'Саломатлик ҳисоботи',s:'Шифокорга кўрсатиш',go:'report'})}<div></div>${btn('Бош саҳифа',{go:'home'})}`});
+def('history','Ўлчовлар тарихи','health','health',()=>{const f=T.hist,l=S.metrics.filter(m=>(f==='all'||m.type===f)&&dt(TODAY)-dt(m.d)<30*DAY).sort((a,b)=>(b.d+b.tm).localeCompare(a.d+a.tm)||b.id-a.id);return`<div class="chips wh">${[['all','Барчаси'],['glucose','Глюкоза'],['bp','Босим'],['weight','Вазн']].map(([k,t])=>`<button class="${f===k?'on':''}" aria-pressed="${f===k}" data-act="hist" data-arg="${k}">${t}</button>`).join('')}</div>${l.length?l.map(mrow).join(''):'<div class="card" style="text-align:center;padding:30px">Ҳали ўлчов йўқ</div>'}${btn('PDF ҳисобот',{k:'s',i:'doc',go:'report'})}`},{s:'Демо • охирги 30 кун'});
+def('report','Шифокор учун ҳисобот','health','health',()=>{const n=T.rper||30,c=t=>within(t,n).length;return`${fld('Давр','rper',n,{opts:[[7,'Охирги 7 кун'],[30,'Охирги 30 кун'],[90,'Охирги 90 кун']]})}<div class="card"><div style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px">${ic('doc',24)}Саломатлик ҳисоботи</div><p style="color:var(--mut);font-size:14.5px;padding:9px 0 11px;border-bottom:1px solid var(--line);margin-bottom:6px">${esc(short())} • Намуна</p>${[['Глюкоза',c('glucose')+' ўлчов'],['Қон босими',c('bp')+' ўлчов'],['Вазн',c('weight')+' ўлчов'],['Аломатлар',S.surveys+' сўровнома']].map(x=>`<div class="kv"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${btns(btn('PDF тайёрлаш (демо)',{i:'doc',act:'pdf'}),btn('Хавфсиз улашиш',{k:'s',i:'share',go:'share'}))}`},{mount(){$('#rper').onchange=e=>{T.rper=+e.target.value;draw()}}});
+const short=()=>{const a=S.profile.name.trim().split(/\s+/);return a[0]+(a[1]?' '+a[1][0]+'.':'')};
+def('passport','Саломатлик паспорти','health','health',()=>row({i:'cal',t:'Шифокор қабули',s:S.visits.length?'Энг яқин: '+esc(S.visits.at(-1)):'Қабуллар тарихи',act:'visits'})+row({i:'doc',t:'Тиббий ҳужжатлар',s:S.docs.length?S.docs.length+' та ҳужжат':'Таҳлил ва расмлар',go:'documents'})+row({i:'pill',t:'Дори эслатмалари',s:'Шифокор белгилаган режа',go:'meds'})+row({i:'chart',t:'Ўлчовлар',s:'Глюкоза, босим, вазн',go:'history'})+row({i:'lock',t:'Улашиш ҳуқуқлари',s:'Розилик ва муддат',go:'privacy'}),{r:['plus','documents','Ҳужжат қўшиш']});
+def('documents','Тиббий ҳужжатлар','health','passport',()=>`${S.docs.length?S.docs.map((d,i)=>row({i:'doc',t:d.n,s:d.d+' • тасдиқланган',act:'docSheet',arg:i})).join(''):`<div class="card" style="text-align:center;padding:26px 16px;color:var(--mut);font-size:15px"><span style="color:var(--p);display:grid;place-items:center">${ic('doc',48)}</span><b style="display:block;color:var(--ink);font-size:18.500px;margin:14px 0 6px">Ҳали ҳужжат йўқ</b>Таҳлилни PDF ёки расм шаклида сақланг.</div>`}${btn('Ҳужжат қўшиш (демо)',{i:'plus',go:'docreview'})}${info('Махфий ҳужжат','AI фақат матнни ажратишга ёрдам беради. Ҳужжатни ўзингиз текшириб тасдиқлайсиз.')}`);
+def('docreview','Ҳужжатни текшириш','health','documents',()=>`<div class="card"><div style="display:flex;gap:11px;align-items:center;font-weight:700;font-size:17px;padding-bottom:13px;border-bottom:1px solid var(--line)">${ic('doc',26)}<span class="notr">analysis_demo.pdf</span></div><b style="display:block;margin:14px 0 10px">Ажратилган матн</b><p style="color:#476157;line-height:1.5">Сана: 23.12.2026<br>Кўрсаткич: глюкоза<br>Натижа: 5.4 ммоль/л (намуна)</p></div>${info('AI натижасини текширинг','Таҳлилнинг асл ҳужжати асосий манба ҳисобланади.')}<div></div>${btn('Тасдиқлаш (демо)',{act:'docOk'})}`);
+def('healthdisclaimer','Тиббий огоҳлантириш','health','health',()=>`<div class="card" style="padding:17px 17px 26px"><span class="ib">${ic('shield',26)}</span><h2 class="sec" style="font-size:21px;margin:18px 0 10px">Саломатликни кузатиш</h2><p style="color:#476157;font-size:16px;line-height:1.45">${DISC}</p></div>${info('Шошилинч ҳолат','Оғир аломатларда иловадаги баҳони кутманг. Шошилинч хизматга мурожаат қилинг.','w','alert')}<div style="height:12px"></div>${btn('Тушундим',{act:'back'})}`);
+
+/* 04 Овқатланиш */
+def('food','Овқатланиш','food',null,()=>`<button class="hero" data-go="camera" style="text-align:left"><span style="position:absolute;right:20px;top:18px;color:#DDF0B0">${ic('cam',38)}</span><b style="font-size:23px">AI камера</b><p style="font-size:14.500px;margin:7px 0 13px;max-width:215px;color:#DDF0B0">Таомни суратга олинг ва порцияни аниқлаштиринг.</p><b style="font-size:14px">Камерани очиш →</b></button>
+ ${tgl({i:'leaf',t:'Бугун сабзавот едим',s:'Кунлик 4 қадамдан бири',on:S.veg,act:'veg'})}${[['leaf','Уйда нима бор?','Маҳсулотлардан рецепт танлаш','garden'],['cal','Мавсумий календарь','Ҳозир нималар етишади?','season'],['book','Ҳафталик меню','Оила учун овқатлар режаси','mealplan'],['food','Ликопча қоидаси','Маҳсулот турларини тақсимлаш','plate'],['clock','Овқат кундалиги','Тарих ва тахминий порциялар','foodhistory']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join('')}`,{s:'Соғлом танловлар ва оилавий режа'});
+def('camera','AI калория сканери','food','food',()=>`<div class="cam" id="cam">${PLATE(206)}Таомни рамка ичига жойланг</div>${btns(btn('Суратни таҳлил қилиш (демо)',{i:'cam',act:'scan'}),btn('Қўлда киритиш',{k:'s',go:'manualfood'}))}${info('Тахминий баҳолаш','Суратдан порция ёки ингредиентлар тўлиқ аниқланмайди. Бу макетда камера ёқилмайди, намуна расм ишлатилади.')}`);
+def('scanresult','Таом аниқланди','food','camera',()=>{const q=mealEq(650,PORT[T.portion][1]);return`<div class="card" style="display:flex;gap:16px;align-items:center"><span style="background:#F5E6D6;border-radius:14px;padding:8px">${PLATE(76)}</span><div><b style="font-size:21px">Палов (ош)</b><p style="color:var(--mut);margin:4px 0">1 ликопча</p><b style="color:var(--p);font-size:19px">~${num(q.kcal)} ккал</b></div></div>${sec('Порцияни аниқлаштиринг')}${PORT.map((p,i)=>row({i:'food',t:p[0],s:T.portion===i?'Танланган':'Тахминий',act:'portion',arg:i,ok:T.portion===i})).join('')}
+ ${info('Бу тахмин',`Тахминан ${num(q.steps)} қадам ёки ўртача тезликда ${q.min} дақиқа юришга тенг. Бир кунда шарт эмас, бу мажбурий қадам ёки машқ ҳисобланмайди.`)}${btns(btn('Кундаликка сақлаш',{act:'saveScan'}),btn('Бошқа таом, қўлда киритиш',{k:'s',go:'manualfood'}))}`});
+const uname=f=>'1 '+f.unit;
+def('manualfood','Таомни киритиш','food','food',()=>{const f=FOODS.find(x=>x.id===T.food),q=mealEq(f.kcal,PORT[T.portion][1]);return`${fld('Таом номи','food',T.food,{opts:FOODS.map(x=>[x.id,x.name])})}${fld('Ўлчов бирлиги','unit',uname(f),{opts:[uname(f)]})}${fld('Порция','port',T.portion,{opts:PORT.map((p,i)=>[i,p[2]])})}${info(`~${num(q.kcal)} ккал`,`Тахминан ${num(q.steps)} қадам ёки ${q.min} дақиқа юришга тенг. Бир кунда шарт эмас, бўлиб юринг.`,'','shoe')}<div></div>${btn('Сақлаш',{act:'saveManual'})}`},{mount(){$('#food').onchange=e=>{T.food=e.target.value;draw()};$('#port').onchange=e=>{T.portion=+e.target.value;draw()}}});
+const GARD=[['sabzi','Сабзи'],['karam','Карам'],['oshqovoq','Ошқовоқ'],['lavlagi','Лавлаги'],['pomidor','Помидор'],['bodring','Бодринг'],['ismaloq','Исмалоқ'],['mosh','Мош'],['loviya','Ловия'],['kashnich','Кашнич'],['shivit','Шивит'],['tuxum','Тухум']];
+const gpick=()=>{const q=lat(T.q.toLowerCase());return GARD.filter(g=>(lat(g[1].toLowerCase()).includes(q)||lat(lng(g[1]).toLowerCase()).includes(q))).map(([k,t])=>{const on=S.garden.includes(k);return`<button class="${on?'on':''}" aria-pressed="${on}" data-act="gard" data-arg="${k}">${ic(on?'check':'plus',19)}${t}</button>`}).join('')||'<p style="grid-column:1/-1;color:var(--mut)">Бундай маҳсулот топилмади</p>'};
+def('garden','Уйда нима бор?','food','food',()=>`<div class="srch">${ic('search',22)}<input class="inp" id="gq" placeholder="Маҳсулот излаш" aria-label="Маҳсулот излаш" value="${esc(T.q)}"></div><div class="pick" id="gp">${gpick()}</div>${btns(btn(`Рецепт топиш • ${S.garden.length} маҳсулот`,{act:'findRec',dis:!S.garden.length}),btn('Мавсумий маҳсулотлар',{k:'s',go:'season'}))}`,{s:'Маҳсулотларни белгиланг',mount(){$('#gq').oninput=e=>{T.q=e.target.value;$('#gp').innerHTML=gpick();applyLang($('#gp'))}}});
+/* Figma'даги учта рецепт номи ва вақти, қолганлари shared/recipes (қоралама) */
+const FEAT={sabzavot_dimlama:{t:'Сабзавотли димлама',min:35,por:2,ing:'Сабзи, карам, помидор, кўкат ва оз миқдорда ёғ.',st:['Маҳсулотларни оқар сувда ювинг.','Сабзавотларни тўғранг ва димланг.','Тайёр таомга кўкат қўшинг.'],tone:''},karam_salat:{t:'Карам ва сабзи салати',min:15,tone:'or'},ismaloq_bug:{t:'Исмалоқли таом',min:20,tone:'lime'}};
+const METH={dimlama:['Димлаш','Димлаш усули'],steam:['Буғда','Буғда пишириш'],oven:['Духовкада','Духовка усули'],salad:['Хом салат','Хом салат']};
+const rec=s=>{const r=RECIPES.find(x=>x.slug===s),f=FEAT[s]||{};return{slug:s,t:f.t||r.title_uz,m:METH[r.cooking_method],min:f.min||+(r.steps_uz.join(' ').match(/(\d+)\s*дақиқа/)||[])[1]||null,por:f.por,ing:f.ing||r.ingredients.map(i=>`${i.name} — ${i.amount}`).join(', ')+'.',names:r.ingredients.map(i=>i.name),st:f.st||r.steps_uz,tone:f.tone,tags:r.ingredients.map(i=>i.tag)}};
+const matches=()=>RECIPES.map(r=>rec(r.slug)).map(r=>({...r,n:r.tags.filter(t=>S.garden.includes(t)).length})).filter(r=>r.n).sort((a,b)=>(b.n+(FEAT[b.slug]?2.1:0))-(a.n+(FEAT[a.slug]?2.1:0))||a.tags.length-b.tags.length);
+def('recipes','Мос рецептлар','food','garden',()=>{const m=matches(),l=T.more?m:m.slice(0,3);return(l.map(r=>`<button class="card tap" style="display:flex;gap:14px;text-align:left;padding:12px" data-act="openRec" data-arg="${r.slug}"><span class="ib ${r.tone==='or'?'or':''}" style="width:92px;height:108px;${r.tone==='lime'?'background:#DDF0B0':''}">${ic(r.m[0]==='Хом салат'?'food':'leaf',40)}</span><span style="flex:1"><b style="font-size:17px;display:block;line-height:1.25">${r.t}</b><small style="color:var(--mut);font-size:14px;display:block;margin:7px 0 10px">${r.m[0]}${r.min?` • ${r.min} дақиқа`:''} • ${r.n} маҳсулот мос</small><span class="chip">Рецептни очиш</span></span></button>`).join('')||'<div class="card" style="text-align:center;padding:30px">Мос рецепт топилмади. Кўпроқ маҳсулот белгиланг.</div>')+btns(m.length>3&&!T.more?btn(`Яна ${m.length-3} та рецепт`,{k:'f',act:'moreRec'}):'',btn('Маҳсулотларни ўзгартириш',{k:'s',go:'garden'}))},{get s(){return`Қовурилмаган таомлар • ${matches().length} натижа`}});
+def('recipe','Рецепт','food','recipes',()=>{const r=rec(T.rec||'sabzavot_dimlama'),sv=S.saved.includes(r.slug);return`<div class="info" style="display:flex;gap:18px;align-items:center;padding:16px">${VEG(116)}<div style="display:grid;gap:9px;font-size:15.5px">${r.min?`<strong style="font-size:21px">${r.min} дақиқа</strong>`:''}<span>${r.m[1]}</span>${r.por?`<span>${r.por} порция</span>`:''}</div></div>${sec('Масаллиқлар')}<p style="font-size:16px;color:#476157">${r.ing}</p>${sec('Тайёрлаш')}<ol class="steps">${r.st.map((s,i)=>`<li><i>${i+1}</i><span style="padding-top:4px">${s}</span></li>`).join('')}</ol><div></div>${btns(btn('Овозли ўқиш (демо)',{k:'f',i:'mic',act:'readRec'}),btn(sv?'Сақланган':'Рецептни сақлаш',{k:'s',i:sv?'check':'plus',act:'saveRec',arg:r.slug}))}<p style="font-size:13.5px;color:var(--mut)">Рецепт қоралама, мутахассис текширувидан ўтмаган.</p>`},{get t(){return rec(T.rec||'sabzavot_dimlama').t}});
+const MF=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],SEA=m=>['қиш','баҳор','ёз','куз'][Math.floor(m%12/3)];
+const HOW={sabzi:'Салат ва димлама',karam:'Хом ёки димланган',lavlagi:'Қайнатилган салат',oshqovoq:'Духовкада ёки буғда',mosh:'Шўрва ва димлама',loviya:'Димлама ва салат',ismaloq:'Буғда ёки салат',kashnich:'Тайёр таомга',shivit:'Тайёр таомга',pomidor:'Салат ва димлама',bodring:'Хом салат'};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+def('season','Мавсумий календарь','food','food',()=>{const se=SEA(T.month);return`<div class="info" style="padding:18px 16px"><b style="font-size:19px">${ic('cal',28)}<span>${{қиш:'Қишки',баҳор:'Баҳорги',ёз:'Ёзги',куз:'Кузги'}[se]} маҳсулотлар</span></b>Маҳаллий мавжудликка мос танлов<div style="display:flex;justify-content:space-between;margin-top:8px"><button class="icb" data-act="mon" data-arg="-1" aria-label="Олдинги ой">${ic('back',22)}</button><strong style="align-self:center">${MF[T.month-1]}</strong><button class="icb" data-act="mon" data-arg="1" aria-label="Кейинги ой">${ic('next',22)}</button></div></div>${[...SEASON.months[T.month]].sort((a,b)=>Object.keys(HOW).indexOf(a)-Object.keys(HOW).indexOf(b)).map(k=>row({i:'leaf',t:cap(SEASON.products.find(p=>p.tag===k).name),s:HOW[k],act:'seaRec',arg:k})).join('')}${btn('Мос рецептлар',{act:'seaAll'})}`},{get s(){return`${MF[T.month-1]} • ${SEA(T.month)} мавсуми`}});
+def('plate','Ликопча қоидаси','food','food',()=>`<svg viewBox="0 0 220 220" width="216" height="216" style="margin:0 auto" role="img" aria-label="Ярми сабзавот, чорак оқсил, чорак дон"><circle cx="110" cy="110" r="107" fill="#fff" stroke="#CFE0D6"/><path d="M110 12a98 98 0 0 0 0 196z" fill="#5F9F68"/><path d="M110 110V12a98 98 0 0 1 98 98z" fill="#EDBB68"/><path d="M110 110h98a98 98 0 0 1-98 98z" fill="#9FC3D3"/></svg>${[['#5F9F68','½ Сабзавот ва кўкат','Турли рангдаги маҳсулотлар'],['#EDBB68','¼ Оқсил','Мош, ловия, тухум, гўшт'],['#9FC3D3','¼ Дон маҳсулотлари','Дон ёки бутун донли нон']].map(x=>`<div class="row"><i class="dot" style="background:${x[0]};width:24px;height:24px"></i><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}${info('Шахсий эҳтиёж','Бу умумий визуал йўриқнома, махсус парҳез ёки шифокор режасини алмаштирмайди.')}`);
+const WD=['Душанба','Сешанба','Чоршанба','Пайшанба','Жума'];
+def('mealplan','Ҳафталик меню','food','food',()=>`<div class="chips wh">${['Бу ҳафта','Кейинги','Сақланган'].map((t,i)=>`<button class="${T.wk===i?'on':''}" aria-pressed="${T.wk===i}" data-act="wk" data-arg="${i}">${t}</button>`).join('')}</div>${T.wk<2?WD.map((d,i)=>row({i:'cal',t:d,s:S.plan[T.wk][i],act:'planDay',arg:i})).join(''):S.saved.length?S.saved.map(s=>row({i:'book',t:rec(s).t,s:rec(s).m[0],act:'openRec',arg:s})).join(''):'<div class="card" style="text-align:center;padding:30px;color:var(--mut)">Сақланган рецепт йўқ. Рецепт саҳифасида «Рецептни сақлаш»ни босинг.</div>'}${btns(btn('Харид рўйхатини очиш',{k:'f',i:'doc',go:'shopping'}),T.wk<2?btn('Режани ўзгартириш',{k:'s',act:'planEdit'}):'')}`,{s:'Мослашувчан оилавий режа'});
+def('shopping','Харид рўйхати','food','mealplan',()=>S.shop.map((x,i)=>`<button class="row" aria-pressed="${!!x[1]}" data-act="shop" data-arg="${i}"><span class="ib">${ic(x[1]?'check':'plus',23)}</span><span class="tx"><b style="${x[1]?'text-decoration:line-through;opacity:.65':''}">${esc(x[0])}</b><small>${x[1]?'Олинди':'Оила учун керакли миқдор'}</small></span></button>`).join('')+btns(btn('Маҳсулот қўшиш',{k:'s',i:'plus',act:'shopAdd'}),btn('Менюга қайтиш',{go:'mealplan'})),{s:'Меню асосида • намуна'});
+def('foodhistory','Овқат кундалиги','food','food',()=>['Нонушта','Тушлик','Кечки овқат'].map((t,i)=>{const m=S.meals.filter(x=>x.slot===i);return row({i:'food',t,s:m.length?m.map(x=>esc(x.name)+(x.unit?' • '+x.unit:'')).join(', '):'Ҳали киритилмаган',act:'mealSlot',arg:i})}).join('')+row({i:'book',t:'Яширин туз ва шакар',s:'Соғлом муқобиллар',go:'salt'})+btn('Таом қўшиш',{i:'plus',act:'mealAdd'}),{s:'Бугун • шахсий кузатув'});
+def('salt','Туз ва шакар','food','foodhistory',()=>[['or','Ширин чой','Шакарни аста-секин камайтиришни синаб кўринг.'],['','Тузламалар','Янги сабзавотлардан ҳам фойдаланинг.'],['blue','Пишлоқ ва нон','Қадоқ маълумотларига назар ташланг.']].map(x=>`<div class="card" style="display:flex;gap:14px;min-height:122px"><span class="ib ${x[0]}">${ic('food',24)}</span><div><b style="font-size:18px">${x[1]}</b><p style="color:var(--mut);margin-top:8px;font-size:15px">${x[2]}</p></div></div>`).join(''));
+
+/* Экранлар: 05–06 */
+def('activity','Фаоллик','activity',null,()=>`<button class="hero" data-go="steps" style="text-align:left"><span style="position:absolute;right:20px;top:16px;color:#DDF0B0">${ic('shoe',34)}</span><span class="l">Бугунги қадамлар</span><div class="big">${num(S.steps)}</div><div class="bar" style="background:#3C7F62;margin:8px 0 12px;height:7px"><i style="background:#DDF0B0;width:${Math.min(100,S.steps/60)}%"></i></div><p>Қадамлар • намуна</p></button>
+ ${[['pulse','Анимацион гимнастика','Қисқа машқлар','gym'],['hand','Гигиена ва уйқу','Кунлик одатлар','hygiene'],['moon','Уйқу кузатуви','Кечаги дам олиш','sleep'],['watch','Қурилма улаш','Health Connect / Apple Health','devices']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join('')}`,{s:'Ўзингизга қулай ҳаракатни танланг'});
+def('steps','Қадамлар','activity','activity',()=>{const v=[2600,4300,3200,4600,3900,5200,S.steps],mx=Math.max(...v);return`<div class="card"><div style="display:flex;gap:11px;align-items:center;font-weight:600;color:#476157"><span class="ib">${ic('shoe',23)}</span>Бугун</div><div class="big" style="margin:9px 0 2px">${num(S.steps)}</div><p style="color:var(--mut);font-size:14px;margin-bottom:12px">Қадам • ${T.man?'қўлда киритилган':'телефон сенсори (демо)'}</p>${bar(S.steps/60)}<p style="color:var(--mut);font-size:13.5px;margin-top:8px">Мақсад: 6 000 қадам</p></div>
+ ${sec('Ҳафталик фаоллик')}<div class="card"><div class="vbars">${['Па','Жу','Ша','Як','Ду','Се','Чо'].map((d,i)=>`<div class="${i===6?'on':''}" title="${num(v[i])} қадам"><i style="height:${Math.max(4,v[i]/mx*96)}px"></i>${d}</div>`).join('')}</div></div>
+ ${info('Ўзингизга қулай суръат','Ноқулайлик ёки оғриқда машқни тўхтатинг; шифокор тавсиясини ҳисобга олинг.')}${btns(btn('Гимнастика',{k:'f',go:'gym'}),btn('Қадамни қўлда киритиш',{k:'s',act:'stepSheet'}))}`});
+const LES=[['Енгил ҳаракатлар','5 дақиқа • ўтирган ҳолда','','5 дақиқа',''],['Бўйин ва елка','5 дақиқа • намунавий дарс','blue','5 дақиқа','neck'],['Енгил бўғим ҳаракати','7 дақиқа • намунавий дарс','or','7 дақиқа','joint']];
+def('gym','Гимнастика','activity','activity',()=>LES.map((l,i)=>`<button class="card tap" style="display:flex;gap:14px;text-align:left;padding:12px;align-items:center" data-act="lesson" data-arg="${i}"><span class="ib ${l[2]}" style="width:92px;height:96px">${MAN(l[4],M1,72)}</span><span><b style="font-size:17.5px;display:block;line-height:1.2">${l[0]}</b><small style="display:block;color:var(--mut);font-size:14px;margin:8px 0 9px">${l[1]}</small><span class="chip">Дарсни очиш</span></span></button>`).join('')+info('Мутахассис тасдиғи зарур','Махсус ҳолатлар учун индивидуал машқ тавсияси берилмайди.'),{s:'Анимацион машқлар • офлайн режим'});
+def('gymdetail','Енгил ҳаракатлар','activity','gym',()=>`<div class="fig" style="padding:34px 16px 22px"><b>Анимация превьюси</b>${MAN('mv '+LES[T.lesson][4],M1,250)}<button class="play" data-act="gymStart" aria-label="Бошлаш">${ic('play',24)}</button></div><h2 class="sec" style="font-size:20px">${LES[T.lesson][3]} • 1/3</h2>${info('Машқ хавфсизлиги','Бу намунавий экран. Оғриқ, нафас қисиши ёки ноқулайлик бўлса тўхтанг.')}${btn('Бошлаш (демо)',{i:'play',act:'gymStart'})}`,{get t(){return LES[T.lesson][0]}});
+def('gymplay','Машқ режими','activity','gymdetail',()=>`<div class="fig dk" style="padding:26px 16px 8px"><b id="gn">1 / 3 • Демо</b>${MAN('mv '+LES[T.lesson][4],M2,244)}</div><div id="gt" role="timer" style="text-align:center;font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.1">00:30</div><div style="width:86%;margin:0 auto"><div class="bar"><i id="gb" style="width:0"></i></div></div><p style="text-align:center;color:var(--mut);font-size:14.5px">Оғриқ ёки нафас қисиши бўлса, тўхтанг.</p>${btns(btn('Тўхтатиш',{k:'s',act:'gymPause',c:'gp'}),btn('Якунлаш (демо)',{act:'gymEnd'}))}`,{mount(){T.gs={n:1,s:30,run:true};every(1000,()=>{const g=T.gs;if(!g.run)return;g.s--;if(g.s<0){if(g.n===3){A.gymEnd();return}g.n++;g.s=30;say(`${g.n}-машқ`)}else if(g.s<=3&&g.s>0)say(String(g.s));$('#gt').textContent='00:'+String(g.s).padStart(2,'0');$('#gn').textContent=lng(`${g.n} / 3 • Демо`);$('#gb').style.width=(30-g.s)/30*100+'%'})}});
+def('hygiene','Гигиена ва уйқу','activity','activity',()=>[['hand','Қўлларни ювиш','Кун давомида'],['check','Тиш гигиенаси','Эрталаб ва кечқурун'],['leaf','Сабзавотларни ювиш','Оқар сув билан'],['moon','Уйқу режаси','Кечқурун дам олиш']].map((x,i)=>row({i:x[0],t:x[1],s:S.hyg[i]?'Бажарилди':x[2],act:'hyg',arg:i,ok:S.hyg[i],pressed:S.hyg[i]})).join('')+`<div></div>${row({i:'book',t:'Гигиена бўйича йўриқнома',s:'Қисқа ва тушунарли қўлланма',go:'hygieneguide'})}${btn('Кундаликни сақлаш',{act:'hygSave'})}`,{s:'Кунлик одатлар'});
+def('hygieneguide','Гигиена қўлланмаси','activity','hygiene',()=>[['hand','Қўл гигиенаси','Овқат тайёрлашдан олдин ва ҳожатхонадан кейин қўлни совунлаб ювинг.'],['check','Тишлар','Оғиз гигиенаси учун мунтазам парвариш режасини танланг.'],['leaf','Маҳсулотлар','Мева-сабзавотни тоза оқар сувда ювинг.']].map(x=>`<div class="card" style="min-height:140px;padding:16px"><b style="display:flex;gap:12px;font-size:18.500px;align-items:center;color:var(--ink)"><span style="color:var(--p)">${ic(x[0],27)}</span>${x[1]}</b><p style="color:#476157;font-size:16px;margin-top:14px">${x[2]}</p></div>`).join(''));
+const sl=()=>{const[h,m]=sleepDur(S.sleep.bed,S.sleep.wake);return`${h} с ${m} д`};
+def('sleep','Уйқу кузатуви','activity','activity',()=>`<div class="hero" style="background:#223F37"><span style="position:absolute;right:22px;top:18px;color:#DDF0B0">${ic('moon',32)}</span><span class="l">Кечаги уйқу</span><div class="big" id="sd" style="font-size:36px">${sl()}</div><p style="margin:10px 0 6px" id="sr">${S.sleep.bed} – ${S.sleep.wake} • ${S.sleep.done?'қайд этилган':'намуна'}</p></div><div class="two">${fld('Ётиш вақти','bed',S.sleep.bed,{type:'time'})}${fld('Уйғониш','wake',S.sleep.wake,{type:'time'})}</div>${row({i:'bell',t:'Кечки эслатма',s:`${S.rem[2][1]} • фойдаланувчи созламаси`,go:'reminders'})}<div></div>${btn('Уйқуни қайд этиш',{act:'sleepSave'})}`,{mount(){['bed','wake'].forEach(i=>$('#'+i).oninput=()=>{const b=$('#bed').value,w=$('#wake').value;if(!okT(b)||!okT(w))return;const[h,m]=sleepDur(b,w);$('#sd').textContent=lng(`${h} с ${m} д`);$('#sr').textContent=`${b} – ${w}`})}});
+
+/* 06 Оила ва созламалар */
+const ini=n=>n.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+def('profile','Профиль','profile',null,()=>`<button class="card tap" style="display:flex;gap:14px;align-items:center;text-align:left" data-go="setup"><span class="av">${esc(ini(S.profile.name))}</span><span><b style="font-size:19px;display:block">${esc(S.profile.name)}</b><small style="font-size:14.500px;color:var(--mut)">${2026-S.profile.year} ёш • Шахсий кабинет</small></span></button>${[['users','Оилавий кабинет','Яқин инсонлар билан боғланиш','family'],['pill','Дори эслатмалари','Шифокор белгилаган режа','meds'],['mic','AI ёрдамчи','Овоз ва матн орқали','assistant'],['doc','Тиббий ҳужжатлар','Саломатлик паспорти','passport'],['sun','Махфийлик ва созламалар','Тил, шрифт, розилик','settings'],['phone','Тезкор ёрдам','Поликлиника ва 103','emergency']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join('')}`);
+def('family','Оилавий кабинет','profile','profile',()=>`<div class="info" style="padding:18px 16px 26px"><b style="font-size:20px">${ic('users',32)}<span>Яқинларингиз билан</span></b><p style="font-size:16px;margin-top:9px">Муҳим хабарларни розилик асосида улашинг.</p></div>${S.fam.map((f,i)=>row({i:'user',t:`${f.r} • ${esc(f.n)}`,s:f.s,act:'fam',arg:i})).join('')}${btn('Оила аъзосини таклиф қилиш',{i:'plus',go:'invite'})}${info('Назорат ўзингизда','Ҳар бир аъзо исталган вақтда улашишни тўхтатиши мумкин.')}`,{s:'Фақат розилик берилган маълумотлар'});
+def('invite','Оила аъзосини қўшиш','profile','family',()=>`${fld('Исми','fname','',{ph:'Масалан, Нодира'})}${fld('Унинг телефон рақами','phone','',{type:'tel',ph:'+998 90 ••• •• ••',max:19})}${fld('Қариндошлик','rel','Фарзанд',{opts:['Фарзанд','Она','Ота','Турмуш ўртоғи','Ака-ука, опа-сингил']})}<div id="err"></div>${info('Икки томон розилиги','Таклиф қабул қилинмагунча ҳеч қандай тиббий маълумот кўринмайди.')}<div></div>${btn('Таклиф юбориш (демо)',{act:'invite'})}`);
+def('familyconsent','Улашиш розилиги','profile','family',()=>{const f=S.fam[T.member]||S.fam[1]||S.fam[0];if(!f)return'';T.cons=T.cons||[...f.c];return`<h2 class="sec" style="font-size:21px">${esc(f.full||f.n)}</h2><p class="sub" style="margin-top:-6px">Қайси маълумотларга рухсат берилади?</p>${[['Қизил сигналлар','Фақат огоҳлантириш'],['Глюкоза ва босим','Ўлчов натижалари'],['Вазн ва овқат','Шахсий кузатув'],['Ҳужжатлар','PDF ва таҳлиллар']].map((x,i)=>tgl({t:x[0],s:x[1],on:T.cons[i],act:'cons',arg:i})).join('')}${btns(btn('Розиликни сақлаш',{act:'consSave'}),btn('Улашишни бекор қилиш',{k:'s',act:'consOff'}))}`});
+def('familymember','Муаззам опа','profile','family',()=>{const f=S.fam[0]||{n:'',r:'',c:[]};const ok=f.c[1];return`<div class="card" style="display:flex;gap:16px;align-items:center;padding:17px"><span class="av" style="width:76px;height:76px;font-size:25px">${esc(ini(f.n))}</span><div><b style="font-size:19px">${f.r}</b><p style="color:var(--mut);margin-top:5px;font-size:15px">${f.c.some(Boolean)?'Маълумот улашиш фаол':'Улашиш тўхтатилган'}</p></div></div>${ok?row({i:'glu',t:'Охирги глюкоза',s:'5.6 ммоль/л • намуна • Меъёр',act:'famVal',arg:0})+row({i:'bp',t:'Охирги қон босими',s:'124/79 • намуна • Меъёр',act:'famVal',arg:1}):info('Рухсат йўқ','Глюкоза ва босимни кўриш учун розилик берилмаган.','','lock')}${row({i:'lock',t:'Розилик созламаси',s:'Рухсат берилган турлар',act:'famCons',arg:0})}<div></div>${btn('Қўнғироқ (демо)',{k:'s',i:'phone',go:'emergencyconfirm'})}`},{get t(){return S.fam[0]?S.fam[0].n:'Оила аъзоси'}});
+def('meds','Дори эслатмалари','profile','profile',()=>`${info('Шахсий режа','Илова дори ёки дозани танламайди. Белгиланган режани ўзингиз киритинг.')}${S.meds.map((m,i)=>`<div class="card"><div style="display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px">${ic('pill',27)}<span style="flex:1">${esc(m.n)}</span><button class="icb" data-act="medDel" data-arg="${i}" aria-label="Эслатмани ўчириш">${ic('trash',20)}</button></div><p style="color:#476157;font-size:15px;margin:9px 0 11px">${esc(m.t)} • ${esc(m.note)}</p>${btn(m.done?'Қабул қилинган':'Қайд этиш (демо)',{k:'f',i:m.done?'check':'',act:'medDone',arg:i})}</div>`).join('')||'<div class="card" style="text-align:center;padding:28px;color:var(--mut)">Эслатма йўқ</div>'}${btn('Эслатма қўшиш',{i:'plus',go:'medadd'})}`,{s:'Фақат шифокор буюрган дорилар'});
+def('medadd','Дори эслатмаси','profile','meds',()=>`${fld('Дори номи','mn','',{ph:'Шифокор рецептидаги ном'})}${fld('Қабул вақти','mt','08:00',{type:'time'})}${fld('Шифокор кўрсатмаси','mk',lng('Шахсий рецепт бўйича'))}<div id="err"></div>${info('Эҳтиёт','Дозани ўзгартириш ёки ўтказиб юборилган дозани қоплаш бўйича илова йўриқ бермайди.')}<div></div>${btn('Эслатмани сақлаш',{act:'medSave'})}`);
+def('meddone','Дори эслатмалари','profile','meds',()=>`${info('Қайд сақланди',`${T.medt||'08:00'} эслатмаси бажарилган деб белгиланди.`)}<div></div>${btns(btn('Режага қайтиш',{go:'meds'}),btn('Бекор қилиш',{k:'s',act:'medUndo'}))}`);
+def('assistant','AI ёрдамчи','profile','profile',()=>`<div class="info" style="padding:16px"><b style="font-size:18px">${ic('star',30)}<span>Салом, ${esc(first())}!</span></b>Мен одатлар ва илова бўйича ёрдам бераман. Ташхис қўймайман.</div>${S.chat.map((m,i)=>m[0]==='me'?`<div class="msg me">${esc(m[1])}</div>`:`<div class="msg ai"><span>${esc(m[1])}</span>${m[2]&&!m[4]?(m[2]==='go'?btn(m[5]||'Очиш',{k:m[3]==='emergency'?'d':'f',go:m[3]}):btn('Ҳа, тасдиқлайман',{k:'f',act:'chatYes',arg:i})):m[4]?chip('green').replace('Меъёр','Бажарилди'):''}</div>`).join('')}${btn('Овозли киритиш (демо)',{k:'f',i:'mic',go:'voice'})}<div class="chips" style="flex-wrap:wrap">${['2 стакан сув ичдим','Рецепт топиб бер','Қадамларим'].map(x=>`<button data-act="ask1" data-arg="${x}">${x}</button>`).join('')}</div><form class="chat" id="cf" style="margin-top:auto"><input class="inp" id="cq" placeholder="Хабар ёзинг..." aria-label="Хабар"><button class="icb" style="width:52px;height:52px;background:var(--p);color:#fff" aria-label="Юбориш">${ic('next',22)}</button></form>`,{s:'Овозда ёки матнда • демо мулоқот',mount(){$('#cf').onsubmit=e=>{e.preventDefault();A.ask1($('#cq').value)}}});
+def('voice','Овозли ёрдамчи','profile','profile',()=>`<div class="mic"><span>${ic('mic',48)}</span></div><h2 style="text-align:center;font-size:24px">Тинглаяпман...</h2><p style="text-align:center;color:#476157">Намуна: «Бугун бир стакан сув ичдим».</p><div style="height:44px"></div>${btns(btn('Натижани тасдиқлаш',{act:'addWater'}),btn('Бекор қилиш',{k:'s',act:'back'}))}<p style="text-align:center;color:var(--mut);font-size:13.500px;margin-top:4px">Макетда микрофон ёқилмайди. Тасдиқласангиз, кундаликка 250 мл сув ёзилади.</p>`);
+def('alerts','Хабарномалар','profile','home',()=>[['drop','','Сув ичиш эслатмаси','10:30 • Кунлик одат','water'],['cal','','Ҳафталик одат','Режангизни кўринг','weekly'],['alert','red','Қизил сигнал намунаси','Хавф огоҳлантириши • демо','redalert'],['users','','Оилавий таклиф','Розиликни текширинг','family']].map((x,i)=>row({i:x[0],tone:x[1],t:x[2]+(S.alerts[i]?'':' <i class="dot" style="background:var(--red)"></i>'),s:x[3],act:'alert',arg:i+'|'+x[4]})).join('')+`<div></div>${btns(btn('Эслатма созламалари',{k:'s',go:'reminders'}),S.alerts.every(Boolean)?'':btn('Ҳаммасини ўқилган қилиш',{k:'f',act:'readAll'}))}`,{s:'Бугунги хабарлар • демо'});
+def('reminders','Эслатмалар','profile','profile',()=>S.rem.map((r,i)=>tgl({i:r[3],t:r[0],s:`${esc(r[1])} • ${r[2]?'фаол':'ўчирилган'}`,on:r[2],act:'remT',arg:i})).join('')+`<div></div>${btns(btn('Вақтни ўзгартириш',{k:'s',i:'clock',act:'remTime'}),btn('Сақлаш',{act:'remSave'}))}`);
+def('clinic','Поликлиника','profile','emergency',()=>`<div class="card" style="padding:18px"><b style="display:flex;gap:13px;font-size:19px;align-items:center"><span style="color:var(--p)">${ic('heart',32)}</span>${esc(S.clinic.n)}</b><p style="color:#476157;margin:16px 0 12px">Ҳудудий алоқа рақамини тасдиқлаш талаб қилинади.</p><b style="color:${S.clinic.t?'var(--p)':'var(--warn)'};font-size:15px">${esc(S.clinic.t)||'Рақам киритилмаган • демо'}</b></div>${btns(S.clinic.t?btn('Қўнғироқ (демо)',{i:'phone',go:'emergencyconfirm'}):'',btn(S.clinic.t?'Рақамни ўзгартириш':'Поликлиника рақамини қўшиш',{k:S.clinic.t?'s':'p',i:S.clinic.t?'edit':'plus',go:'clinicedit'}),btn('Шошилинч алоқа',{k:'s',i:'phone',go:'emergency'}))}`);
+def('clinicedit','Поликлиника алоқаси','profile','clinic',()=>`${fld('Поликлиника номи','cn',lng(S.clinic.n))}${fld('Тасдиқланган телефон','phone',S.clinic.t,{type:'tel',ph:'+998 __ ___ __ __',max:19})}<div id="err"></div><div></div>${btn('Сақлаш (демо)',{act:'clinicSave'})}`);
+def('emergency','Шошилинч ёрдам','profile','profile',()=>`<div class="info r" style="padding:22px 18px">${ic('phone',40)}<div style="font-size:44px;font-weight:700;line-height:1.1;margin-top:20px">103</div><b style="font-size:20px;margin:4px 0 9px">Тез тиббий ёрдам</b>Шошилинч ҳолатда</div>${btn('103 га қўнғироқ (демо)',{k:'d',i:'phone',go:'emergencyconfirm'})}${info('Демо хавфсизлиги','Прототипда ҳақиқий қўнғироқ амалга ошмайди. Ҳақиқий ҳолатда телефонингиздан 103 га ўзингиз қўнғироқ қилинг.','w','alert')}${row({i:'heart',t:'Оилавий поликлиника',s:'Шошилинч бўлмаган мурожаат',go:'clinic'})}`);
+def('emergencyconfirm','Қўнғироқ тасдиғи','profile','emergency',()=>`${info('Прототип','Бу ерда телефон қўнғироғи қилинмади. Реал илова телефон тизимига ўтишдан олдин тасдиқ сўрайди.','r','alert')}<div style="height:6px"></div>${btn('Орқага',{act:'back'})}`);
+def('settings','Созламалар','profile','profile',()=>[['globe','Тил',`<span class="notr">${{cy:'Ўзбекча • Кирилл',la:'O‘zbekcha • Lotin',ru:'Русский'}[S.lang]}</span>`,'language'],['user','Инклюзив режим','Катта шрифт ва контраст','accessibility'],['lock','Махфийлик','Розиликлар ва маълумот','privacy'],['watch','Қурилмалар','Сенсор ва синхронлаш','devices'],['bell','Эслатмалар','Кундалик хабарлар','reminders'],['sync','Офлайн ҳолат',S.queue.length?`${S.queue.length} та ёзув кутмоқда`:'Синхронлашни текшириш','offline']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join(''));
+def('accessibility','Инклюзив режим','profile','settings',()=>`<div class="card"><b>Матн ўлчами</b><div style="font-size:${32*S.a11y.z}px;font-weight:700;margin:12px 0 2px" class="notr" id="aa">Аа</div><input type="range" id="fz" min="1" max="1.4" step="0.1" value="${S.a11y.z}" aria-label="Матн ўлчами"></div>${tgl({i:'sun',t:'Юқори контраст',s:'Рангга қўшимча белги ва матн',on:S.a11y.hc,act:'a11y',arg:'hc'})}${tgl({i:'mic',t:'Овозли ўқиш',s:'Экран матнини ўқиб бериш',on:S.a11y.voice,act:'a11y',arg:'voice'})}${tgl({i:'pulse',t:'Кам ҳаракат',s:'Кераксиз анимацияларни ўчириш',on:S.a11y.calm,act:'a11y',arg:'calm'})}<div></div>${btn('Сақлаш',{act:'a11ySave'})}`,{mount(){$('#fz').oninput=e=>{S.a11y.z=+e.target.value;save();look();$('#aa').style.fontSize=32*S.a11y.z+'px'}}});
+def('privacy','Махфийлик','profile','settings',()=>`${info('Шахсий маълумот сизники','Маълумотлар фақат мақсад учун ва розилик асосида ишлатилади.')}${row({i:'users',t:'Оилавий рухсатлар',s:'Ким нимани кўра олади',go:'family'})}${row({i:'share',t:'Ҳисобот улашиш',s:S.share.on?`Фаол ҳавола • ${S.share.h} соат`:'Муддатли рухсат',go:S.share.on?'shared':'share'})}${row({i:'doc',t:'Маълумот экспорти',s:'Сизнинг нусхангиз',act:'exp'})}${row({i:'lock',t:'Маълумотларни ўчириш',s:'Алоҳида тасдиқ талаб қилинади',go:'delete'})}`);
+def('delete','Маълумотларни ўчириш','profile','privacy',()=>`${info('Ўчириш оқибатлари','Реал илова шахсий маълумотларни ўчиришдан олдин аниқ тасдиқ ва зарур сақлаш сиёсати ҳақида хабар беради.','r','alert')}<div></div>${btns(btn('Бекор қилиш',{act:'back'}),btn('Ўчириш сўрови (демо)',{k:'s',act:'delAsk'}))}`);
+def('share','Ҳисоботни улашиш','profile','privacy',()=>`<div class="card" style="text-align:center;padding:24px 14px;color:var(--mut);font-size:15px"><span style="display:grid;place-items:center;color:var(--p)">${ic('lock',52)}</span><b style="display:block;color:var(--ink);font-size:19px;margin:14px 0 6px">Муддатли хавфсиз ҳавола</b>Фақат сиз танлаган ҳисобот</div>${fld('Рухсат муддати','sh',24,{opts:[[1,'1 соат'],[24,'24 соат'],[72,'72 соат']]})}${info('Розилик','Ҳисобот олувчисини текширинг. Ҳавола исталган вақтда бекор қилиниши мумкин.')}<div></div>${btns(btn('Ҳавола яратиш (демо)',{act:'mkShare'}),btn('Бекор қилиш',{k:'s',act:'back'}))}`);
+def('shared','Улашиш тайёр','profile','privacy',()=>`${S.share.on?info('Демо ҳавола',`Ҳақиқий тиббий маълумот юборилмади. Реал тизим хавфсизлик ва муддат назоратидан фойдаланади.<br><br><b style="margin:0">Муддати: ${S.share.h} соат • ${S.share.d}</b>`):info('Ҳавола бекор қилинган','Шифокор ҳисоботни энди оча олмайди.','r','lock')}<div></div>${btns(S.share.on?btn('Ҳисоботни кўриш',{k:'f',i:'doc',go:'report'}):btn('Янги ҳавола яратиш',{go:'share'}),S.share.on?btn('Ҳаволани бекор қилиш',{k:'s',act:'unshare'}):'',btn('Рухсатларни бошқариш',{go:'privacy'}))}`);
+const DEV=[['watch','Apple Health / Health Connect','Қадамлар ва фаоллик'],['bp','Bluetooth тонометр','Мос қурилмалар'],['glu','Bluetooth глюкометр','Мос қурилмалар'],['scale','Ақлли тарози','Мос қурилмалар']];
+def('devices','Қурилмалар','profile','settings',()=>DEV.map((d,i)=>row({i:d[0],t:d[1],s:S.dev.includes(i)?'Уланган (демо)':d[2],act:'dev',arg:i,ok:S.dev.includes(i)})).join('')+`<div></div>${info('Рухсат бериш ихтиёрий','Қурилма бўлмаса маълумотларни қўлда киритиш мумкин.')}`,{s:'Сенсорлардан фақат рухсат билан'});
+def('deviceconnect','Қурилмани улаш','profile','devices',()=>`<div class="info" style="text-align:center;padding:22px 14px"><span style="display:grid;place-items:center">${ic(DEV[T.device][0],62)}</span><strong style="display:block;font-size:18px;margin-top:14px" id="ds">Қурилма қидирилмоқда (демо)</strong><p style="margin-top:4px">${DEV[T.device][1]}</p></div>${info('Рухсат талаб этилади','Илова Bluetooth ёки саломатлик маълумотига фақат аниқ рухсат берилганда кириши керак.')}<div></div>${btn('Рухсатни тасдиқлаш (демо)',{act:'devOk'})}`,{mount(){later(1800,()=>{const e=$('#ds');if(e)e.textContent=lng('Қурилма топилди (демо)')})}});
+def('offline','Интернетсиз режим','profile','settings',()=>`${S.queue.length?info('Маълумотлар қурилмада',`${S.queue.length} та ўзгариш серверга юборишни кутмоқда. Интернет тикланса синхронланади.`,'w','alert'):info('Ҳаммаси синхронланган','Кутаётган ёзув йўқ.')}${S.queue.map(q=>`<div class="row"><span class="ib">${ic('sync',24)}</span><span class="tx"><b>${q[0]}</b><small>Бугун • ${q[1]}</small></span></div>`).join('')}${tgl({i:'wifi',t:'Интернет узилишини синаш',s:'Янги ёзувлар шу рўйхатга тушади',on:S.offline,act:'offT'})}${btn('Синхронлаш (демо)',{act:'sync',dis:!S.queue.length,i:'',c:'syn'})}`);
+
+/* Навигация ва амаллар */
+let cur='welcome',stack=[],timers=[];document.documentElement.lang={cy:'uz-Cyrl',la:'uz-Latn',ru:'ru'}[S.lang];
+const every=(ms,f)=>timers.push(setInterval(f,ms)),later=(ms,f)=>timers.push(setTimeout(f,ms));
+const nval=s=>{const n=parseFloat(String(s).replace(',','.').trim());return /^\s*\d+([.,]\d+)?\s*$/.test(s)?n:NaN};
+const GROUPS=[['01 Кириш ва танишув','welcome language disclaimer setup bodysetup'],['02 Кунлик назорат','home water waterlogged weekly habits achievements'],['03 Саломатлик','health measure glucose glucoseentry result redalert bp bpentry bmi weight weightentry symptoms symptoms2 symptomresult history report passport documents docreview healthdisclaimer'],['04 Овқатланиш','food camera scanresult manualfood garden recipes recipe season plate mealplan shopping foodhistory salt'],['05 Ҳаракат ва гигиена','activity steps gym gymdetail gymplay hygiene hygieneguide sleep'],['06 Оила ва созламалар','profile family invite familyconsent familymember meds medadd meddone assistant voice alerts reminders clinic clinicedit emergency emergencyconfirm settings accessibility privacy delete share shared devices deviceconnect offline']].map(g=>[g[0],g[1].split(' ')]);
+const NM={waterlogged:'Сув қўшилди',meddone:'Дори қайд этилди',symptoms2:'Саволнома: оилавий тарих'};
+const okT=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const ALL=GROUPS.flatMap(g=>g[1]);
+const TABS=[['home','home','Бош саҳифа'],['heart','health','Саломатлик'],['food','food','Овқат'],['pulse','activity','Фаоллик'],['user','profile','Профиль']];
+function look(){const s=$('#scr');s.style.setProperty('--z',S.a11y.z);s.classList.toggle('hc',S.a11y.hc);document.body.classList.toggle('calm',S.a11y.calm);
+ const st=$('#stage');if(innerWidth>640)$('#frame').style.transform=`scale(${Math.min(1,(st.clientHeight-24)/868,(st.clientWidth-24)/414)})`;else $('#frame').style.transform=''}
+function drawSide(){const q=lat(T.find.toLowerCase().trim());$('#list').innerHTML=GROUPS.map(([t,ids])=>{const l=ids.filter(i=>!q||[SC[i].t,NM[i]||'',lng(SC[i].t)].some(t=>lat(t.toLowerCase()).includes(q))||i.includes(q));return l.length?`<h3>${t}</h3>${l.map(i=>`<button class="${i===cur?'on':''}" data-jump="${i}">${NM[i]||SC[i].t}</button>`).join('')}`:''}).join('')||'<h3>Экран топилмади</h3>';applyLang($('#side'));$('#list .on')?.scrollIntoView({block:'nearest'})}
+function draw(keep){
+ timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];
+ {const c=SC[cur],b=$('#body'),y=b.scrollTop,root=TABS.some(t=>t[1]===cur);
+  b.innerHTML=`<div class="pg">${c.bare?'':`<div class="top ${root?'root':''}">${root?'':`<button class="icb bk" data-act="back" aria-label="Орқага">${ic('back',23)}</button>`}<h1>${c.t}</h1>${S.a11y.voice?`<button class="icb" data-act="readScreen" aria-label="Экранни ўқиш">${ic('mic',21)}</button>`:''}${c.r?`<button class="icb" data-go="${c.r[1]}" aria-label="${c.r[2]}">${ic(c.r[0],24)}</button>`:''}</div>${c.s?`<p class="sub">${c.s}</p>`:''}`}${c.h()}</div>`;
+  $('#tabs').innerHTML=c.tab?TABS.map(t=>`<button class="${c.tab===t[1]?'on':''}" data-tab="${t[1]}"${c.tab===t[1]?' aria-current="page"':''}><span>${ic(t[0],22)}</span>${t[2]}</button>`).join(''):'';$('#tabs').style.display=c.tab?'':'none';
+  $('#net').innerHTML=(S.offline?`<em class="off" style="font-style:normal">Офлайн</em>`:'')+ic('wifi',17)+'<svg width="25" height="12" viewBox="0 0 25 12"><rect x=".6" y=".6" width="21" height="10.800" rx="3" fill="none" stroke="currentColor" stroke-width="1.200"/><rect x="2.500" y="2.500" width="17" height="7" rx="1.500" fill="currentColor"/><path d="M23.500 4v4" stroke="currentColor" stroke-width="1.600"/></svg>';
+  b.scrollTop=keep===1?y:0;applyLang($('#scr'));c.mount&&c.mount();}
+ look();save();drawSide()}
+function go(id,push=true){if(!SC[id])return;closeOv();if(id==='familyconsent'&&cur!=='familyconsent')T.cons=null;if(push&&id!==cur)stack.push(cur);cur=id;try{history.replaceState(null,'','#'+id)}catch{}T.reading&&speechSynthesis.cancel();draw()}
+const upd=()=>draw(1);
+/* пастки лист, хабар */
+function sheet(t,h,mount){closeOv();const d=document.createElement('div');d.id='ov';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${t}"><h2><span>${t}</span><button class="icb" data-act="close" aria-label="Ёпиш">${ic('x',22)}</button></h2>${h}</div>`;$('#scr').append(d);d.onclick=e=>{if(e.target===d)closeOv()};applyLang(d);mount&&mount(d);d.querySelector('input,select,button')?.focus({preventScroll:true})}
+const closeOv=()=>$('#ov')?.remove();
+let tt;function toast(m,undo){$('#toast')?.remove();const d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.innerHTML=`<span>${esc(lng(m))}</span>${undo?`<button>${lng('Бекор қилиш')}</button>`:''}`;if(undo)d.lastChild.onclick=()=>{undo();d.remove();upd()};$('#scr').append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3800)}
+function fail(m,id){const e=$('#err');if(e)e.innerHTML=`<div class="er" role="alert">${ic('alert',18)}<span>${lng(m)}</span></div>`;$$('.fld.bad').forEach(x=>x.classList.remove('bad'));const f=id&&$('#'+id);if(f){f.closest('.fld')?.classList.add('bad');f.focus()}return false}
+const enq=(t,tm)=>{if(S.offline)S.queue.push([t,tm||now()])}, now=()=>new Date().toTimeString().slice(0,5);
+function say(t){if(!('speechSynthesis'in window))return false;const v=speechSynthesis.getVoices(),f=c=>v.find(x=>x.lang.toLowerCase().startsWith(c)),R=S.lang==='ru',uz=f('uz'),vo=R?f('ru'):uz||f('tr');if(!vo)return false;const u=new SpeechSynthesisUtterance(R?ru(t):vo===uz?t:lat(t).replace(/[‘’]/g,''));u.voice=vo;u.lang=vo.lang;u.rate=.9;speechSynthesis.speak(u);T.reading=1;return true}
+const NOVOICE='Бу қурилмада ўзбекча ёки туркча овоз ўрнатилмаган';
+const PH=s=>{const d=s.replace(/\D/g,'').replace(/^998/,'').slice(0,9);return d?'+998 '+[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7)].filter(Boolean).join(' '):''};
+const okPh=s=>s.replace(/\D/g,'').length===12;
+function parseDt(s){const m=s.trim().match(/^(\d\d)\.(\d\d)\.(\d{4})(?:\D+(\d\d):(\d\d))?$/);if(!m||+m[4]>23||+m[5]>59)return null;const d=`${m[3]}-${m[2]}-${m[1]}`,t=new Date(d+'T00:00:00Z');return isNaN(t)||t.toISOString().slice(0,10)!==d||d>TODAY?null:{d,tm:m[4]?m[4]+':'+m[5]:'07:40'}}
+const DTE='Сана нотўғри. Намуна: 23.12.2026 • 08:20 (келажак эмас)';
+function addM(type,v,v2,ctx,w,p){const m={id:S.nid++,type,d:w.d,tm:w.tm,v,v2:v2??null,ctx:ctx||null,p:p||null};S.metrics.push(m);T.last=m;T.pre=T.pre2='';enq({glucose:'Глюкоза ўлчови',bp:'Қон босими',weight:'Вазн',waist:'Бел айланаси'}[type],w.tm);return m}
+const lim=(v,a,b)=>v>=a&&v<=b;
+function body(){const h=nval($('#h').value),w=nval($('#w').value),wa=$('#waist').value.trim()?nval($('#waist').value):null;if(!lim(h,120,220))return fail('Бўй 120–220 см оралиғида бўлсин','h');if(!lim(w,30,250))return fail('Вазн 30–250 кг оралиғида бўлсин','w');if(wa!==null&&!lim(wa,40,200))return fail('Бел айланаси 40–200 см оралиғида бўлсин','waist');const p=S.profile;if(w!==p.w)addM('weight',w,null,null,{d:TODAY,tm:'08:00'});if(wa!==null&&wa!==p.waist)addM('waist',wa,null,null,{d:TODAY,tm:'08:00'});Object.assign(p,{h,w,waist:wa});return true}
+const opt=(items,a)=>items.map(x=>row({t:x[1],s:x[2],act:a,arg:x[0],ok:x[3]})).join('');
+
+const A={
+ menu(){$('#app').classList.toggle('open')},close:closeOv,
+ back(){closeOv();const p=stack.pop();if(p&&p!==cur)return go(p,false);go(SC[cur].p||SC[cur].tab||'welcome',false)},
+ /* 01 */
+ lang(k){S.lang=k;draw()},
+ privSheet(){sheet('Махфийлик',`<p>Маълумотлар шу қурилмада сақланади. Оила, шифокор ва маҳалла статистикаси учун ҳар бир рухсат алоҳида берилади ва исталган вақтда бекор қилинади.</p>${btn('Тушундим',{act:'close'})}`)},
+ saveSetup(){const n=$('#name').value.trim(),y=+$('#year').value;if(n.length<2)return fail('Исмингизни киритинг','name');if(!(y>1905&&y<=2026))return fail('Туғилган йил нотўғри','year');if(2026-y<30)return fail('Илова 30 ёш ва ундан катталар учун','year');Object.assign(S.profile,{name:n,year:y,sex:$('#sex').value,region:$('#region').value.trim(),mahalla:$('#mahalla').value.trim()});if(S.profile.sex==='Эркак')S.profile.preg=false;if(S.onboard){toast('Профиль сақланди');go('profile')}else go('bodysetup')},
+ famHist(){sheet('Оилавий тарих',row({i:'users',t:'Ота-онада диабет',s:S.profile.diab,act:'ask',arg:'diab'})+row({i:'heart',t:'Ота-онада қон босими',s:S.profile.fbp,act:'ask',arg:'fbp'}))},
+ preg(){S.profile.preg=!S.profile.preg;upd();if(S.profile.preg)toast('Шифокорингиз тавсиясига амал қилинг')},
+ saveBody(){if(body()){S.onboard=true;stack=[];go('home',false);toast('Профиль тайёр')}},skipBody(){S.onboard=true;stack=[];go('home',false)},
+ /* 02 */
+ quick(i){i=+i;if(i===0){S.water.push(now());enq('Сув қайди');upd();toast('250 мл сув қўшилди',()=>S.water.pop())}else if(i===1)A.veg();else if(i===2){S.week[2]=+!S.week[2];upd();toast(S.week[2]?'Ҳаракат белгиланди':'Белги олиб ташланди')}else{const o=[...S.hyg],all=o.every(Boolean);S.hyg=all?[0,0,0,0]:[1,1,1,1];upd();toast(all?'Белги олиб ташланди':'Гигиена ва уйқу белгиланди',()=>S.hyg=o)}},
+ veg(){S.veg=!S.veg;upd();toast(S.veg?'Сабзавот белгиланди':'Белги олиб ташланди')},
+ addWater(){S.water.push(now());enq('Сув қайди');go('waterlogged',cur!=='waterlogged')},undoWater(){S.water.pop();stack=stack.filter(x=>x!=='waterlogged');go('water',false);toast('Охирги стакан бекор қилинди')},
+ waterLog(){sheet('Бугунги сув',S.water.map((t,i)=>`<div class="row"><span class="ib blue">${ic('drop',23)}</span><span class="tx"><b>250 мл</b><small>${t}</small></span><button class="icb" data-act="waterDel" data-arg="${i}" aria-label="Ўчириш">${ic('trash',20)}</button></div>`).join('')||'<p>Бугун ҳали сув қайд этилмаган.</p>')},waterDel(i){S.water.splice(i,1);upd();A.waterLog()},
+ waterLimit(){sheet('Шифокор чеклови',`<p>Юрак ёки буйрак касаллигида шифокор сувни чеклаган бўлса, кунлик чегарани ёзинг. У формуладан устун туради.</p>${fld('Кунлик чегара (мл)','wl',S.profile.limit||'',{im:'numeric',ph:'Масалан, 1200'})}<div id="err"></div>${btns(btn('Сақлаш',{act:'limitSave'}),S.profile.limit?btn('Чекловни олиб ташлаш',{k:'s',act:'limitOff'}):'')}`)},
+ limitSave(){const v=nval($('#wl').value);if(!lim(v,250,5000))return fail('250–5000 мл оралиғида киритинг','wl');S.profile.limit=v;closeOv();upd();toast('Чеклов сақланди')},limitOff(){S.profile.limit=null;closeOv();upd()},
+ habitDone(){S.week[2]=+!S.week[2];upd();toast(S.week[2]?'Бугун бажарилди':'Белги олиб ташланди')},pickHabit(i){T.hab=+i;upd()},saveHabit(){if(T.hab!=null)S.habit=T.hab;T.hab=null;go('weekly');toast('Ҳафталик одат танланди')},
+ /* 03 */
+ gper(n){T.gper=+n;upd()},gmode(k){const v=$('#v').value,d=$('#dtm').value;T.mode=k;upd();$('#v').value=v;$('#dtm').value=d},
+ saveGlu(){const v=nval($('#v').value),w=parseDt($('#dtm').value);if(!lim(v,1,35))return fail('Глюкоза 1.0–35.0 ммоль/л оралиғида бўлсин','v');if(!w)return fail(DTE,'dtm');A.done(addM('glucose',Math.round(v*10)/10,null,T.mode,w))},
+ saveBp(){const a=nval($('#v').value),b=nval($('#v2').value),p=$('#pulse').value.trim(),w=parseDt($('#dtm').value);if(!lim(a,50,300))return fail('Юқори босим 50–300 оралиғида бўлсин','v');if(!lim(b,30,200))return fail('Паст босим 30–200 оралиғида бўлсин','v2');if(a<=b)return fail('Юқори босим пастки босимдан катта бўлиши керак','v');if(p&&!lim(nval(p),30,250))return fail('Пульс 30–250 оралиғида бўлсин','pulse');if(!w)return fail(DTE,'dtm');A.done(addM('bp',Math.round(a),Math.round(b),null,w,p?+p:null))},
+ saveW(){const v=nval($('#v').value),w=parseDt($('#dtm').value);if(!lim(v,30,250))return fail('Вазн 30–250 кг оралиғида бўлсин','v');if(!w)return fail(DTE,'dtm');const m=addM('weight',Math.round(v*10)/10,null,null,w);if(last('weight')===m)S.profile.w=m.v;A.done(m)},
+ done(m){const e=mstat(m),red=e.status==='red'&&(m.type==='glucose'||m.type==='bp');go(red?'redalert':'result');stack=stack.filter(x=>!x.endsWith('entry'))},
+ saveBmi(){if(body()){upd();toast('Маълумот янгиланди')}},
+ sym(a){const[k,v]=a.split('|');S.sym[k]=v;upd()},ask(k){const q={diab:'Ота-онада диабет',fbp:'Ота-онада қон босими',sleepy:'Овқатдан кейин уйқучанлик'}[k],c=k==='sleepy'?S.sym.sleepy:S.profile[k];T.askk=k;sheet(q,opt((k==='sleepy'?['Ҳа','Йўқ','Баъзида','Билмайман']:['Ҳа','Йўқ','Билмайман']).map(x=>[x,x,null,x===c]),'answer'))},answer(v){T.askk==='sleepy'?S.sym.sleepy=v:S.profile[T.askk]=v;closeOv();upd()},symDone(){S.surveys++;go('symptomresult')},
+ hist(k){T.hist=k;upd()},histOf(k){T.hist=k;go('history')},
+ mSheet(id){const m=S.metrics.find(x=>x.id==id);if(!m)return;const e=mstat(m);sheet(`${mval(m)} ${UNIT[m.type]}`,`<div>${chip(e.status)}</div><p>${e.msg}</p><p style="color:var(--mut)">${ddot(m.d)} • ${m.tm}</p>${m.type==='bp'?`<div class="two">${fld('Юқори','ev',m.v,{im:'numeric'})}${fld('Паст','ev2',m.v2,{im:'numeric'})}</div>`:fld('Қийматни тузатиш','ev',mval(m),{im:'decimal'})}<div id="err"></div>${btns(btn('Ўзгаришни сақлаш',{act:'mSave',arg:id}),btn('Ўлчовни ўчириш',{k:'s',i:'trash',act:'mDel',arg:id}))}`)},
+ mSave(id){const m=S.metrics.find(x=>x.id==id),v=nval($('#ev').value),L={glucose:[1,35],bp:[50,300],weight:[30,250],waist:[40,200]}[m.type];if(!lim(v,...L))return fail(`${L[0]}–${L[1]} оралиғида киритинг`,'ev');if(m.type==='bp'){const b=nval($('#ev2').value);if(!lim(b,30,200)||b>=v)return fail('Паст босим 30–200 ва юқоридан кичик бўлсин','ev2');m.v2=Math.round(b)}m.v=m.type==='bp'?Math.round(v):Math.round(v*10)/10;if(m.type==='weight'&&last('weight')===m)S.profile.w=m.v;closeOv();upd();toast('Ўлчов янгиланди')},
+ mDel(id){const i=S.metrics.findIndex(x=>x.id==id),m=S.metrics.splice(i,1)[0];closeOv();upd();toast('Ўлчов ўчирилди',()=>S.metrics.splice(i,0,m))},
+ tellFamily(){const l=S.fam.filter(f=>f.c[0]);if(!l.length){toast('Аввал розилик беринг');return go('family')}toast(S.offline?'Интернет йўқ, хабар ҳали юборилмади':`Хабар тайёр (демо): ${l.map(f=>f.n).join(', ')}`)},
+ pdf(){const n=T.rper||30,l=S.metrics.filter(m=>dt(TODAY)-dt(m.d)<n*DAY).sort((a,b)=>(b.d+b.tm).localeCompare(a.d+a.tm)),t=`<table style="border-collapse:collapse;width:100%;font-size:14px">${l.map(m=>`<tr style="border-top:1px solid #dfe8e2"><td style="padding:8px 6px 8px 0">${ddot(m.d)} ${m.tm}</td><td><b>${mval(m)}</b> ${UNIT[m.type]}</td><td>${STN[mstat(m).status]}</td></tr>`).join('')}</table>`,h=`<h2 style="margin:0 0 6px">Саломатлик ҳисоботи</h2><p>${esc(S.profile.name)}, ${S.profile.year} • охирги ${n} кун • намуна</p>${t}<p style="margin-top:14px;font-size:13px">${DISC}</p>`;$('#print').innerHTML=h;applyLang($('#print'));sheet('Ҳисобот тайёр',`${window.top===window?btn('Чоп этиш / PDF сақлаш',{i:'doc',act:'print'}):''}<div class="card">${h}</div>`)},print(){window.print()},
+ visits(){sheet('Шифокор қабули',(S.visits.length?S.visits.map((v,i)=>`<div class="row"><span class="ib">${ic('cal',23)}</span><span class="tx"><b>${esc(v)}</b></span><button class="icb" data-act="visDel" data-arg="${i}" aria-label="Ўчириш">${ic('trash',20)}</button></div>`).join(''):'<p>Ҳали қабул қайд этилмаган.</p>')+fld('Янги қабул','vis','',{ph:'Масалан, 05.01.2027, терапевт'})+`<div id="err"></div>`+btn('Қўшиш',{i:'plus',act:'visAdd'}))},visAdd(){const v=$('#vis').value.trim();if(!v)return fail('Сана ва шифокорни ёзинг','vis');S.visits.push(v);upd();A.visits()},visDel(i){S.visits.splice(i,1);upd();A.visits()},
+ docOk(){S.docs.push({n:'analysis_demo.pdf',d:'23.12.2026'});go('documents');stack=stack.filter(x=>x!=='docreview');toast('Ҳужжат сақланди')},docSheet(i){sheet('analysis_demo.pdf',`<p>Сана: 23.12.2026<br>Глюкоза: 5.4 ммоль/л (намуна)</p>${btn('Ҳужжатни ўчириш',{k:'s',i:'trash',act:'docDel',arg:i})}`)},docDel(i){const d=S.docs.splice(i,1)[0];closeOv();upd();toast('Ҳужжат ўчирилди',()=>S.docs.push(d))},
+ /* 04 */
+ scan(){$('#cam').classList.add('on');toast('Таҳлил қилинмоқда…');later(1300,()=>{T.portion=1;go('scanresult')})},portion(i){T.portion=+i;upd()},
+ meal(name,unit,kcal){const s=T.slot??[2,1,0].find(x=>!S.meals.some(m=>m.slot===x))??1;T.slot=null;S.meals.push({slot:s,name,unit,kcal});enq('Овқат кундалиги');go('foodhistory');toast('Кундаликка сақланди')},
+ saveScan(){A.meal('Палов','1 ликопча',mealEq(650,PORT[T.portion][1]).kcal)},saveManual(){const f=FOODS.find(x=>x.id===T.food);A.meal(f.name,uname(f),mealEq(f.kcal,PORT[T.portion][1]).kcal)},
+ mealAdd(){T.slot=null;T.portion=1;go('manualfood')},mealSlot(i){i=+i;const l=S.meals.map((m,k)=>[m,k]).filter(x=>x[0].slot===i);T.slot=i;if(!l.length){T.portion=1;return go('manualfood')}sheet(['Нонушта','Тушлик','Кечки овқат'][i],l.map(([m,k])=>`<div class="row"><span class="ib">${ic('food',23)}</span><span class="tx"><b>${esc(m.name)}</b><small>${[m.unit,m.kcal?`~${m.kcal} ккал`:''].filter(Boolean).join(' • ')||'Тахминий порция'}</small></span><button class="icb" data-act="mealDel" data-arg="${k}" aria-label="Ўчириш">${ic('trash',20)}</button></div>`).join('')+btn('Таом қўшиш',{i:'plus',go:'manualfood'}))},mealDel(k){const m=S.meals.splice(k,1)[0];closeOv();upd();toast('Ёзув ўчирилди',()=>S.meals.push(m))},
+ gard(k){const i=S.garden.indexOf(k);i<0?S.garden.push(k):S.garden.splice(i,1);upd()},findRec(){T.more=false;go('recipes')},moreRec(){T.more=true;upd()},openRec(s){T.rec=s;go('recipe')},
+ saveRec(s){const i=S.saved.indexOf(s);i<0?S.saved.push(s):S.saved.splice(i,1);upd();toast(i<0?'Рецепт сақланди':'Сақлангандан олиб ташланди')},
+ readRec(){const r=rec(T.rec||'sabzavot_dimlama');const ok=say([r.t,r.ing,...r.st].map(x=>S.lang==='ru'?ru(x):x).join('. '));if(!ok)toast(NOVOICE);const li=$$('.steps li span');li.forEach((e,i)=>{later(i*2600,()=>{li.forEach(x=>x.classList.remove('say'));e.classList.add('say')})});later(li.length*2600,()=>li.forEach(x=>x.classList.remove('say')))},
+ mon(d){T.month=(T.month-1+ +d+12)%12+1;upd()},seaRec(k){S.garden=[k];A.findRec()},seaAll(){S.garden=[...SEASON.months[T.month]];A.findRec()},
+ wk(i){T.wk=+i;upd()},planEdit(){sheet('Қайси кунни ўзгартирамиз?',opt(WD.map((d,i)=>[i,d,S.plan[T.wk][i]]),'planDay'))},planDay(i){T.day=+i;sheet(WD[i],opt(RECIPES.map(r=>rec(r.slug)).map(r=>[r.slug,r.t,r.m[0],S.plan[T.wk][i]===r.t]),'planSet'))},
+ planSet(s){const r=rec(s);S.plan[T.wk][T.day]=r.t;const add=r.names.map(cap).filter(n=>!S.shop.some(x=>x[0].toLowerCase()===n.toLowerCase()));add.forEach(n=>S.shop.push([n,0]));closeOv();upd();toast(add.length?`Меню янгиланди, харид рўйхатига ${add.length} та маҳсулот қўшилди`:'Меню янгиланди')},
+ shop(i){S.shop[i][1]=+!S.shop[i][1];upd()},shopAdd(){sheet('Маҳсулот қўшиш',fld('Номи','sn','',{ph:'Масалан, пиёз'})+`<div id="err"></div>`+btn('Қўшиш',{act:'shopSave'}))},shopSave(){const v=$('#sn').value.trim();if(!v)return fail('Номини ёзинг','sn');S.shop.push([cap(v),0]);closeOv();upd()},
+ /* 05 */
+ stepSheet(){sheet('Бугунги қадамлар',fld('Қадамлар сони','st',S.steps,{im:'numeric'})+`<div id="err"></div>`+btn('Сақлаш',{act:'stepSave'}))},stepSave(){const v=nval($('#st').value);if(!Number.isInteger(v)||v>100000)return fail('0 дан 100 000 гача бутун сон киритинг','st');S.steps=v;T.man=1;closeOv();upd()},
+ lesson(i){T.lesson=+i;go('gymdetail')},gymStart(){go('gymplay')},gymPause(){const g=T.gs;g.run=!g.run;$('.gp').textContent=lng(g.run?'Тўхтатиш':'Давом эттириш');$('.man').classList.toggle('mv',g.run)},gymEnd(){S.week[2]=1;stack=['activity'];go('gym',false);toast('Машқ якунланди, бугунги ҳаракат белгиланди')},
+ hyg(i){S.hyg[i]=+!S.hyg[i];upd()},hygSave(){go('home');toast('Кундалик сақланди')},
+ sleepSave(){const b=$('#bed').value,w=$('#wake').value;if(!okT(b)||!okT(w))return toast('Вақтни 22:45 шаклида киритинг');S.sleep={bed:b,wake:w,done:true};S.hyg[3]=1;upd();toast(`Уйқу қайд этилди: ${sl()}`)},
+ /* 06 */
+ fam(i){i=+i;T.member=i;const f=S.fam[i];if(f.wait)return sheet(esc(f.n),`<p>Таклиф юборилди (демо). Қарши томон тасдиқлагач, маълумот улашиш бошланади.</p>${btns(btn('Қабул қилинди деб белгилаш (демо)',{act:'famOk',arg:i}),btn('Таклифни бекор қилиш',{k:'s',act:'famDel',arg:i}))}`);go(i===0?'familymember':'familyconsent')},famOk(i){const f=S.fam[i];f.wait=0;f.s='Улашиш фаол • 1 тур маълумот';f.c=[1,0,0,0];closeOv();upd()},famDel(i){S.fam.splice(i,1);closeOv();upd()},
+ famCons(i){T.member=+i;go('familyconsent')},famVal(i){sheet(+i?'Қон босими':'Глюкоза',`<div class="big">${+i?'124/79':'5.6'}</div><p>${+i?'мм сим. уст.':'ммоль/л • оч қоринга'} • 23 дек. • намуна</p>${chip('green')}`)},
+ invite(){const n=$('#fname').value.trim(),p=$('#phone').value;if(!n)return fail('Исмини киритинг','fname');if(!okPh(p))return fail('Рақамни тўлиқ киритинг: +998 90 123 45 67','phone');S.fam.push({n,r:$('#rel').value.split(',')[0],s:'Таклиф кутилмоқда',c:[0,0,0,0],wait:1});go('family');toast('Таклиф тайёр (демо)')},
+ cons(i){T.cons[i]=+!T.cons[i];upd()},consSave(){const f=S.fam[T.member];f.c=[...T.cons];const n=f.c.filter(Boolean).length;f.s=n?`Улашиш фаол • ${n} тур маълумот`:'Улашиш тўхтатилган';go('family');toast('Розилик сақланди')},consOff(){T.cons=[0,0,0,0];A.consSave()},
+ medDone(i){const m=S.meds[i];T.medi=+i;T.medt=m.t;if(m.done){m.done=false;return upd()}m.done=true;go('meddone')},medUndo(){const m=S.meds[T.medi];if(m)m.done=false;go('meds')},medDel(i){const m=S.meds.splice(i,1)[0];upd();toast('Эслатма ўчирилди',()=>S.meds.splice(i,0,m))},medSave(){const n=$('#mn').value.trim(),t=$('#mt').value;if(!n)return fail('Рецептдаги номни киритинг','mn');if(!okT(t))return fail('Вақтни 08:00 шаклида киритинг','mt');S.meds.push({n,t,note:$('#mk').value.trim(),done:false});go('meds');toast('Эслатма сақланди')},
+ ask1(q){q=q.trim();if(!q)return;const l=lat(q.toLowerCase()).replace(/[‘’'`ʻʼ]/g,''),R=S.lang==='ru',c=q.toLowerCase(),rx=e=>R&&e.test(c),W={bir:1,ikki:2,uch:3,tort:4,besh:5},n=+(l.match(/\d+([.,]\d+)?/)||[''])[0].replace(',','.')||W[(l.match(/\b(bir|ikki|uch|tort|besh)\b/)||[])[1]]||{од:1,дв:2,тр:3,че:4,пя:5}[((R&&c.match(/(?:^|\s)(один|два|три|четыре|пять)(?=\s|$)/))||[,''])[1].slice(0,2)]||0;const bp=c.match(/(\d{2,3})\s*(?:\/|га|ga|на|\s)\s*(\d{2,3})/);let r;
+  if(/(kokra[kg]|yura[kg]).*(ogri|sanch|siq)|nafas.*(qis|yet|ololma)|hush(dan|im)|nutq|gapirolma|falaj|qon ket/.test(l)||/груд|сердц|дыш|дыхан|одышк|удуш|сознан|обморок|паралич|онемел|кровотеч|реч[ьи] /.test(c))r=['ai','Бу хавфли белги бўлиши мумкин. Дарҳол 103 га мурожаат қилинг.','go','emergency',0,'Шошилинч ёрдам'];
+  else if(/dori|doza|tabletka|insulin|ukol|antibiotik/.test(l)||rx(/лекарств|доз|таблет|инсулин|укол|антибиот|препарат/))r=['ai','Дори ва доза бўйича маслаҳат бера олмайман, шифокорингизга мурожаат қилинг. Фақат белгиланган режани эслатаман.','go','meds',0,'Дори эслатмалари'];
+  else if(/tashxis|kasal|diabetmi|davola/.test(l)||rx(/диагноз|болен|больна|болезн|лечи|лечен|вылеч/))r=['ai','Мен ташхис қўймайман. Поликлиникада текширтиринг.','go','clinic',0,'Поликлиника'];
+  else if(/suv|stakan/.test(l)&&!/shorva/.test(l)||rx(/(^|\s)вод[ыау]?(\s|$|[.,!])|стакан/)){const k=Math.min(10,Math.max(1,Math.round(n)||1));r=['ai',`${k*250} мл сувни кундаликка қўшайми?`,'water',k]}
+  else if(/qand|glyukoza/.test(l)||rx(/сахар|глюкоз/)){T.pre=lim(n,1,35)?String(n):'';r=['ai','Глюкоза ўлчовини қайд этамиз. Ўлчов вақтини танланг.','go','glucoseentry',0,'Глюкоза киритиш']}
+  else if(/bosim/.test(l)||rx(/давлен/)){T.pre=bp?bp[1]:'';T.pre2=bp?bp[2]:'';r=['ai','Қон босимини қайд этамиз, рақамларни текширинг.','go','bpentry',0,'Қон босимини киритиш']}
+  else if(/vazn/.test(l)||rx(/вешу|(^|\s)вес(\s|$|[.,!])/)){T.pre=lim(n,30,250)?String(n):'';r=['ai','Вазнни қайд этамиз.','go','weightentry',0,'Вазнни киритиш']}
+  else if(/retsept|ovqat|taom|pishir/.test(l)||rx(/рецепт|приготов|блюд|поесть|еда|еды/))r=['ai','Уйдаги маҳсулотларни белгиланг, мос рецепт топамиз.','go','garden',0,'Уйда нима бор?'];
+  else if(/qadam|yurdim|yurish/.test(l)||rx(/шаг|прош[её]л|прошла|ходьб/))r=['ai',`Бугун ${num(S.steps)} қадам қайд этилган.`,'go','steps',0,'Қадамлар'];
+  else if(/uyqu|uxla/.test(l)||rx(/(^|\s)(сон|сна)(\s|$|[.,!])|спал|сплю/))r=['ai','Уйқу вақтини қайд этинг.','go','sleep',0,'Уйқу кузатуви'];
+  else r=['ai','Сув, ўлчов, рецепт, қадам ва уйқу бўйича ёрдам бера оламан. Масалан: «2 стакан сув ичдим».'];
+  S.chat.push(['me',q.slice(0,300)],r);draw();const b=$('#body');b.scrollTop=b.scrollHeight},
+ chatYes(i){const m=S.chat[i];for(let k=0;k<m[3];k++)S.water.push(now());enq('Сув қайди');m[4]=1;upd();toast(`${m[3]*250} мл сув қўшилди`)},
+ alert(a){const[i,g]=a.split('|');S.alerts[i]=1;if(g==='redalert')T.last=null;go(g)},readAll(){S.alerts=[1,1,1,1];upd()},
+ remT(i){S.rem[i][2]=+!S.rem[i][2];upd()},remTime(){sheet('Эслатма вақти',S.rem.slice(0,3).map((r,i)=>fld(r[0],'r'+i,r[1],{type:'time'})).join('')+'<div id="err"></div>'+btn('Сақлаш',{act:'remTSave'}))},remTSave(){const v=[0,1,2].map(i=>$('#r'+i).value),x=v.findIndex(t=>!okT(t));if(x>=0)return fail('Вақтни 10:30 шаклида киритинг','r'+x);v.forEach((t,i)=>S.rem[i][1]=t);closeOv();upd()},remSave(){toast('Эслатмалар сақланди');A.back()},
+ clinicSave(){const n=$('#cn').value.trim(),p=$('#phone').value;if(!n)return fail('Поликлиника номини киритинг','cn');if(!okPh(p))return fail('Рақамни тўлиқ киритинг: +998 74 123 45 67','phone');S.clinic={n,t:p};go('clinic');toast('Сақланди')},
+ a11y(k){S.a11y[k]=!S.a11y[k];upd()},a11ySave(){toast('Созламалар сақланди');go('settings')},readScreen(){if(!say($('#body').innerText.slice(0,1500)))toast(NOVOICE)},
+ exp(){const d={профиль:S.profile,ўлчовлар:S.metrics,овқат:S.meals,сув:S.water};sheet('Маълумот экспорти',`<p>Маълумотларингизнинг тўлиқ нусхаси.</p><textarea class="inp notr" id="ex" readonly rows="9" style="height:auto;font:13px monospace;padding:12px">${esc(JSON.stringify(d,null,1))}</textarea>${btn('Нусха олиш',{act:'copy'})}`)},copy(){const e=$('#ex');e.select();(navigator.clipboard?navigator.clipboard.writeText(e.value):Promise.reject()).then(()=>toast('Нусха олинди'),()=>toast('Матн белгиланди, Ctrl+C босинг'))},
+ delAsk(){sheet('Ўчиришни тасдиқлаш',`<p>Барча намунавий маълумотлар бу браузердан ўчади ва макет бошидан бошланади.</p>${btns(btn('Маълумотларни ўчириш',{k:'d',act:'delOk'}),btn('Бекор қилиш',{k:'s',act:'close'}))}`)},delOk(){A.reset();toast('Маълумотлар ўчирилди')},
+ mkShare(){S.share={on:true,h:+$('#sh').value,d:'23.12.2026'};go('shared');stack=stack.filter(x=>x!=='share')},unshare(){S.share.on=false;upd();toast('Ҳавола бекор қилинди')},
+ dev(i){T.device=+i;if(S.dev.includes(+i)){S.dev=S.dev.filter(x=>x!==+i);upd();return toast('Қурилма узилди')}go('deviceconnect')},devOk(){if(!S.dev.includes(T.device))S.dev.push(T.device);go('devices');stack=stack.filter(x=>x!=='deviceconnect');toast('Қурилма уланди (демо)')},
+ offT(){S.offline=!S.offline;upd()},sync(){if(S.offline)return toast('Аввал интернетни ёқинг');toast('Синхронланмоқда…');$('.syn').disabled=true;later(1100,()=>{S.queue=[];upd();toast('Синхронланди (демо)')})},
+ reset(){const l=S.lang;S=seed();S.lang=l;stack=[];Object.assign(T,{last:null,rec:null,cons:null,member:0,wk:0,hist:'all',man:0,pre:'',pre2:''});go('welcome',false)},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act],[data-tab],[data-jump],[data-step]');if(!b){if(e.target.id==='app')$('#app').classList.remove('open');return}const d=b.dataset;
+ if(d.tab){stack=[];return go(d.tab,false)}if(d.jump){$('#app').classList.remove('open');stack=[];return go(d.jump,false)}if(d.step){const i=(ALL.indexOf(cur)+ +d.step+ALL.length)%ALL.length;return go(ALL[i])}
+ if(d.go)return go(d.go);A[d.act](d.arg)});
+document.addEventListener('input',e=>{if(e.target.classList.contains('tin')){const d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d}if(e.target.id==='phone')e.target.value=PH(e.target.value);if(e.target.id==='find'){T.find=e.target.value;drawSide()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();$('#app').classList.remove('open')}if(e.key==='Enter'&&e.target.matches('input')&&!e.target.closest('form')&&e.target.id!=='find'){const r=e.target.closest('.sheet,.pg');r&&r.querySelector('.btn.p')?.click()}});
+addEventListener('resize',look);addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur)go(h)});
+{const h=location.hash.slice(1);cur=SC[h]?h:S.onboard?'home':'welcome';draw()}
+
+</script></body></html>

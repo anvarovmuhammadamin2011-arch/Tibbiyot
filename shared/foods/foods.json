@@ -1,0 +1,10 @@
+{
+  "source": "ТЗ v2.0, 3.2-бўлим жадвали",
+  "items": [
+    { "id": "palov", "name": "Тўй палови (ош)", "unit": "ликопча", "kcal": 650, "approximate": false },
+    { "id": "somsa", "name": "Тандир сомса", "unit": "дона", "kcal": 320, "approximate": false },
+    { "id": "shorva", "name": "Қайнатма шўрва", "unit": "коса", "kcal": 280, "approximate": false },
+    { "id": "oq_non", "name": "Иссиқ оқ нон", "unit": "бурда", "kcal": 140, "approximate": false },
+    { "id": "salat", "name": "Томорқа кўкатли салати", "unit": "коса", "kcal": 55, "approximate": false }
+  ]
+}

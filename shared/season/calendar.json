@@ -1,0 +1,141 @@
+{
+ "status": "draft",
+ "source": "Лойиҳа жамоаси қоралама рўйхати, агроном текшируви шарт.",
+ "products": [
+  {
+   "tag": "ismaloq",
+   "name": "исмалоқ"
+  },
+  {
+   "tag": "kashnich",
+   "name": "кашнич"
+  },
+  {
+   "tag": "shivit",
+   "name": "шивит"
+  },
+  {
+   "tag": "lavlagi",
+   "name": "лавлаги"
+  },
+  {
+   "tag": "sabzi",
+   "name": "сабзи"
+  },
+  {
+   "tag": "oshqovoq",
+   "name": "ошқовоқ"
+  },
+  {
+   "tag": "karam",
+   "name": "карам"
+  },
+  {
+   "tag": "pomidor",
+   "name": "помидор"
+  },
+  {
+   "tag": "bodring",
+   "name": "бодринг"
+  },
+  {
+   "tag": "mosh",
+   "name": "мош"
+  },
+  {
+   "tag": "loviya",
+   "name": "ловия"
+  }
+ ],
+ "months": {
+  "1": [
+   "karam",
+   "sabzi",
+   "lavlagi",
+   "oshqovoq",
+   "mosh",
+   "loviya"
+  ],
+  "2": [
+   "karam",
+   "sabzi",
+   "lavlagi",
+   "oshqovoq",
+   "mosh",
+   "loviya"
+  ],
+  "3": [
+   "ismaloq",
+   "kashnich",
+   "shivit",
+   "sabzi",
+   "mosh"
+  ],
+  "4": [
+   "ismaloq",
+   "kashnich",
+   "shivit"
+  ],
+  "5": [
+   "ismaloq",
+   "kashnich",
+   "shivit",
+   "bodring",
+   "karam"
+  ],
+  "6": [
+   "bodring",
+   "pomidor",
+   "kashnich",
+   "shivit",
+   "karam"
+  ],
+  "7": [
+   "pomidor",
+   "bodring",
+   "kashnich",
+   "shivit",
+   "sabzi",
+   "lavlagi"
+  ],
+  "8": [
+   "pomidor",
+   "bodring",
+   "loviya",
+   "sabzi",
+   "lavlagi"
+  ],
+  "9": [
+   "pomidor",
+   "bodring",
+   "loviya",
+   "mosh",
+   "oshqovoq",
+   "sabzi"
+  ],
+  "10": [
+   "oshqovoq",
+   "karam",
+   "sabzi",
+   "lavlagi",
+   "mosh",
+   "loviya"
+  ],
+  "11": [
+   "oshqovoq",
+   "karam",
+   "sabzi",
+   "lavlagi",
+   "mosh",
+   "loviya"
+  ],
+  "12": [
+   "karam",
+   "sabzi",
+   "lavlagi",
+   "oshqovoq",
+   "mosh",
+   "loviya"
+  ]
+ }
+}

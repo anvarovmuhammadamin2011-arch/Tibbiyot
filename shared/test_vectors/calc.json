@@ -1,0 +1,246 @@
+{
+ "bmi": [
+  {
+   "height_cm": "165",
+   "weight_kg": "70",
+   "display": "25.7",
+   "status": "yellow"
+  },
+  {
+   "height_cm": "200",
+   "weight_kg": "99.99",
+   "display": "25.0",
+   "status": "green"
+  }
+ ],
+ "water": [
+  {
+   "weight_kg": "70",
+   "ml": 2100,
+   "glasses": 8
+  },
+  {
+   "weight_kg": "62.5",
+   "ml": 1875,
+   "glasses": 8
+  },
+  {
+   "weight_kg": "54",
+   "ml": 1620,
+   "glasses": 6
+  },
+  {
+   "weight_kg": "70",
+   "limit_ml": 1200,
+   "ml": 1200,
+   "glasses": 4
+  },
+  {
+   "weight_kg": null,
+   "goal_ml": 1500,
+   "ml": 1500,
+   "glasses": 6
+  },
+  {
+   "weight_kg": null,
+   "ml": null,
+   "glasses": null
+  }
+ ],
+ "meals": [
+  {
+   "kcal": 650,
+   "portion": "normal",
+   "result_kcal": "650",
+   "steps": 13000,
+   "minutes": 130
+  },
+  {
+   "kcal": 320,
+   "portion": "normal",
+   "result_kcal": "320",
+   "steps": 6400,
+   "minutes": 65
+  },
+  {
+   "kcal": 280,
+   "portion": "normal",
+   "result_kcal": "280",
+   "steps": 5600,
+   "minutes": 55
+  },
+  {
+   "kcal": 140,
+   "portion": "normal",
+   "result_kcal": "140",
+   "steps": 2800,
+   "minutes": 30
+  },
+  {
+   "kcal": 55,
+   "portion": "normal",
+   "result_kcal": "55",
+   "steps": 1100,
+   "minutes": 10
+  },
+  {
+   "kcal": 650,
+   "portion": "heavy",
+   "result_kcal": "812.5",
+   "steps": 16250,
+   "minutes": 165
+  },
+  {
+   "kcal": 650,
+   "portion": "light",
+   "result_kcal": "520",
+   "steps": 10400,
+   "minutes": 105
+  }
+ ],
+ "sleep": [
+  {
+   "bed": "22:45",
+   "wake": "06:05",
+   "minutes": 440
+  },
+  {
+   "bed": "00:30",
+   "wake": "07:00",
+   "minutes": 390
+  },
+  {
+   "bed": "13:00",
+   "wake": "14:30",
+   "minutes": 90
+  }
+ ],
+ "survey": [
+  {
+   "answers": {
+    "dry_mouth": "no",
+    "sleepy_after_meal": "no",
+    "fatigue": "no",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 35,
+   "bmi": "22",
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "green"
+  },
+  {
+   "answers": {
+    "dry_mouth": "yes",
+    "sleepy_after_meal": "yes",
+    "fatigue": "no",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 35,
+   "bmi": "22",
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "green"
+  },
+  {
+   "answers": {
+    "dry_mouth": "yes",
+    "sleepy_after_meal": "yes",
+    "fatigue": "yes",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 35,
+   "bmi": "22",
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "yellow"
+  },
+  {
+   "answers": {
+    "dry_mouth": "yes",
+    "sleepy_after_meal": "yes",
+    "fatigue": "yes",
+    "thirst": "yes",
+    "headache": "yes"
+   },
+   "age": 44,
+   "bmi": "24.99",
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "yellow"
+  },
+  {
+   "answers": {
+    "dry_mouth": "yes",
+    "sleepy_after_meal": "yes",
+    "fatigue": "yes",
+    "thirst": "yes",
+    "headache": "yes"
+   },
+   "age": 45,
+   "bmi": "24.99",
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "red"
+  },
+  {
+   "answers": {
+    "dry_mouth": "no",
+    "sleepy_after_meal": "no",
+    "fatigue": "no",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 45,
+   "bmi": "30",
+   "family_diabetes": true,
+   "family_hypertension": true,
+   "status": "red"
+  },
+  {
+   "answers": {
+    "dry_mouth": "no",
+    "sleepy_after_meal": "no",
+    "fatigue": "no",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 30,
+   "bmi": "25",
+   "family_diabetes": true,
+   "family_hypertension": false,
+   "status": "yellow"
+  },
+  {
+   "answers": {
+    "dry_mouth": "unknown",
+    "sleepy_after_meal": "unknown",
+    "fatigue": "unknown",
+    "thirst": "yes",
+    "headache": "yes"
+   },
+   "age": 60,
+   "bmi": "31",
+   "family_diabetes": true,
+   "family_hypertension": true,
+   "status": "gray"
+  },
+  {
+   "answers": {
+    "dry_mouth": "unknown",
+    "sleepy_after_meal": "unknown",
+    "fatigue": "no",
+    "thirst": "no",
+    "headache": "no"
+   },
+   "age": 35,
+   "bmi": null,
+   "family_diabetes": false,
+   "family_hypertension": false,
+   "status": "green"
+  }
+ ]
+}
