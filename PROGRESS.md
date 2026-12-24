@@ -51,3 +51,4 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Tekshirildi: har ekrandagi tugmalar bosib chiqildi (983 bosish, JS xatosi yo'q), hisob-kitob `shared/test_vectors` bilan mos, lotin yozuvi va 140% shrift barcha ekranda.
 - Qo'shilmagan: haqiqiy kamera, mikrofon, SMS, qo'ng'iroq, Bluetooth.
 - Backend, web va Flutter to'xtatilgan.
+- Vercel: https://tibbiyot-eta.vercel.app (`tibbiyot` loyihasi). Faqat `maket/index.html` joylanadi. Yangilash: `node maket/build.mjs`, keyin `npx vercel@latest deploy --prod`.
