@@ -1,0 +1,8 @@
+{
+  "name": "soglom-hayot",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node maket/build.mjs", "test": "node --test \"test_api/*.test.js\"" },
+  "dependencies": { "@vercel/blob": "3.0.1" }
+}

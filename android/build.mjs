@@ -12,9 +12,9 @@ fs.rmSync(B,{recursive:true,force:true});for(const d of['gen','cls','test','dex'
 run(process.execPath,[path.join(R,'maket/build.mjs')]);
 const html=fs.readFileSync(path.join(R,'maket/index.html'),'utf8').replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/,'').replace(/<meta name="claude:search"[^>]*>\n?/,'').replace('<body>','<body class="app">');
 if(html.includes('fonts.googleapis'))throw Error('ташқи ҳавола қолди');fs.writeFileSync(path.join(B,'assets/index.html'),html);
-// қадам ҳисоби синови
-run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),path.join(D,'src/uz/soglom/hayot/StepLog.java'),path.join(D,'test/StepLogTest.java')]);
-run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.StepLogTest']);
+// қадам ва уйқу ҳисоби синови
+run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
+for(const c of['StepLogTest','SleepLogTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
 run(T('aapt2'),['compile','--dir',path.join(D,'res'),'-o',path.join(B,'res.zip')]);
 run(T('aapt2'),['link','-I',jar,'--manifest',path.join(D,'AndroidManifest.xml'),'-A',path.join(B,'assets'),'--java',path.join(B,'gen'),'-o',path.join(B,'base.apk'),path.join(B,'res.zip')]);
 run(J('javac'),['-encoding','UTF-8','-Xlint:-options','-source','11','-target','11','-classpath',jar,'-d',path.join(B,'cls'),...files(path.join(D,'src'),'.java'),...files(path.join(B,'gen'),'.java')]);
@@ -24,7 +24,7 @@ run(T('zipalign'),['-f','-p','4',path.join(B,'base.apk'),path.join(B,'aligned.ap
 // имзо калити git'га тушмайди (android/keys). Йўқолса, эски ўрнатилган иловани янгилаб бўлмайди
 const K=path.join(D,'keys'),ks=path.join(K,'release.p12'),pw=path.join(K,'password.txt');
 if(!fs.existsSync(ks)){fs.mkdirSync(K,{recursive:true});fs.writeFileSync(pw,crypto.randomBytes(24).toString('hex'),{mode:0o600});run(J('keytool'),['-genkeypair','-keystore',ks,'-storetype','PKCS12','-storepass:file',pw,'-alias','app','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=Soglom hayot'])}
-const out=path.join(R,'soglom-hayot-1.0.apk');
+const out=path.join(R,`soglom-hayot-${fs.readFileSync(path.join(D,'AndroidManifest.xml'),'utf8').match(/versionName="([^"]+)"/)[1]}.apk`);
 run(J('java'),['-jar',lib('apksigner'),'sign','--ks',ks,'--ks-pass','file:'+pw,'--out',out,path.join(B,'aligned.apk')]);
 run(J('java'),['-jar',lib('apksigner'),'verify','--print-certs',out]);
 fs.rmSync(out+'.idsig',{force:true});console.log(out,(fs.statSync(out).size/1024).toFixed(0)+' КБ');

@@ -51,7 +51,7 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 ## Maket qarorlari (2026-12-24)
 - Bitta HTML fayl, server yo'q. Ma'lumot faqat brauzerning `localStorage` ida, hammasi namunaviy.
 - Tibbiy qoidalar, retsept va taomlar `shared/` dan yig'iladi, maketda alohida nusxa yozilmaydi.
-- Admin (8) va shifokor (2) ekranlari egasining so'rovi bilan olib tashlandi.
+- Admin (8) va shifokor (2) ekranlari egasining so'rovi bilan olib tashlandi. (2026-12-26 da oddiy admin panel qaytdi, pastga qarang.)
 - Telefon va SMS bilan kirish olib tashlandi (egasining so'rovi): ilova faqat bitta foydalanuvchi qurilmasida ishlatiladi. `login` va `otp` ekranlari, «Chiqish» tugmasi yo'q. Haqiqiy ilovada ma'lumotni qurilmada himoyalash (telefon qulfi yoki PIN) alohida hal qilinadi.
 - Ruscha matnni loyiha jamoasi tarjima qilgan qoralama. Tibbiy xabarlarni ruscha biladigan shifokor ko'rib chiqishi kerak.
 - Umumiy holat chirog'i: oxirgi glyukoza, bosim, TVI va bel ichidagi eng og'iri. Chegaralar `shared/medical_rules` dan, yangi chegara qo'shilmadi.
@@ -70,3 +70,13 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Shifokor havolasi (`share`, `shared`) va oflayn rejim ekranlari olib tashlandi: serversiz ma'nosi yo'q.
 - Qadamni telefonning tizim sensori (`TYPE_STEP_COUNTER`) sanaydi, doimiy bildirishnoma bilan. Sanash o'chiq vaqtdagi qadam qo'shilmaydi.
 - Imzo kaliti `android/keys/` da. Yo'qolsa, o'rnatilgan ilovani yangilab bo'lmaydi, o'chirib qayta o'rnatish kerak, bunda ma'lumot o'chadi.
+
+## 1.1 qarorlari (2026-12-26)
+- Matnlar `shared/content/` da: `videos`, `diseases`, `plans`, `vegetables`. Hammasi qoralama, shifokor tekshirmagan, ilovada ham shunday yozilgan.
+- Kunlik reja yangi chegara qo'shmaydi, holat `medical_rules` dan olinadi. Shoshilinch natija va past qandda faqat 103 va shifokor, homiladorlikda faqat shifokor, qizilda birinchi ish qabulga yozilish va yurish oshirilmaydi. Yurganda ko'krak siqilishi belgilansa, 30 kun yurish va mashq berilmaydi. «Har 2 kunda 5 daqiqa» qadami bizniki, manbadan emas.
+- Kasallik: AI faqat ro'yxatdagi 10 kasallik va belgilarning identifikatorini qaytaradi, matni ekranga chiqmaydi. Xavfli belgilar AI'dan oldin telefonda so'raladi. Yurganda ko'krak siqilishi belgilansa, yurak kasalligi har doim birinchi turadi. Ism, telefon, tug'ilgan yil yuborilmaydi, yosh oralig'i yuboriladi. AI bo'lmasa, telefondagi ro'yxat bo'yicha solishtiriladi: ball tizimi bizniki, tibbiy shkala emas.
+- Uyqu: ekran o'chiq va qadam yo'q eng uzun oraliq, 20:00–12:00. Faqat ekran o'chgan/yongan va qadam bo'lgan vaqt 48 soat saqlanadi. Odam tasdiqlamaguncha hisobga kirmaydi.
+- Video: YouTube'ning rasmiy pleeri. APK'da alohida oynada, unda `Native` ko'prik yo'q. Reklama to'silmaydi. «Dorisiz davolash» va'da qilgan kanallar olinmadi.
+- Sabzavot raqamlari USDA SR Legacy'dan, foizlar FDA kunlik me'yoridan hisoblanadi.
+- Admin: bitta parol (`ADMIN_PASSWORD`), HttpOnly cookie, 8 soat. Urinishlar hisobi har server nusxasida alohida, shuning uchun asosiy himoya uzun parol. Ma'lumot yopiq Vercel Blob'da bitta JSON. Foydalanuvchi ma'lumoti serverga umuman bormaydi, ilova faqat o'qiydi.
+- Yangilik bildirishnomasi: Firebase'siz, telefon taxminan 6 soatda bir tekshiradi, darhol kelmaydi.

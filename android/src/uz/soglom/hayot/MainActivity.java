@@ -102,8 +102,23 @@ public class MainActivity extends Activity {
       if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) p.add(Manifest.permission.POST_NOTIFICATIONS);
       runOnUiThread(() -> { if (p.isEmpty()) { StepService.start(MainActivity.this, true); js("onSteps", true); } else requestPermissions(p.toArray(new String[0]), R_STEP); });
     }
+    /* уйқу: кеча 20:00 дан бугун 12:00 гача энг узун тинч оралиқ, "23:10,06:40" ёки бўш */
+    @JavascriptInterface public String sleep() {
+      Calendar k = Calendar.getInstance(); long now = k.getTimeInMillis();
+      if (k.get(Calendar.HOUR_OF_DAY) < 5 || !StepService.on(MainActivity.this)) return "";
+      k.set(Calendar.HOUR_OF_DAY, 12); k.set(Calendar.MINUTE, 0); k.set(Calendar.SECOND, 0); k.set(Calendar.MILLISECOND, 0); long to = Math.min(now, k.getTimeInMillis());
+      k.add(Calendar.DATE, -1); k.set(Calendar.HOUR_OF_DAY, 20);
+      SleepLog l = StepService.sleep(MainActivity.this); long[] g; synchronized (l) { g = l.guess(k.getTimeInMillis(), to); }
+      if (g == null) return "";
+      java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("HH:mm", Locale.US); return f.format(new Date(g[0])) + "," + f.format(new Date(g[1]));
+    }
+    /* видео: алоҳида ойна, кўприксиз */
+    @JavascriptInterface public void video(String id, String title, String openText, String closeText) { if (id.matches("[A-Za-z0-9_-]{11}")) open(new Intent(MainActivity.this, VideoActivity.class).putExtra("id", id).putExtra("title", title).putExtra("open", openText).putExtra("close", closeText)); }
+    /* янгиликлар */
+    @JavascriptInterface public void news() { io.execute(() -> { String s = News.fetch(); if (s != null) { News.seen(MainActivity.this, s, false); js("onNews", 200, s); } }); }
+    @JavascriptInterface public void newsJob(boolean on, String lang, String channel) { News.set(MainActivity.this, on, lang, channel); }
     @JavascriptInterface public void stepStop() { StepService.stop(MainActivity.this); }
-    @JavascriptInterface public void stepClear() { StepService.stop(MainActivity.this); StepLog l = StepService.log(MainActivity.this); synchronized (l) { l.days.clear(); l.rebase(); } StepService.prefs(MainActivity.this).edit().remove("log").apply(); }
+    @JavascriptInterface public void stepClear() { StepService.stop(MainActivity.this); StepLog l = StepService.log(MainActivity.this); synchronized (l) { l.days.clear(); l.rebase(); } StepService.prefs(MainActivity.this).edit().remove("log").remove("sleep").apply(); SleepLog z = StepService.sleep(MainActivity.this); synchronized (z) { z.off.clear(); z.steps.clear(); z.open = 0; } }
     @JavascriptInterface public void battery() { open(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
     /* эслатма */
     @JavascriptInterface public boolean reminders(String json, String channel) { try { Reminders.prefs(MainActivity.this).edit().putString("channel", channel).apply(); Reminders.set(MainActivity.this, json); return true; } catch (JSONException e) { return false; } }

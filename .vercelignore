@@ -1,6 +1,9 @@
-# Vercel'ga faqat tayyor maket yuboriladi
+# Vercel'ga faqat tayyor maket va admin API yuboriladi
 /*
 !/maket
+!/api
+!/package.json
+!/package-lock.json
 !/vercel.json
 /maket/src
 /maket/build.mjs

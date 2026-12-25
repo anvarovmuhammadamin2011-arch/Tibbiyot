@@ -36,7 +36,7 @@ function seed(){
   for(let i=0;i<7;i++){const d=dshift(TODAY,i-6); add('weight',d,'07:40',w[i]); add('glucose',d,i==5?'08:10':'08:20',g[i],null,'fasting'); add('bp',d,i==5?'08:35':'08:30',hi[i],lo[i]);}
   return {v:5,day:TODAY,demo:true,man:0,lang:'cy',onboard:false,profile:{name:'Дилором Каримова',year:1981,sex:'Аёл',region:'Андижон / Балиқчи',mahalla:'Чинобод',h:165,w:70,waist:82,diab:'Билмайман',fbp:'Йўқ',preg:false,limit:null},
     walk:{s:0,sec:0,kc:0},hist:Object.fromEntries([2600,4300,3200,4600,3900,5200].map((s,i)=>[dshift(TODAY,i-6),{s,w:{s:0,sec:0,kc:0}}])),
-    water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},
+    water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},sl:Object.fromEntries([['23:10','06:20'],['22:50','06:10'],['23:40','06:00'],['22:45','06:15'],['23:00','06:30'],['22:30','05:50'],['22:45','06:05']].map(([b,w],i)=>{const[h,m]=sleepDur(b,w);return[dshift(TODAY,i-6),{b,w,m:h*60+m}]})),rp:null,hd:{},dz:null,q:[],news:true,
     habit:0,week:Array.from({length:7},(_,i)=>+(i<=wd())),metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
     garden:['sabzi','karam','pomidor','ismaloq','kashnich'],meals:[{slot:0,name:'Тухум ва сабзавот',unit:'',kcal:null},{slot:1,name:'Палов',unit:'1 ликопча',kcal:650}],
     plan:[['Сабзавотли димлама','Мошли таом ва салат','Қайнатма шўрва','Ловия ва сабзавотлар','Томорқа салати'],['Мош шўрва','Карам димлама','Ошқовоқ шўрва','Енгил мошкичири','Лавлаги ва сабзи салати']],saved:[],
@@ -48,7 +48,7 @@ function seed(){
     chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
 }
 /* APK бўш ҳолатдан бошланади: намуна шахс ва ўлчовлар фақат веб макетда */
-function blank(){const z={s:0,sec:0,kc:0},d='Билмайман';return{...seed(),demo:false,metrics:[],nid:1,steps:0,walk:z,hist:{},ex:[],water:[],veg:false,hyg:[0,0,0,0],week:[0,0,0,0,0,0,0],sleep:{bed:'22:30',wake:'06:30',done:false},
+function blank(){const z={s:0,sec:0,kc:0},d='Билмайман';return{...seed(),demo:false,metrics:[],nid:1,steps:0,walk:z,hist:{},ex:[],water:[],veg:false,hyg:[0,0,0,0],week:[0,0,0,0,0,0,0],sleep:{bed:'22:30',wake:'06:30',done:false},sl:{},
   profile:{name:'',year:'',sex:'Аёл',region:'',mahalla:'',h:null,w:null,waist:null,diab:d,fbp:d,preg:false,limit:null},sym:{dry:d,thirst:d,tired:d,head:d,sleepy:d},surveys:0,docs:[],garden:[],meals:[],shop:[],fam:[],meds:[],chat:[],
   rem:seed().rem.map((r,i)=>[r[0],r[1],i===3?1:0,r[3]])}}
 const fresh=()=>APP?blank():seed();

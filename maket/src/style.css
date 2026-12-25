@@ -157,3 +157,4 @@ button.mic{display:grid;margin:0 auto;width:auto}
 #pock{position:fixed;inset:0;z-index:99;background:#000;color:#9fb8ac;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pock small{font-size:18px}#pock b{font-size:76px;letter-spacing:-2px;color:#cfe3d8}#pock button{margin-top:56px;min-height:60px;padding:0 30px;border-radius:99px;border:2px solid #3c5a4d;font-size:17px;font-weight:600;transition:background 1.2s linear}#pock .dn{background:#176B4B;color:#fff}
 @media(prefers-reduced-motion:reduce){.rec{animation:none}}
+.btn.nar{padding:8px 12px;min-height:48px}

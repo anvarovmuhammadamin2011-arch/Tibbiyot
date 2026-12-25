@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz-Latn"><head><meta charset="utf-8"><title>Sog‘lom hayot — admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--p:#176B4B;--dark:#0E4B35;--soft:#E1F2E8;--bg:#F5F7F2;--ink:#17362D;--mut:#587065;--line:#DFE8E2;--red:#A32C36;--redbg:#FCE6E8;--warn:#895309;--warnbg:#FFF0D2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--dark);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header b{font-size:19px;margin-right:auto}
+main{max-width:880px;margin:0 auto;padding:20px 16px 90px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+h1,h2{margin:0;font-size:20px}h2{font-size:18px}p{margin:0}.mut{color:var(--mut);font-size:14.5px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:11px;border:1px solid transparent;background:var(--p);color:#fff;cursor:pointer}
+button.s{background:#fff;color:var(--p);border-color:#A9CDB9}button.d{background:#fff;color:var(--red);border-color:#E3B1B6}header button{min-height:40px;background:none;border-color:#5f9d80}
+button[aria-pressed=true]{background:var(--soft);color:var(--dark);border-color:var(--p)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2f8f6a;outline-offset:2px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}input,select,textarea{font:inherit;font-weight:400;width:100%;min-height:46px;padding:10px 12px;border:1px solid #B9C9C0;border-radius:10px;background:#fff;color:inherit}textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.btns{display:flex;gap:10px;flex-wrap:wrap}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px}label.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--p)}
+.it{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.it>div{flex:1;min-width:0}.it b{display:block;overflow-wrap:anywhere}.it img{width:84px;border-radius:8px;flex:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:2px 8px;background:var(--soft);color:var(--dark)}.tag.o{background:#E9EEEB;color:var(--mut)}.tag.w{background:var(--warnbg);color:var(--warn)}
+.pre{background:var(--bg);border-radius:10px;padding:12px 14px;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}.err{background:var(--redbg);color:var(--red);border-radius:10px;padding:11px 14px;font-weight:600}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;max-width:92vw}
+</style></head><body>
+<header><b>Sog‘lom hayot — admin</b><button id="out" hidden>Chiqish</button></header>
+<main id="m"><p class="mut">Yuklanmoqda…</p></main><div id="msg" role="status" hidden></div>
+<script src="/admin.js"></script></body></html>

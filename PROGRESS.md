@@ -62,3 +62,9 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Tekshirildi: APK imzosi va tuzilishi; `android/test/` dagi soxta telefon muhitida har bir ekran va tugma uch tilda, bo'sh va to'la ma'lumot bilan, 140% shriftda.
 - Tekshirilmagan: haqiqiy telefonda o'rnatish va ishlatish; Gemini'dan haqiqiy kalit bilan javob (soxta javob va xato kodlari sinalgan).
 - Egasidan kerak: Gemini kaliti (ilovaning sozlamalarida kiritiladi), `android/keys/` papkasining zaxira nusxasi.
+
+## 2026-12-26: 1.1
+- Qo'shildi: videolar (29), gimnastikada haqiqiy odam bilan video, 7 kunlik reja, uyqu taxmini, 10 kasallik va belgilar bo'yicha tekshirish, 20 sabzavot, haftalik natija, shifokorga savollar, yangiliklar va bildirishnoma, admin panel (`/admin`).
+- Tekshirildi: `SleepLogTest`, `StepLogTest`; `npm test` (admin API); `android/test/logic.js` (`logic()`, `states()`) va `crawl.js` uch tilda, bo'sh va to'la ma'lumot, 140% shrift; `shared/test_vectors/status.json`; admin panel `test_api/serve.mjs` da; APK imzosi 1.0 bilan bir xil.
+- Tekshirilmagan: haqiqiy telefonda uyqu, video oynasi, bildirishnoma, 1.0 ustiga o'rnatish; Vercel'da Blob bilan ishlash; haqiqiy Gemini javobi. Videolar oxirigacha ko'rib chiqilmagan.
+- Egasidan kerak: Blob va `ADMIN_PASSWORD` (README), shifokor ko'rigi, videolarni ko'rib chiqish.

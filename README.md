@@ -2,6 +2,32 @@
 
 Vazifa: [PROMPT.md](PROMPT.md) · Holat: [PROGRESS.md](PROGRESS.md) · Qarorlar: [DECISIONS.md](DECISIONS.md)
 
+## Hozirgi ilova: maket, APK va admin panel
+
+```powershell
+node maket/build.mjs
+```
+
+```powershell
+node android/build.mjs
+```
+
+```powershell
+npm test
+```
+
+Birinchisi `maket/index.html`, `admin.html`, `admin.js` ni yig'adi (Vercel o'zi yig'maydi, commitdan oldin shart). Ikkinchisi sinovlar bilan imzolangan APK chiqaradi. Uchinchisi admin API sinovi (oldin `npm install`). Admin panelni kompyuterda ko'rish: `node test_api/serve.mjs`, http://localhost:8124/admin, ma'lumot xotirada turadi.
+
+### Admin panelni Vercel'da yoqish (bir marta)
+1. Vercel → `tibbiyot` loyihasi → Storage → Create → Blob → **Private** → loyihaga ulang.
+2. Settings → Environment Variables → `ADMIN_PASSWORD`, kamida 12 belgi, Production. Parolni hech kimga yubormang va kodga yozmang.
+3. Deployments → oxirgisi → Redeploy.
+4. https://tibbiyot-eta.vercel.app/admin
+
+Parolni almashtirsangiz va qayta joylasangiz, eski kirishlar bekor bo'ladi.
+
+# Eski yo'nalish (to'xtatilgan): backend va web
+
 ## Docker'siz ishga tushirish (Windows)
 
 Kerak: Python 3.12, Node 24. Birinchi marta, loyiha papkasida:
