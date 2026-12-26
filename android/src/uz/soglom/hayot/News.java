@@ -25,6 +25,8 @@ public class News extends JobService {
     if (j.getPendingJob(JOB) == null) j.schedule(new JobInfo.Builder(JOB, new ComponentName(c, News.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(6 * 3_600_000L).setPersisted(true).build());
   }
 
+  static String version(Context c) { try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (android.content.pm.PackageManager.NameNotFoundException e) { return ""; } }
+
   /** null — хато */
   static String fetch() {
     HttpURLConnection h = null;
@@ -41,7 +43,7 @@ public class News extends JobService {
   /** Илова очиқ пайтда кўрилган ёзувлар қайта билдирилмайди. show=false: фақат кўрилган деб белгилаш */
   static synchronized void seen(Context c, String json, boolean show) {
     try {
-      JSONArray l = new JSONObject(json).optJSONArray("items"); if (l == null) return;
+      JSONObject all = new JSONObject(json); JSONArray l = all.optJSONArray("items"); if (l == null) return;
       Set<String> old = prefs(c).getStringSet("seen", null), now = new HashSet<>(); String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()), lang = prefs(c).getString("lang", "cy");
       int shown = 0;
       for (int i = 0; i < l.length(); i++) {
@@ -52,6 +54,9 @@ public class News extends JobService {
         if (show && old != null && !old.contains(id) && shown < 3) { shown++; note(c, id, pick(x.optJSONObject("t"), lang), pick(x.optJSONObject("b"), lang)); }
       }
       prefs(c).edit().putStringSet("seen", now).apply();
+      /* янги версия ҳақида бир марта: ҳавола текширилган бўлсагина */
+      JSONObject app = all.optJSONObject("app"); String v = app == null ? "" : app.optString("name");
+      if (app != null && Ver.url(app.optString("url")) && Ver.newer(v, version(c)) && !v.equals(prefs(c).getString("ver", ""))) { if (show) note(c, "app", "Соғлом ҳаёт 30+ " + v, pick(app.optJSONObject("b"), lang)); prefs(c).edit().putString("ver", v).apply(); }
     } catch (JSONException e) { /* бузуқ жавоб */ }
   }
   static String pick(JSONObject o, String lang) { if (o == null) return ""; String s = o.optString(lang); return s.isEmpty() ? o.optString("cy", "").isEmpty() ? o.optString("ru") : o.optString("cy") : s; }

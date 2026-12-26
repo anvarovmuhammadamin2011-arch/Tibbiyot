@@ -116,6 +116,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void video(String id, String title, String openText, String closeText) { if (id.matches("[A-Za-z0-9_-]{11}")) open(new Intent(MainActivity.this, VideoActivity.class).putExtra("id", id).putExtra("title", title).putExtra("open", openText).putExtra("close", closeText)); }
     /* янгиликлар */
     @JavascriptInterface public void news() { io.execute(() -> { String s = News.fetch(); if (s != null) { News.seen(MainActivity.this, s, false); js("onNews", 200, s); } }); }
+    @JavascriptInterface public String version() { return News.version(MainActivity.this); }
     @JavascriptInterface public void newsJob(boolean on, String lang, String channel) { News.set(MainActivity.this, on, lang, channel); }
     @JavascriptInterface public void stepStop() { StepService.stop(MainActivity.this); }
     @JavascriptInterface public void stepClear() { StepService.stop(MainActivity.this); StepLog l = StepService.log(MainActivity.this); synchronized (l) { l.days.clear(); l.rebase(); } StepService.prefs(MainActivity.this).edit().remove("log").remove("sleep").apply(); SleepLog z = StepService.sleep(MainActivity.this); synchronized (z) { z.off.clear(); z.steps.clear(); z.open = 0; } }
@@ -129,7 +130,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void sms(String n, String t) { if (n.matches("\\+?[0-9]{3,15}")) open(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + n)).putExtra("sms_body", t)); }
     @JavascriptInterface public void share(String t) { open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)); }
     @JavascriptInterface public void print(String title) { runOnUiThread(() -> ((PrintManager) getSystemService(PRINT_SERVICE)).print(title, web.createPrintDocumentAdapter(title), null)); }
-    @JavascriptInterface public void site(String u) { if (u.equals("https://aistudio.google.com/apikey")) open(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); }
+    @JavascriptInterface public void site(String u) { if (u.equals("https://aistudio.google.com/apikey") || Ver.url(u)) open(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); }
     /* овоз */
     @JavascriptInterface public void listen(String lang) {
       runOnUiThread(() -> { try { startActivityForResult(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang), A_VOICE); } catch (ActivityNotFoundException e) { js("onNoApp"); } });

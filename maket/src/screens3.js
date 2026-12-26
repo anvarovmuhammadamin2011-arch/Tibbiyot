@@ -2,20 +2,37 @@
    Матнлар shared/content'да [кирилл, русча] жуфт бўлиб туради: tr() керакли тилини олади */
 const tx=p=>{const[c,r]=Array.isArray(p)?p:[p.cy,p.ru];return S.lang==='ru'&&r?r:S.lang==='la'?lat(c||r||''):c||r||''};
 const tr=p=>`<span class="notr">${esc(tx(p))}</span>`;
-const DRAFT='<p style="font-size:13.5px;color:var(--mut)">Матн қоралама, шифокор текширувидан ўтмаган.</p>';
+/* шифокор белгиси: админ киритган исм ва сана, фақат айнан шу матн учун */
+const seal=(x,no='Матн қоралама, шифокор текширувидан ўтмаган.')=>x?.ok?`<p style="font-size:14px;color:var(--p);display:flex;gap:7px;align-items:center">${ic('check',17)}<span>Шифокор текширган: ${tr([x.ok.name])}, ${ddot(x.ok.date)}</span></p>`:`<p style="font-size:13.5px;color:var(--mut)">${no}</p>`;
+
+const baseText=()=>{const o={};DIS.items.filter(x=>!x.sos).forEach(x=>o['dis:'+x.id]={n:x.t[0],v:Object.fromEntries(SPEC.dis.map(([f])=>[f,x[f]]))});
+ o.plan={n:'Кунлик режа ишлари',v:Object.fromEntries(Object.entries(PLANS.tasks).flatMap(([k,x])=>[[k+'_t',x.t],[k+'_s',x.s]]))};VEGS.items.forEach(x=>o['veg:'+x.id]={n:x.t[0],v:{t:x.t,how:x.how}});
+ RECIPES.forEach(x=>{const r=rec(x.slug);o['rec:'+x.slug]={n:r.t,v:{ing:[r.ing,ru(r.ing)],st:r.st.map(s=>[s,ru(s)])}}});return o};
+/* ---- админ матнлари: аслий матн устига қўйилади, бир майдони бузуқ бўлса ёзув бутунлай олинмайди ---- */
+const ORIG=structuredClone({d:DIS.items,p:PLANS.tasks,v:VEGS.items});PLANS.ok=null;
+function applyTexts(T){const g=k=>T[k]&&okText(k,T[k].v)?T[k]:null;
+ DIS.items.forEach((x,i)=>{const e=g('dis:'+x.id);SPEC.dis.forEach(([f])=>x[f]=(e?e.v:ORIG.d[i])[f]);x.ok=e?.doc||null});
+ VEGS.items.forEach((x,i)=>{const e=g('veg:'+x.id);SPEC.veg.forEach(([f])=>x[f]=(e?e.v:ORIG.v[i])[f]);x.ok=e?.doc||null});
+ const p=g('plan');PLANS.ok=p?.doc||null;Object.entries(PLANS.tasks).forEach(([k,x])=>['t','s'].forEach(f=>x[f]=p?p.v[k+'_'+f]:ORIG.p[k][f]));
+ RECIPES.forEach(x=>{const e=g('rec:'+x.slug),w=s=>s.trim().replace(/\s+/g,' ');x.ok=e?.doc||null;x.over=e&&{ing:w(e.v.ing[0]),st:e.v.st.map(s=>w(s[0]))};if(e)[e.v.ing,...e.v.st].forEach(([c,r])=>{if(r)RU[w(c)]=r})})}
 
 /* ---- админ қўшган маълумот: фақат ўқилади, охирги нусхаси телефонда туради ---- */
-let NEWS={items:[],videos:[],off:[]};
+let NEWS={items:[],videos:[],off:[],texts:{},app:null};
 const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'', two=(o,n)=>({cy:str(o?.cy,n),ru:str(o?.ru,n)}), YT=/^[\w-]{11}$/, ISO=/^\d{4}-\d\d-\d\d$/;
 const NT={news:['bell','','Янгилик'],weather:['sun','or','Об-ҳаво'],advice:['heart','','Маслаҳат'],warn:['alert','red','Огоҳлантириш'],veg:['leaf','','Сабзавот']};
 function cleanNews(j){const a=v=>Array.isArray(v)?v.slice(0,200):[];return{
   items:a(j?.items).map(x=>({id:str(x?.id,40),type:Object.hasOwn(NT,x?.type)?x.type:'news',t:two(x?.t,120),b:two(x?.b,2000),from:ISO.test(x?.from)?x.from:'',to:ISO.test(x?.to)?x.to:''})).filter(x=>x.id&&(x.t.cy||x.t.ru)),
   videos:a(j?.videos).map(x=>({id:str(x?.id,11),s:VIDEOS.sections.some(s=>s.id===x?.s)?x.s:'life',l:x?.l==='ru'?'ru':'uz',min:Math.min(600,Math.max(0,Math.round(+x?.min)||0)),by:str(x?.by,60),t:two(x?.t,120)})).filter(x=>YT.test(x.id)&&(x.t.cy||x.t.ru)),
-  off:a(j?.off).filter(x=>YT.test(x))}}
-try{NEWS=cleanNews(JSON.parse(localStorage.getItem('soglom-news')))}catch{}
-window.onNews=(code,text)=>{if(code!==200)return;let n;try{n=cleanNews(JSON.parse(text))}catch{return}const s=JSON.stringify(n);if(s===JSON.stringify(NEWS))return;NEWS=n;try{localStorage.setItem('soglom-news',s)}catch{}if(['home','news','videos','veglist'].includes(cur)&&!$('#ov'))draw(1)};
+  off:a(j?.off).filter(x=>YT.test(x)),
+  texts:Object.fromEntries(Object.entries(j?.texts&&typeof j.texts==='object'?j.texts:{}).slice(0,150).filter(([k,x])=>okText(k,x?.v)).map(([k,x])=>[k,{v:x.v,doc:str(x.doc?.name,80)&&ISO.test(x.doc.date)?{name:str(x.doc.name,80),date:x.doc.date}:null}])),
+  app:VER.test(j?.app?.name)&&APKURL.test(j.app.url)?{name:j.app.name,url:j.app.url,b:two(j.app.b,600)}:null}}
+try{NEWS=cleanNews(JSON.parse(localStorage.getItem('soglom-news')));applyTexts(NEWS.texts)}catch{}
+window.onNews=(code,text)=>{if(code!==200)return;let n;try{n=cleanNews(JSON.parse(text))}catch{return}const s=JSON.stringify(n);if(s===JSON.stringify(NEWS))return;NEWS=n;applyTexts(n.texts);try{localStorage.setItem('soglom-news',s)}catch{}if(['home','news','videos','veglist','vegitem','diseases','disease','plan','recipe'].includes(cur)&&!$('#ov'))draw(1)};
 let newsAt=0;function loadNews(){if(Date.now()-newsAt<3e5)return;newsAt=Date.now();if(APP)return N.news();if(/^https?:$/.test(location.protocol))fetch('/api/content').then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.text().then(t=>onNews(200,t)):0).catch(()=>{})}
 const live1=x=>(!x.from||x.from<=TODAY)&&(!x.to||x.to>=TODAY);
+/* янги APK: фақат телефон иловасида, ўзидан янгироқ бўлса */
+const newVer=()=>APP&&NEWS.app&&VER.test(N.version())&&newer(NEWS.app.name,N.version())?NEWS.app:null;
+const verRow=()=>{const v=newVer();return v?row({i:'share',t:`Янги версия: ${v.name}`,s:'Юклаб олиш учун босинг',act:'ver'}):''};
 const newsList=()=>NEWS.items.filter(x=>x.type!=='veg'&&live1(x)).sort((a,b)=>(b.type==='warn')-(a.type==='warn')||b.from.localeCompare(a.from));
 const nrow=x=>row({i:NT[x.type][0],tone:NT[x.type][1],t:tr(x.t),s:`${NT[x.type][2]}${x.from?` • ${ddot(x.from)}`:''}`,act:'news',arg:x.id});
 def('news','Янгиликлар','home','home',()=>newsList().map(nrow).join('')||info('Ҳозирча янгилик йўқ','Янги хабар чиқса, шу ерда кўринади. Кўриш учун интернет керак.','','bell'),{s:'Илова жамоасидан'});
@@ -60,24 +77,24 @@ def('plan','Кунлик режа','home','home',()=>{const st=planState(),d=pla
  if(st.k==='none')return info('Аввал ўлчанг','Режа қанд, босим ёки вазн натижасига қараб тузилади.','','chart')+btn('Кўрсаткич қўшиш',{i:'plus',go:'measure'});
  if(st.k==='ok')return info('Ҳамма кўрсаткич меъёрда','Ҳозир махсус режа керак эмас. Кунлик одатларни давом эттиринг.','','check')+btn('Менинг мақсадим',{i:'star',go:'goal'});
  const why=st.l.length?`<div class="card">${lamps(st.lv)}<p class="why">${st.l.map(x=>x.n).filter((x,i,a)=>a.indexOf(x)===i).join(', ')}</p></div>`:'';
- if(!S.rp)return`${why}${info(st.lv==='red'?'Режа шифокорни алмаштирмайди':'Бугундан бошлаймиз',st.lv==='red'?'Биринчи иш қабулга ёзилиш. Унгача фақат енгил ишлар берилади.':'7 кун давомида ҳар куни бир нечта оддий иш.',st.lv==='red'?'w':'',st.lv==='red'?'alert':'cal')}${sec('1-кун ишлари')}${planIds(st,1).map(id=>{const t=PLANS.tasks[id];return`<div class="row"><span class="ib">${ic(t.i,23)}</span><span class="tx"><b>${tr(t.t.map(x=>x.replace('{n}',planWalk(st.lv,1,planBase()))))}</b><small>${tr(t.s)}</small></span></div>`}).join('')}${btn('Бугундан бошлаш',{i:'play',act:'planAsk'})}${DRAFT}`;
+ if(!S.rp)return`${why}${info(st.lv==='red'?'Режа шифокорни алмаштирмайди':'Бугундан бошлаймиз',st.lv==='red'?'Биринчи иш қабулга ёзилиш. Унгача фақат енгил ишлар берилади.':'7 кун давомида ҳар куни бир нечта оддий иш.',st.lv==='red'?'w':'',st.lv==='red'?'alert':'cal')}${sec('1-кун ишлари')}${planIds(st,1).map(id=>{const t=PLANS.tasks[id];return`<div class="row"><span class="ib">${ic(t.i,23)}</span><span class="tx"><b>${tr(t.t.map(x=>x.replace('{n}',planWalk(st.lv,1,planBase()))))}</b><small>${tr(t.s)}</small></span></div>`}).join('')}${btn('Бугундан бошлаш',{i:'play',act:'planAsk'})}${seal(PLANS)}`;
  if(d>PLANS.days)return`<div class="hero"><span class="l">7 кун якунланди</span><div class="big">${planPct()}%</div>${stars(planPct())}<p style="margin-top:7px">режа бажарилди</p>${ORB(110)}</div>${why}${btns(btn('Янги ҳафтани бошлаш',{i:'play',act:'planAsk'}),btn('Ҳафталик натижа',{k:'f',i:'chart',go:'weekres'}),btn('Режани ёпиш',{k:'s',act:'planStop'}))}`;
  const l=planToday(st),n=l.filter(x=>x.ok).length,vk=st.kinds.map(k=>k),vs=videos().filter(v=>YT.test(v.id)&&(v.for||[]).some(f=>vk.includes(f))&&(st.lv!=='red'||v.s!=='care')).slice(0,3);
  return`<div class="hero"><span class="l">${d}-кун / ${PLANS.days}</span><div class="big">${n} / ${l.length}</div><p>${n===l.length?'Бугунги режа бажарилди':'Бугунги ишлар'}</p>${ORB(110)}</div>
  <div class="days">${Array.from({length:PLANS.days},(_,i)=>{const k=dshift(S.rp.start,i),g=S.rp.log[k];return`<div class="${g&&g[0]===g[1]?'on':''} ${i===d-1?'now':''}">${i+1}<i>${g&&g[0]===g[1]?ic('check',14):''}</i></div>`}).join('')}</div>
  ${l.map(x=>`<div class="row" style="padding:0;gap:0"><button class="ib" style="margin-left:12px" data-act="planTick" data-arg="${x.id}" aria-pressed="${x.ok}" aria-label="${x.ok?'Бажарилди':'Белгилаш'}">${ic(x.i,23)}${x.ok?`<i>${ic('check',11)}</i>`:''}</button><button data-go="${x.go}" style="flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left"><span class="tx"><b>${tr(x.t)}</b><small>${tr(x.s)}</small></span>${ic('next',21)}</button></div>`).join('')}
- ${vs.length?sec('Фойдали видеолар')+vs.map(vrow).join(''):''}${why}${info('Қачон тўхтатиш керак?','Кўкрак оғриғи, нафас қисиши ёки бош айланиши бўлса, машқни тўхтатинг ва 103 га қўнғироқ қилинг.','w','alert')}${btns(btn('Шифокорга саволлар',{k:'f',i:'doc',go:'docsheet'}),btn('Режани ёпиш',{k:'s',act:'planStop'}))}${DRAFT}`},{s:'Натижангизга қараб тузилади'});
+ ${vs.length?sec('Фойдали видеолар')+vs.map(vrow).join(''):''}${why}${info('Қачон тўхтатиш керак?','Кўкрак оғриғи, нафас қисиши ёки бош айланиши бўлса, машқни тўхтатинг ва 103 га қўнғироқ қилинг.','w','alert')}${btns(btn('Шифокорга саволлар',{k:'f',i:'doc',go:'docsheet'}),btn('Режани ёпиш',{k:'s',act:'planStop'}))}${seal(PLANS)}`},{s:'Натижангизга қараб тузилади'});
 
 /* ---- касалликлар ---- */
 const dis=id=>DIS.items.find(x=>x.id===id), DSYM=Object.keys(DIS.sym);
-def('diseases','Касалликлар','health','health',()=>`${btn('Белгиларим бўйича текшириш',{i:'search',act:'dNew'})}${DIS.items.map(x=>row({i:x.i,tone:x.sos?'red':'',t:tr(x.t),s:tr(x.doc),act:'dis',arg:x.id})).join('')}${info('Ташхисни шифокор қўяди','Бу ерда белгилар, керакли таҳлил ва кунлик одатлар ёзилган. Дори кўрсатилмайди.')}${DRAFT}`,{s:'Белгилари ва кунлик одатлар'});
+def('diseases','Касалликлар','health','health',()=>`${btn('Белгиларим бўйича текшириш',{i:'search',act:'dNew'})}${DIS.items.map(x=>row({i:x.i,tone:x.sos?'red':'',t:tr(x.t),s:tr(x.doc),act:'dis',arg:x.id})).join('')}${info('Ташхисни шифокор қўяди','Бу ерда белгилар, керакли таҳлил ва кунлик одатлар ёзилган. Дори кўрсатилмайди.')}${DIS.items.every(x=>x.ok||x.sos)?'':'<p style="font-size:13.5px;color:var(--mut)">Шифокор текширган матнларда унинг исми ёзилган, қолганлари қоралама.</p>'}`,{s:'Белгилари ва кунлик одатлар'});
 def('disease','Касаллик','health','diseases',()=>{const x=dis(T.dis)||DIS.items[0],H=S.hd.d===TODAY?S.hd:{},v=x.noex||noEx()?[]:videos().filter(v=>v.k===x.k&&x.k);
  return`<div class="info ${x.sos?'r':''}" style="padding:17px 16px;font-size:16px">${tr(x.a)}</div>${x.sos?btn('103 — шошилинч алоқа',{k:'d',i:'phone',go:'emergency'}):''}
  ${sec('Биринчи белгилари')}<div class="card"><ul style="margin:0;padding-left:20px;display:grid;gap:7px;font-size:16px">${(x.sos?DIS.red.filter(r=>['face','arm','speech','vision'].includes(r.id)).map(r=>r.t):x.sym.map(s=>DIS.sym[s])).map(s=>`<li>${tr(s)}</li>`).join('')||''}</ul></div>
  ${sec('Нимани текшириш керак?')}<div class="card"><p style="font-size:16px">${tr(x.test)}</p><p style="margin-top:10px;font-size:15px;color:#476157"><strong>${tr(x.doc)}</strong></p></div>
  ${sec('Кунлик одатлар')}${x.hab.map((h,i)=>`<button class="row" aria-pressed="${!!H[x.id+i]}" data-act="dHab" data-arg="${x.id}|${i}"><span class="ib">${ic(H[x.id+i]?'check':'plus',22)}</span><span class="tx"><b>${tr(h)}</b><small>${H[x.id+i]?'Бугун бажарилди':'Бажарсангиз, белгиланг'}</small></span></button>`).join('')}
  ${x.noex?info('Машқ фақат рухсат билан','Бу ҳолатда машқни шифокор белгилайди.','w','alert'):v.length?sec('Машқлар')+v.map(vrow).join(''):''}
- ${btns(btn('Белгиларим бўйича текшириш',{k:'f',i:'search',act:'dNew'}),btn('Шифокорга саволлар',{k:'s',i:'doc',go:'docsheet'}))}<p style="font-size:13.5px;color:var(--mut)">Манба: <span class="notr">${esc(new URL(x.src).hostname.replace('www.',''))}</span>. Матн қоралама, шифокор текширувидан ўтмаган.</p>`},{get t(){return tr((dis(T.dis)||DIS.items[0]).t)}});
+ ${btns(btn('Белгиларим бўйича текшириш',{k:'f',i:'search',act:'dNew'}),btn('Шифокорга саволлар',{k:'s',i:'doc',go:'docsheet'}))}<p style="font-size:13.5px;color:var(--mut)">Манба: <span class="notr">${esc(new URL(x.src).hostname.replace('www.',''))}</span></p>${seal(x)}`},{get t(){return tr((dis(T.dis)||DIS.items[0]).t)}});
 /* 1-қадам: хавфли белгилар шу телефонда текширилади, AI кутилмайди */
 def('dred','Аввал хавфли белгилар','health','diseases',()=>`${DIS.red.map(x=>row({i:'alert',tone:'red',t:tr(x.t),act:'dRed',arg:x.id})).join('')}${btn('Ҳеч бири йўқ',{act:'dNoRed'})}`,{s:'Ҳозир шулардан бири борми? Бўлса, босинг.'});
 def('dsym','Белгиларни белгиланг','health','dred',()=>`<div class="pick" style="grid-template-columns:1fr">${DSYM.map(k=>`<button class="${T.dsy?.includes(k)?'on':''}" aria-pressed="${!!T.dsy?.includes(k)}" data-act="dSym" data-arg="${k}">${ic(T.dsy?.includes(k)?'check':'plus',19)}${tr(DIS.sym[k])}</button>`).join('')}</div>${T.dBusy?`<div class="card" style="display:flex;gap:12px;align-items:center"><span class="spin">${ic('sync',24)}</span>AI таҳлил қиляпти...</div>`:btn('Натижани кўриш',{act:'dGo',dis:!T.dsy?.length})}`,{s:'Охирги ҳафталарда безовта қилганлари'});
@@ -110,7 +127,7 @@ def('vegitem','Сабзавот','food','veglist',()=>{const v=VEGS.items.find(x
  ${c.length?info('Кимга эҳтиёт керак?',c.join('<br>'),'w','alert'):''}
  ${mo.length?`<p style="font-size:14.5px;color:#476157">Мавсуми: ${mo.map(m=>MF[m-1].toLowerCase()).join(', ')}</p>`:''}
  ${R.length?sec('Мос рецептлар')+R.map(x=>row({i:'book',t:x.t,s:x.m[0],act:'openRec',arg:x.slug})).join(''):''}
- ${btn(S.veg?'Бугун сабзавот едим':'Бугун едим, белгилаш',{k:S.veg?'f':'p',i:S.veg?'check':'',act:'veg'})}<p style="font-size:13.5px;color:var(--mut)">Манба: USDA FoodData Central. Сабзавот дори ўрнини босмайди.</p>`},{get t(){return tr((VEGS.items.find(x=>x.id===T.veg)||VEGS.items[0]).t)}});
+ ${btn(S.veg?'Бугун сабзавот едим':'Бугун едим, белгилаш',{k:S.veg?'f':'p',i:S.veg?'check':'',act:'veg'})}<p style="font-size:13.5px;color:var(--mut)">Манба: USDA FoodData Central. Сабзавот дори ўрнини босмайди.</p>${seal(v)}`},{get t(){return tr((VEGS.items.find(x=>x.id===T.veg)||VEGS.items[0]).t)}});
 
 /* ---- ҳафталик натижа ---- */
 function weekData(off=0){const D=Array.from({length:7},(_,i)=>dshift(TODAY,i-6-off)),h=D.map(d=>d===TODAY?{s:S.steps,w:S.walk}:S.hist[d]),st=h.filter(Boolean).map(x=>x.s),sl=D.map(slept).filter(Boolean),ex=D.reduce((a,d)=>a+exSec(d),0)/60;
@@ -139,6 +156,7 @@ const bedVar=()=>{const v=Array.from({length:7},(_,i)=>S.sl[dshift(TODAY,-i)]).f
 const guessRow=()=>{const g=slGuess();if(!g)return'';const[h,m]=sleepDur(...g);return`<div class="card" style="display:grid;gap:11px"><b style="font-size:17px">${g[0]} – ${g[1]}, ${h} с ${m} д ухладингизми?</b><small style="color:var(--mut);font-size:14px">Телефон экрани ва қадамларга қараб тахмин қилди</small><div class="two">${btn('Ҳа',{act:'slYes',c:'nar'})}${btn('Тузатаман',{k:'s',act:'slFix',c:'nar'})}</div></div>`};
 
 const A3={
+ ver(){const v=newVer();if(v)sheet(`Янги версия: ${v.name}`,`<p class="notr" style="white-space:pre-line;font-size:16.5px;line-height:1.45">${esc(tx(v.b))}</p><p style="font-size:14.5px;color:var(--mut)">Файл браузерда юкланади. Ҳозирги иловани ўчирманг, устига ўрнатинг: маълумотингиз сақланади.</p>${btn('Юклаб олиш',{act:'verGo'})}`)},verGo(){const v=newVer();if(v)N.site(v.url);closeOv()},
  news(id){const x=NEWS.items.find(x=>x.id===id);if(x)sheet(esc(tx(x.t)),`<div><span class="chip ${x.type==='warn'?'red':x.type==='weather'?'yellow':''}">${NT[x.type][2]}</span></div><p class="notr" style="white-space:pre-line;font-size:16.5px;line-height:1.45">${esc(tx(x.b))}</p>${btn('Тушундим',{act:'close'})}`)},
  vsec(k){T.vs=k;upd()},
  video(id){const v=videos().find(x=>x.id===id);if(!v||!YT.test(id))return;const t=tx(v.t);if(APP)return N.video(id,t,lng('YouTube’да очиш'),lng('Ёпиш'));

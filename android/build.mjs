@@ -13,8 +13,8 @@ run(process.execPath,[path.join(R,'maket/build.mjs')]);
 const html=fs.readFileSync(path.join(R,'maket/index.html'),'utf8').replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/,'').replace(/<meta name="claude:search"[^>]*>\n?/,'').replace('<body>','<body class="app">');
 if(html.includes('fonts.googleapis'))throw Error('ташқи ҳавола қолди');fs.writeFileSync(path.join(B,'assets/index.html'),html);
 // қадам ва уйқу ҳисоби синови
-run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
-for(const c of['StepLogTest','SleepLogTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
+run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog','Ver'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
+for(const c of['StepLogTest','SleepLogTest','VerTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
 run(T('aapt2'),['compile','--dir',path.join(D,'res'),'-o',path.join(B,'res.zip')]);
 run(T('aapt2'),['link','-I',jar,'--manifest',path.join(D,'AndroidManifest.xml'),'-A',path.join(B,'assets'),'--java',path.join(B,'gen'),'-o',path.join(B,'base.apk'),path.join(B,'res.zip')]);
 run(J('javac'),['-encoding','UTF-8','-Xlint:-options','-source','11','-target','11','-classpath',jar,'-d',path.join(B,'cls'),...files(path.join(D,'src'),'.java'),...files(path.join(B,'gen'),'.java')]);

@@ -2,7 +2,7 @@
 import{readFileSync as r,writeFileSync as w}from'node:fs';
 const u=p=>new URL(p,import.meta.url),t=p=>r(u(p),'utf8'),j=p=>JSON.parse(t('../shared/'+p));
 const data=`const RULES=${JSON.stringify(j('medical_rules/1.0.0.json'))};\nconst FOODS=${JSON.stringify(j('foods/foods.json').items)};\nconst RECIPES=${JSON.stringify(j('recipes/recipes.json').items)};\nconst SEASON=${JSON.stringify(j('season/calendar.json'))};\n${[['VIDEOS','videos'],['DIS','diseases'],['PLANS','plans'],['VEGS','vegetables']].map(([n,f])=>`const ${n}=${JSON.stringify(j(`content/${f}.json`))};`).join('\n')}`;
-const js=[data,...['ru','pedo','native','core','screens1','screens2','screens3','app'].map(f=>t(`src/${f}.js`))].join('\n').replaceAll('</script','<\\/script');
+const js=[data,...['ru','pedo','native','texts','core','screens1','screens2','screens3','app'].map(f=>t(`src/${f}.js`))].join('\n').replaceAll('</script','<\\/script');
 w(u('index.html'),`<!DOCTYPE html>
 <html lang="uz-Cyrl"><head><meta charset="utf-8"><title>Соғлом ҳаёт 30+ макет</title>
 <meta name="claude:search" content="Соғлом ҳаёт 30+ иловасининг босиб кўриладиган макети: телефон рамкасида. Сув, глюкоза, қон босими, овқат, гимнастика ва оила бўлимлари ишлайди, уч тил: кирилл, лотин, рус. Маълумотлар намунавий.">
@@ -18,5 +18,8 @@ ${js}
 
 // админ саҳифаси: лотин матн иловадаги lat() билан бир хил чиқади
 const core=t('src/core.js'),latSrc=core.slice(core.indexOf('const LM='),core.indexOf('return o}')+9),V=j('content/videos.json');
+// таҳрирлаш учун аслий матнлар; рецептларнинг русчаси иловадаги таржимондан олинади
+const s1=t('src/screens1.js'),part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b));
+const TEXTS=new Function(`${data}\n${t('src/ru.js')}\n${part(core,'const LM=','const lng=')}\n${part(s1,'const FEAT=','const matches=')}\n${t('src/texts.js')}\n${part(t('src/screens3.js'),'const baseText=','/* ---- админ матнлари')}\nreturn baseText()`)();
 w(u('admin.html'),t('src/admin.html'));
-w(u('admin.js'),`${latSrc}\nconst SECTIONS=${JSON.stringify(V.sections)}, BUILTIN=${JSON.stringify(V.items.map(({id,s,t,by})=>({id,s,t,by})))};\n${t('src/admin.js')}`);
+w(u('admin.js'),`${latSrc}\nconst PLANS=${JSON.stringify({tasks:j('content/plans.json').tasks})};\n${t('src/texts.js')}\nconst TEXTS=${JSON.stringify(TEXTS)};\nconst SECTIONS=${JSON.stringify(V.sections)}, BUILTIN=${JSON.stringify(V.items.map(({id,s,t,by})=>({id,s,t,by})))};\n${t('src/admin.js')}`);

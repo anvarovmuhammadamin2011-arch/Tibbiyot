@@ -18,6 +18,13 @@ npm test
 
 Birinchisi `maket/index.html`, `admin.html`, `admin.js` ni yig'adi (Vercel o'zi yig'maydi, commitdan oldin shart). Ikkinchisi sinovlar bilan imzolangan APK chiqaradi. Uchinchisi admin API sinovi (oldin `npm install`). Admin panelni kompyuterda ko'rish: `node test_api/serve.mjs`, http://localhost:8124/admin, ma'lumot xotirada turadi.
 
+Admin panelda: yangiliklar, videolar, ilova matnlari (kasallik, kunlik reja, sabzavot, retsept) va shifokor belgisi, yangi versiya xabari, oxirgi 20 o'zgarish tarixi.
+
+### Yangi versiya haqida xabar berish
+1. `android/AndroidManifest.xml` da `versionCode` va `versionName` ni oshiring, `node android/build.mjs`.
+2. GitHub → Releases → Draft a new release → APK faylni biriktiring → Publish. APK hammaga ochiq bo'ladi.
+3. Admin → Yangi versiya: raqam, havola va nima yangiligi. Faqat shu repozitoriy Releases'i yoki saytimizdagi `.apk` havolasi qabul qilinadi.
+
 ### Admin panelni Vercel'da yoqish (bir marta)
 1. Vercel → `tibbiyot` loyihasi → Storage → Create → Blob → **Private** → loyihaga ulang.
 2. Settings → Environment Variables → `ADMIN_PASSWORD`, kamida 12 belgi, Production. Parolni hech kimga yubormang va kodga yozmang.

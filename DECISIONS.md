@@ -80,3 +80,10 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Sabzavot raqamlari USDA SR Legacy'dan, foizlar FDA kunlik me'yoridan hisoblanadi.
 - Admin: bitta parol (`ADMIN_PASSWORD`), HttpOnly cookie, 8 soat. Urinishlar hisobi har server nusxasida alohida, shuning uchun asosiy himoya uzun parol. Ma'lumot yopiq Vercel Blob'da bitta JSON. Foydalanuvchi ma'lumoti serverga umuman bormaydi, ilova faqat o'qiydi.
 - Yangilik bildirishnomasi: Firebase'siz, telefon taxminan 6 soatda bir tekshiradi, darhol kelmaydi.
+
+## 1.2 qarorlari (2026-12-26)
+- Admin matnlari APK ichidagi asl matn ustiga qo'yiladi. Bitta maydoni buzuq bo'lsa, yozuv butunlay olinmaydi va asl matn ko'rinadi. Internet yo'q bo'lsa, oxirgi olingan nusxa ishlaydi.
+- Insult, xavfli belgilar, qizil-sariq chegaralar, belgilar ro'yxati va reja tartibi admindan o'zgarmaydi. Retsept nomi ham: haftalik menyu nom bo'yicha saqlanadi.
+- Shifokor belgisi matnning barmoq iziga bog'langan, matn o'zgarsa server uni o'zi olib tashlaydi. Belgini admin qo'yadi, ilova shifokorning shaxsini tekshirmaydi.
+- Yangi versiya havolasi faqat shu repozitoriyning GitHub Releases'i yoki saytimizdagi `.apk`: parol o'g'irlansa ham begona dasturga havola qo'yib bo'lmaydi. Ilova APK'ni o'zi o'rnatmaydi, brauzerda ochadi.
+- Tarix alohida `history.json` da, 20 holat, 3 MB gacha. Har saqlashda Blob'ga 2 ta yozish ketadi (bepul chegara oyiga 2 000, ya'ni taxminan 1 000 saqlash).

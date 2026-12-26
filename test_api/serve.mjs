@@ -1,10 +1,10 @@
 // Маҳаллий синов: maket + api, сақлаш хотирада, сарлавҳалар vercel.json'дан. Парол фақат синов учун.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { store, EMPTY } from '../api/_lib.js';
+import { store } from '../api/_lib.js';
 process.env.ADMIN_PASSWORD ||= 'sinov-uchun-parol-1';
-let mem = { data: EMPTY, etag: '' };
-store.now = { read: async () => mem, write: async (d, e) => { if (e !== mem.etag) return null; mem = { data: d, etag: 'e' + Date.now() }; return mem.etag; } };
+const mem = {};
+store.now = { read: async f => mem[f] || { data: null, etag: '' }, write: async (f, d, e) => { if (e !== (mem[f]?.etag || '')) return null; mem[f] = { data: d, etag: 'e' + Math.random() }; return mem[f].etag; } };
 const api = { '/api/login': await import('../api/login.js'), '/api/content': await import('../api/content.js') };
 const cfg = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url))), MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8' };
 createServer(async (q, s) => {
