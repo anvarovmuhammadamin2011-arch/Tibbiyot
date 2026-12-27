@@ -60,7 +60,7 @@ const dbDo=(mode,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction('d
 const docPut=(id,v)=>dbDo('readwrite',s=>s.put(v,id)),docGet=id=>dbDo('readonly',s=>s.get(id)),docDrop=id=>dbDo('readwrite',s=>s.delete(id)),docClear=()=>dbDo('readwrite',s=>s.clear());
 
 /* ---- таом калорияси: Google Gemini. Калитни фақат Java қисми билади ---- */
-const AI_MODELS=['gemini-3.6-flash','gemini-3.5-flash-lite'];
+const AI_MODELS=['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-flash-latest'];
 const aiReady=()=>APP&&N.hasKey();
 let aiSeq=0;const aiWait=new Map();
 window.onAi=(id,code,text)=>{const f=aiWait.get(id);aiWait.delete(id);f&&f({code,text})};
