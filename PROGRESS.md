@@ -73,3 +73,8 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Qo'shildi: adminda matn tahrirlash (54 yozuv), shifokor belgisi, tarix va qaytarish, yangi versiya xabari.
 - Tekshirildi: `npm test` (10), `VerTest`, `logic()` (64), `states()`, `crawl()`, admin sahifasi kompyuterda va 390 px kenglikda.
 - Tekshirilmagan: haqiqiy telefon va haqiqiy Vercel Blob (hali ulanmagan).
+
+## 2026-12-27: 1.3
+- Qo'shildi: internetsiz taom ro'yxati 55 taga kengaytirildi, qidiruv + kategoriya + porsiya; AI tushib qolganda shu ro'yxatga o'tadi.
+- Tekshirildi: logic() 78, states()/crawl() 3 tilda (yangi tarjimasiz matn yo'q, xato yo'q, 140% joyida), JVM testlar, admin sinovi oldingicha.
+- Tekshirilmagan: haqiqiy telefon va haqiqiy Gemini javobi. Kaloriya qiymatlari taxminiy.

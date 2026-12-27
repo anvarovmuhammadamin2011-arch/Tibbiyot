@@ -66,7 +66,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 /* қадам ўлчагич ҳолати */
 const PD={on:false,ok:false,cad:0};
 /* экранлар орасидаги вақтинчалик танловлар */
-const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'palov',scan:null,busy:0,scanErr:'',lesson:0,member:0,rec:null,q:'',wk:0,month:+TODAY.slice(5,7),find:'',device:0,edit:0,more:false,last:null};
+const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'',foodCat:'',scan:null,busy:0,scanErr:'',lesson:0,member:0,rec:null,q:'',wk:0,month:+TODAY.slice(5,7),find:'',device:0,edit:0,more:false,last:null};
 
 /* ---- ҳисоб-китоб (PROMPT.md 5-бўлим, shared/medical_rules) ---- */
 const OPS={lt:(a,b)=>a<b,gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lte:(a,b)=>a<=b};

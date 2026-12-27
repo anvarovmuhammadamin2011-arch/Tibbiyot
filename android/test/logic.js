@@ -19,6 +19,23 @@ window.logic = () => {
   const n = cleanNews({ items: [{ id: 'a', type: 'warn', t: { cy: '<img src=x onerror=alert(1)>' }, b: { cy: 'x' }, from: dshift(TODAY, -1), to: TODAY }, { id: 'b', t: { cy: 'Eski' }, to: dshift(TODAY, -1) }, { id: 'c', t: { cy: 'Kelajak' }, from: dshift(TODAY, 1) }, { id: 'd' }, null, { id: 'e', type: 'constructor', t: { ru: 'Р' } }], videos: [{ id: 'bad' }, { id: '"><script>x', t: { cy: 'x' } }, { id: 'aaaaaaaaaaa', s: 'nope', t: { cy: 'V' } }], off: ['q1P4VecZIfM', 5] });
   const old = NEWS; NEWS = n; eq('янгилик: муддати ўтгани ва келажакдагиси чиқмайди', newsList().map(x => x.id), ['a', 'e']); eq('видео текширилади', n.videos.map(v => [v.id, v.s]), [['aaaaaaaaaaa', 'life']]); eq('видео яшириш', videos().some(v => v.id === 'q1P4VecZIfM'), false);
   go('news'); eq('HTML матн бўлиб чиқади', !$('#body img') && $('#body').innerText.includes('<img'), true); A.news('a'); eq('варақда ҳам', !$('#ov img'), true); NEWS = cleanNews(null); eq('бўш жавоб', NEWS.items.length, 0); NEWS = old;
+  /* таом рўйхати ва калория */
+  eq('таом рўйхати тўлиқ', [FOODS.length >= 50, new Set(FOODS.map(f => f.id)).size === FOODS.length], [true, true]);
+  eq('калория оралиғи', FOODS.filter(f => !(f.kcal >= 1 && f.kcal <= 5000)).map(f => f.id), []);
+  eq('категория тўғри', FOODS.filter(f => !FCAT.some(c => c[0] === f.cat)).map(f => f.id), []);
+  eq('таом номлари русчада', FOODS.filter(f => !RU[f.name]).map(f => f.name), []);
+  eq('бирликлар русчада', [...new Set(FOODS.map(f => f.unit))].filter(u => !RU['# ' + u]), []);
+  eq('категориялар русчада', FCAT.filter(c => !RU[c[1]]).map(c => c[1]), []);
+  S.lang = 'cy'; S.profile.preg = false; T.food = ''; T.foodCat = ''; T.q = ''; T.portion = 1; go('manualfood');
+  eq('рўйхат кўринади', $$('#fp [data-act=pickFood]').length, FOODS.length);
+  T.foodCat = 'ichimlik'; eq('категория фильтри', (fpick().match(/data-act="pickFood"/g) || []).length, FOODS.filter(f => f.cat === 'ichimlik').length);
+  T.foodCat = ''; T.q = 'palov'; eq('қидирув', (fpick().match(/data-act="pickFood"/g) || []).length, FOODS.filter(f => lat(f.name.toLowerCase()).includes('palov')).length); T.q = '';
+  A.pickFood('somsa'); eq('таом танланди', [T.food, cur, !!$('[data-act=portion]')], ['somsa', 'manualfood', true]);
+  const mb = S.meals.length; A.saveManual(); eq('кундаликка қўшилди', [S.meals.length, S.meals.at(-1).kcal, S.meals.at(-1).name], [mb + 1, 320, 'Тандир сомса']);
+  eq('катта порция', mealEq(FOODS.find(f => f.id === 'palov').kcal, PORT[2][1]).kcal, Math.round(650 * 1.25));
+  T.food = ''; go('home'); A.analyze({ img: 'x' }); eq('AI йўқ — рўйхатга', cur, 'manualfood');
+  T.food = 'own'; go('manualfood'); eq('бошқа таом майдони', [!!$('#fn'), !!$('[data-act=foodBack]')], [true, true]);
+  T.food = ''; T.q = ''; T.foodCat = ''; go('home');
   /* админ матнлари */
   const D0 = structuredClone([DIS.items, PLANS.tasks, VEGS.items]), B = structuredClone(baseText()), ap = t => { NEWS = cleanNews({ items: [], videos: [], off: [], texts: t }); applyTexts(NEWS.texts); }, dv = B['dis:diabetes'].v, doc = { name: 'Др. <b>Синов</b>', date: '2026-01-05' };
   eq('таҳрир калитлари', [Object.keys(B).length, 'dis:stroke' in B], [54, false]); eq('аслий матнлар қоидага мос', Object.keys(B).filter(k => !okText(k, B[k].v)), []);

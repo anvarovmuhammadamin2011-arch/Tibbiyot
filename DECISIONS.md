@@ -87,3 +87,9 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Shifokor belgisi matnning barmoq iziga bog'langan, matn o'zgarsa server uni o'zi olib tashlaydi. Belgini admin qo'yadi, ilova shifokorning shaxsini tekshirmaydi.
 - Yangi versiya havolasi faqat shu repozitoriyning GitHub Releases'i yoki saytimizdagi `.apk`: parol o'g'irlansa ham begona dasturga havola qo'yib bo'lmaydi. Ilova APK'ni o'zi o'rnatmaydi, brauzerda ochadi.
 - Tarix alohida `history.json` da, 20 holat, 3 MB gacha. Har saqlashda Blob'ga 2 ta yozish ketadi (bepul chegara oyiga 2 000, ya'ni taxminan 1 000 saqlash).
+
+## 1.3 qarorlari (2026-12-27)
+- Kaloriya o'lchagich: internetsiz taom ro'yxati 5 tadan 55 taga kengaytirildi (8 kategoriya), qidiruv va porsiya bilan. Rasm-AI (shaxsiy Gemini kaliti) o'z joyida qoldi; kalit yo'q, internet yo'q yoki chegara tugasa, ro'yxatga o'tadi ("ikkalasi birga").
+- Umumiy server kaliti qo'shilmadi: foydalanuvchi AI provayderini tanlamadi ("ro'yxatni tanladim"). Ya'ni rasmdan aniqlash hamon har foydalanuvchining o'z kalitini talab qiladi; ro'yxat esa hammaga kalitsiz ishlaydi.
+- Kaloriya qiymatlari TAXMINIY (1 o'rtacha porsiya uchun), "~" va "тахминий" belgisi bilan. Tibbiy doza emas, qo'llanma. Keyin shifokor/admin tuzatishi mumkin (hozircha built-in).
+- Hisob mantig'i o'zgarmadi: PORT (×0.8/×1/×1.25) va mealEq (qadam/daqiqa) o'sha-o'sha.

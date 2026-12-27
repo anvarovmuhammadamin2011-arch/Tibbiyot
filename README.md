@@ -18,6 +18,8 @@ npm test
 
 Birinchisi `maket/index.html`, `admin.html`, `admin.js` ni yig'adi (Vercel o'zi yig'maydi, commitdan oldin shart). Ikkinchisi sinovlar bilan imzolangan APK chiqaradi. Uchinchisi admin API sinovi (oldin `npm install`). Admin panelni kompyuterda ko'rish: `node test_api/serve.mjs`, http://localhost:8124/admin, ma'lumot xotirada turadi.
 
+Ovqat: AI kamera (shaxsiy Gemini kaliti bilan) va 55 ta o'zbek taomli internetsiz ro'yxat — qidiruv, kategoriya, porsiya. AI yo'q yoki chegara tugasa, ro'yxatga o'tadi.
+
 Admin panelda: yangiliklar, videolar, ilova matnlari (kasallik, kunlik reja, sabzavot, retsept) va shifokor belgisi, yangi versiya xabari, oxirgi 20 o'zgarish tarixi.
 
 ### Yangi versiya haqida xabar berish
