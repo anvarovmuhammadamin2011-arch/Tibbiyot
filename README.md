@@ -35,6 +35,14 @@ Admin panelda: yangiliklar, videolar, ilova matnlari (kasallik, kunlik reja, sab
 
 Parolni almashtirsangiz va qayta joylasangiz, eski kirishlar bekor bo'ladi.
 
+### AI kamerani hammaga yoqish (ixtiyoriy, bir marta)
+Bu bo'lmasa ham ilova ishlaydi: foydalanuvchi o'z Gemini kalitini qo'yadi yoki ro'yxatdan tanlaydi.
+1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) — **bepul** Gemini kaliti oling.
+2. Vercel → Settings → Environment Variables → `GEMINI_API_KEY`, Production. Kodga yozmang.
+3. Deployments → oxirgisi → Redeploy.
+
+Shundan keyin kalitsiz foydalanuvchilar ham ovqatni rasmga olib kaloriya chiqaradi (rasm `api/ai.js` orqali Gemini'ga boradi, saqlanmaydi). Bepul kalit = xarajat yo'q; Google kvotasi ko'p foydalanuvchida chegara qo'yadi.
+
 # Eski yo'nalish (to'xtatilgan): backend va web
 
 ## Docker'siz ishga tushirish (Windows)

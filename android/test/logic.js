@@ -33,7 +33,7 @@ window.logic = () => {
   A.pickFood('somsa'); eq('таом танланди', [T.food, cur, !!$('[data-act=portion]')], ['somsa', 'manualfood', true]);
   const mb = S.meals.length; A.saveManual(); eq('кундаликка қўшилди', [S.meals.length, S.meals.at(-1).kcal, S.meals.at(-1).name], [mb + 1, 320, 'Тандир сомса']);
   eq('катта порция', mealEq(FOODS.find(f => f.id === 'palov').kcal, PORT[2][1]).kcal, Math.round(650 * 1.25));
-  T.food = ''; go('home'); A.analyze({ img: 'x' }); eq('AI йўқ — рўйхатга', cur, 'manualfood');
+  T.food = ''; S.aiOk = false; go('home'); A.analyze({ img: 'x' }); eq('AI рухсат сўрайди', !!$('[data-act=aiYes]'), true); closeOv(); S.aiOk = true;
   T.food = 'own'; go('manualfood'); eq('бошқа таом майдони', [!!$('#fn'), !!$('[data-act=foodBack]')], [true, true]);
   T.food = ''; T.q = ''; T.foodCat = ''; go('home');
   /* админ матнлари */

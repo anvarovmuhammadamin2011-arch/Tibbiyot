@@ -78,3 +78,15 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Qo'shildi: internetsiz taom ro'yxati 55 taga kengaytirildi, qidiruv + kategoriya + porsiya; AI tushib qolganda shu ro'yxatga o'tadi.
 - Tekshirildi: logic() 78, states()/crawl() 3 tilda (yangi tarjimasiz matn yo'q, xato yo'q, 140% joyida), JVM testlar, admin sinovi oldingicha.
 - Tekshirilmagan: haqiqiy telefon va haqiqiy Gemini javobi. Kaloriya qiymatlari taxminiy.
+
+## 2026-12-27: 1.4
+- Qo'shildi: AI model ro'yxatiga `gemini-flash-latest` zaxirasi — model nomi eskirsa ham kamera to'xtamaydi.
+- Tekshirildi: JVM testlar, build.
+
+## 2026-12-27: 1.5
+- Qo'shildi: AI kamera endi HAMMAGA ishlaydi — kalitsiz foydalanuvchi uchun rasm `api/ai.js` (server proxy, kalit Vercel'da) orqali Gemini'ga boradi. O'z kaliti borlar hamon to'g'ridan-to'g'ri Google'ga. foodPrompt'ga o'zbek taomlari uchun kaloriya tayanchlari qo'shildi (aniqlik).
+- Tuzatildi: dori eslatma tovushi — kanalga aniq tovush + tebranish, yangi kanal nomi (`reminders2`, Android eski kanal tovushini o'zgartirmaydi), eski kanal o'chiriladi. `meds` ekraniga batareya cheklovini olish qatori (Samsungда o'z vaqtida kelishi uchun).
+- Maxfiylik: rozilik va maxfiylik matnlari halol yangilandi — kalitsiz holatда rasm serverimiz orqali o'tishi, lekin saqlanmasligi aytiladi.
+- Tekshirildi: logic() 78, crawl() 3 tilda (tarjimasiz matn yo'q, xato/toshish yo'q), rozilik varaqlari tarjimasi, AI oqimi mock bilan uchма-uch, JVM testlar, imzo o'zgarmagan.
+- Tekshirilmagan (FAQAT telefonда): dori eslatma tovushi real qurilmada; server proxy orqali haqiqiy Gemini javobi (Vercel'да `GEMINI_API_KEY` qo'yilgach).
+- Egasidan kerak: Vercel'ga `GEMINI_API_KEY` (bepul kalit — xarajatsiz), telefonда eslatma tovushini sinash.

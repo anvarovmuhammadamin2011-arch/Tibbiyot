@@ -93,3 +93,11 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Umumiy server kaliti qo'shilmadi: foydalanuvchi AI provayderini tanlamadi ("ro'yxatni tanladim"). Ya'ni rasmdan aniqlash hamon har foydalanuvchining o'z kalitini talab qiladi; ro'yxat esa hammaga kalitsiz ishlaydi.
 - Kaloriya qiymatlari TAXMINIY (1 o'rtacha porsiya uchun), "~" va "тахминий" belgisi bilan. Tibbiy doza emas, qo'llanma. Keyin shifokor/admin tuzatishi mumkin (hozircha built-in).
 - Hisob mantig'i o'zgarmadi: PORT (×0.8/×1/×1.25) va mealEq (qadam/daqiqa) o'sha-o'sha.
+
+## 1.4–1.5 qarorlari (2026-12-27)
+- AI model: `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-flash-latest` (doimiy taxallus zaxira). Model eskirsa ilova to'xtamaydi.
+- AI kamera hammaga: foydalanuvchi so'rovi bilan qaror o'zgardi — endi umumiy server kaliti bor (`GEMINI_API_KEY`, faqat Vercel'da, kodda yo'q). Kalitsiz telefon rasmni `api/ai.js` proxy orqali yuboradi; proxy kalitни qo'shib Gemini'ga uzatadi, rasmni saqlamaydi va logga yozmaydi. O'z kaliti borlar to'g'ridan-to'g'ri Google'ga (Java `post`). WebView tashqi so'rovni bloklagani uchun proxy ham Java `HttpURLConnection` orqali ketadi.
+- Maxfiylik qoidasi aniqlashtirildi: "ilova serverga hech narsa yubormaydi" endi AI uchun istisno — kalitsiz holatда rasm/belgilar serverimiz orqali o'tadi (saqlanmaydi). Rozilik va maxfiylik matnlari shuni ochiq aytadi.
+- Xarajat nazorati: asosiy chek — Gemini kaliti kvotasi (bepul kalit qo'yilsa xarajat $0, Google o'zi cheklaydi). Serverда bir nusxada kunlik tahminiy chek (GLOBAL_DAY) ham bor. Alohida Blob/KV hisoblagich qo'shilmadi (Blob'ga bog'liq bo'lmasin).
+- Dori eslatma tovushi: kanal yaratilgandan keyin Android uning tovushini o'zgartirmaydi, shuning uchun yangi kanal nomi (`reminders2`) + aniq tovush/tebranish. Samsung batareya tejashда eslatma kechikmasligi uchun `meds` ekranida batareya cheklovini olish tugmasi.
+- Tovush haqiqatda chiqishini faqat telefon tasdiqlaydi (JVM'да sinab bo'lmaydi).

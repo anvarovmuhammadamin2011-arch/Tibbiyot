@@ -144,14 +144,16 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void ai(int id, String model, String body) { io.execute(() -> post(id, model, body)); }
   }
 
+  // Калит бўлса — тўғридан-тўғри Google'га. Бўлмаса — ўз серверимиздаги прокси орқали (калит у ерда).
+  static final String AI_PROXY = "https://tibbiyot-eta.vercel.app/api/ai?model=";
   private void post(int id, String model, String body) {
-    String k = Secret.get(this);
-    if (k == null || !model.matches("[a-z0-9.-]{3,60}")) { js("onAi", id, 401, ""); return; }
+    if (!model.matches("[a-z0-9.-]{3,60}")) { js("onAi", id, 400, ""); return; }
+    String k = Secret.get(this); boolean proxy = (k == null);
     HttpURLConnection c = null; int code = 0; String out = "";
     try {
-      c = (HttpURLConnection) new URL("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").openConnection();
+      c = (HttpURLConnection) new URL(proxy ? AI_PROXY + model : "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").openConnection();
       c.setRequestMethod("POST"); c.setConnectTimeout(15000); c.setReadTimeout(60000); c.setDoOutput(true); c.setInstanceFollowRedirects(false);
-      c.setRequestProperty("Content-Type", "application/json"); c.setRequestProperty("x-goog-api-key", k);
+      c.setRequestProperty("Content-Type", "application/json"); if (!proxy) c.setRequestProperty("x-goog-api-key", k);
       byte[] d = body.getBytes(StandardCharsets.UTF_8); c.setFixedLengthStreamingMode(d.length);
       try (OutputStream o = c.getOutputStream()) { o.write(d); }
       code = c.getResponseCode();
