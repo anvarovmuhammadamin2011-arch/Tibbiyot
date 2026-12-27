@@ -1,0 +1,16 @@
+{
+  "name": "Соғлом ҳаёт 30+",
+  "short_name": "Соғлом ҳаёт",
+  "description": "Сув, ҳаракат, овқатланиш ва саломатлик кўрсаткичлари — бир жойда.",
+  "lang": "uz-Cyrl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#176B4B",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -101,3 +101,10 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Xarajat nazorati: asosiy chek — Gemini kaliti kvotasi (bepul kalit qo'yilsa xarajat $0, Google o'zi cheklaydi). Serverда bir nusxada kunlik tahminiy chek (GLOBAL_DAY) ham bor. Alohida Blob/KV hisoblagich qo'shilmadi (Blob'ga bog'liq bo'lmasin).
 - Dori eslatma tovushi: kanal yaratilgandan keyin Android uning tovushini o'zgartirmaydi, shuning uchun yangi kanal nomi (`reminders2`) + aniq tovush/tebranish. Samsung batareya tejashда eslatma kechikmasligi uchun `meds` ekranida batareya cheklovini olish tugmasi.
 - Tovush haqiqatda chiqishini faqat telefon tasdiqlaydi (JVM'да sinab bo'lmaydi).
+
+## Web PWA qarori (2026-12-27)
+- Vercel sayti to'liq ilova qilindi (foydalanuvchi so'rovi: "huddi ilovadek ishlasin"). PWA (manifest + service worker) — o'rnatiladi, offline ochiladi, standalone to'liq ekran.
+- Web AI: brauzerда `fetch` to'g'ridan-to'g'ri `/api/ai` proxy'ga boradi (same-origin; WebView tashqi so'rov to'sig'i faqat APK'da). Shuning uchun `aiSend` ikki yo'l: APP→`N.ai` (Java), web→`fetch`.
+- App rejimi: standalone YOKI <760px ekranда `.app` klassi JS orqali. Desktop brauzerда maket ramkаsi qoladi (havolani ulashish/namoyish uchun qulay). APK o'zi build'да `class="app"` oladi, shuning uchun bu JS faqat web uchun (`!window.Native`).
+- SVG ikonка: PNG yasash vositasi yo'q (ImageMagick yo'q, faqat Windows `convert`). Android Chrome manifest SVG ikonkани qo'llaydi (Chrome 91+), auditoriya Android — shuning uchun `icon.svg` (`any` + `maskable`), PNG shart emas.
+- Service worker: tarmoq-avval, keshга tushirib boriladi; `/api/` va `/admin` hech qachon keshlanmaydi (doim yangi). Kesh nomi `soglom-v1` — qobiq o'zgarsa versiya oshiriladi.

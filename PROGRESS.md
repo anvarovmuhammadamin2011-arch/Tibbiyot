@@ -90,3 +90,10 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Tekshirildi: logic() 78, crawl() 3 tilda (tarjimasiz matn yo'q, xato/toshish yo'q), rozilik varaqlari tarjimasi, AI oqimi mock bilan uchма-uch, JVM testlar, imzo o'zgarmagan.
 - Tekshirilmagan (FAQAT telefonда): dori eslatma tovushi real qurilmada; server proxy orqali haqiqiy Gemini javobi (Vercel'да `GEMINI_API_KEY` qo'yilgach).
 - Egasidan kerak: Vercel'ga `GEMINI_API_KEY` (bepul kalit — xarajatsiz), telefonда eslatma tovushini sinash.
+
+## 2026-12-27: Web = to'liq ilova (PWA)
+- Qo'shildi: tibbiyot-eta.vercel.app endi o'rnatiladigan ilova (PWA). `maket/manifest.webmanifest` (standalone, yashil tema, `icon.svg`), `maket/sw.js` (service worker — ilova qobig'i keshlanadi, internetsiz ochiladi; `/api/` va `/admin` hech qachon keshlanmaydi).
+- Qo'shildi: AI kamera endi WEB'da ham ishlaydi. Brauzerда WebView to'sig'i yo'q, shuning uchun `aiSend` web'da to'g'ridan-to'g'ri `fetch('/api/ai')` (same-origin proxy) qiladi; APK'da hamon `N.ai` (Java). `aiReady()` web'da (https) rost — "qo'lda kiritish"dagi "AI bilan hisoblash" tugmasi ham web'da chiqadi.
+- Qo'shildi: standalone yoki telefon ekranida (<760px) `<body class="app">` — yon panel va soxta status bar yo'q, toza ilova ko'rinishi. Keng ekranда namoyish uchun telefon ramkаsi qoladi. APK'ga ta'sir yo'q (`!window.Native`), APK o'zi build'да `class="app"` oladi.
+- Tekshirildi (lokal): build OK, logic() 78, crawl() 3 tilда toza (tarjimasiz/xato yo'q), SW skripti ishga tushadi.
+- Tekshirilmagan (deploy'dan keyin): jonli saytда manifest/SW/app-mode, web AI haqiqiy Gemini javobi, telefonга o'rnatish.
