@@ -1,0 +1,6 @@
+// Реклама расмини ҳақиқий Gemini'га (сервер орқали) бир марта беради, жавоб ai.json'да сақланади: node reklama/ai.mjs
+import { readFileSync, writeFileSync } from 'node:fs'; import { browser } from './cdp.mjs';
+const D = import.meta.dirname, b = await browser(390, 844, 1); await b.go('file:///' + (D + '/../android/build/test.html').replaceAll('\\', '/'));
+const prompt = await b.run(`S.lang='la';return foodPrompt('')`), body = JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: readFileSync(D + '/osh.jpg').toString('base64') } }, { text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: .2 } });
+for (const m of ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest']) { const r = await fetch('https://tibbiyot-eta.vercel.app/api/ai?model=' + m, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(30000) }).catch(e => ({ status: e.name })); const t = r.text ? await r.text() : ''; const p = r.status === 200 && await b.run(`return parseFood(${JSON.stringify(t)})`); console.log(m, r.status, JSON.stringify(p)); if (p) { writeFileSync(D + '/ai.json', JSON.stringify({ model: m, ...p }, null, 1)); break; } }
+await b.close();

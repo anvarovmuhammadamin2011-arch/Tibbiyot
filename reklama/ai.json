@@ -1,0 +1,11 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "conf": "high",
+ "items": [
+  {
+   "n": "Ош",
+   "g": 350,
+   "k": 200
+  }
+ ]
+}

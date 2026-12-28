@@ -1,0 +1,23 @@
+// Иловадаги ҳақиқий экранлар (намуна шахс билан): node reklama/shots.mjs
+import { readFileSync, writeFileSync } from 'node:fs'; import { browser } from './cdp.mjs';
+const D = import.meta.dirname, AI = JSON.parse(readFileSync(D + '/ai.json', 'utf8')), /* ҳақиқий Gemini жавоби, номи лотинда */ ITEMS = AI.items.map(x => ({ ...x, n: x.n === 'Ош' ? 'Osh' : x.n })), b = await browser(390, 844, 2.5);
+await b.go('file:///' + (D + '/../android/build/test.html').replaceAll('\\', '/'));
+await b.run(`document.head.insertAdjacentHTML('beforeend','<style>*{transition:none!important;animation:none!important}.toast{display:none!important}</style>');
+ window.base=()=>{S={...seed(),demo:false,onboard:true,lang:'la',news:false};S.steps=6480;S.water=['08:00','10:30','12:40','15:10','17:00','18:20'];S.fam=[];T.gOn=false;closeOv()};
+ window.IMG=${JSON.stringify('data:image/jpeg;base64,'+readFileSync(D+'/osh.jpg').toString('base64'))};1`);
+const snap = async (n, s) => { await b.run(s + ';await document.fonts.ready;await new Promise(r=>setTimeout(r,350));'); writeFileSync(`${D}/shots/${n}.png`, await b.shot({ format: 'png' })); };
+const top = sel => `const e=$('${sel}'),q=$('#body');if(e)q.scrollTop+=e.getBoundingClientRect().top-90`;
+await snap('home', `base();go('home',false)`);
+await snap('scan1', `base();S.aiOk=true;go('camera',false);T.busy=1;T.shot=IMG;draw()`);
+await snap('scan2', `base();T.busy=0;T.shot=null;T.scan={conf:'${AI.conf}',img:IMG,items:${JSON.stringify(ITEMS)}};go('scanresult',false)`);
+const Q = `['me','Kechki ovqatga yengilroq nima tayyorlay?',0,0,0,0,1]`, R = `['ai','Кечки овқатга карам ва кўкатлар қўшиб оддийгина салат ёки енгил шўрва тайёрласангиз бўлади.','go','garden',0,'Уйда нима бор?','uz']`;
+await snap('chat1', `base();S.aiChat=1;S.chat=[${Q}];go('assistant',false);T.cBusy=1;draw();${top('.msg')}`);
+await snap('chat2', `base();S.aiChat=1;S.chat=[${Q},${R}];T.cBusy=0;go('assistant',false);${top('.msg')}`);
+await snap('bp', `base();go('bp',false)`);
+await snap('glucose', `base();go('glucose',false)`);
+await snap('health', `base();go('health',false)`);
+await snap('hr', `base();S.ble={id:'AA:BB:CC:DD:EE:01',n:'Smart soat'};go('ble',false);BL.mode='';BL.step='off';blAuto();for(let i=0;i<60&&BL.step!=='wait';i++)await new Promise(r=>setTimeout(r,50));for(const v of[71,74,72])onBle(BL.n,'hr',String(v),'',false)`);
+await snap('rem', `base();S.rem[3][2]=1;go('reminders',false)`);
+await snap('water', `base();go('water',false)`);
+await snap('gym', `base();go('gym',false)`);
+console.log(await b.run('return __err')); await b.close();
