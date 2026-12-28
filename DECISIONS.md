@@ -125,3 +125,25 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Puls uchun svetofor bahosi YO'Q: tekshirilган tibbiy chegара yo'q, o'ylab topilmaydi (PROMPT qoidаси). Faqat qayd + grafik + shifokorga yo'naltirish. `mstat` da hr → gray (himoя uchun), lekin hech qayerда lamp ko'rsatilmaydi; umumiy `history` dan chiqarilган.
 - 2-bosqich (keyin): Health Connect avtomat o'qish. Og'ir — loyihага Kotlin + AndroidX + coroutines kiradi, Gradlesiz AAR ulash murakkab, APK 197 KB dan bir necha MB ga o'sadi, yig'ilishi oldindan kafolatsiz. Faqat Health Connect'ни qo'llайдиган bandlarda. Alohida qaror talab qiladi.
 - YECHILDI (2026-12-28): `connect-client` bog'liqliklari tekshirildi — guava (~3MB), protobuf, kotlinx-coroutines, androidx.core + androidx.activity (resurs olib keladi → qo'lda aapt2 merge + R-klass). Bu bog'liqlik grafigi va resurs merge aynan Gradle+AGP ishi; Gradlesiz sof-Java pipeline amalda bajarolmaydi, tree-shaking yo'qligidan APK ~6–10 MB bo'lardi. QAROR: HC hozirgi vaqtinchalik WebView APK'ga qo'shilmaydi — rejadagi Flutter ilovasida `health` paketi orqali qilinadi (o'sha yerda standart va oson, aks holda baribir qayta yoziladi). Interim — 1.7 dagi qo'lda puls. (Google Maven ochiq; Gradle/kotlinc o'rnatilmagan.)
+
+## Flutter va soat (2026-12-28)
+- TUZATISH: foydalanuvchi soati Amazfit emas, **Laxasfit**. Laxasfit ilovasi Health Connect'ga yozishiga dalil topilmadi (Play sahifasida aytilmagan, bitta sharhda boshqa ilovaga ulanmasligi yozilgan). Demak HC bu soat uchun ishlamasligi mumkin; zaxira yo'l: qo'lda kiritish yoki Bluetooth (standart Heart Rate xizmati 0x180D bo'lsa).
+- HC model tanlamaydi: ilovasi HC'ga yozadigan har qanday soat mos. Ilova ichida aynan shunday yozilgan, modellar ro'yxati va'da qilinmaydi.
+- Paket id `.next` qo'shimchasi bilan: paritetgacha eski ilova yonida turadi. Keyin olib tashlanadi va `android/keys` kaliti ulanadi.
+- Soatdan minglab nuqta emas, kunlik xulosa (oxirgi, min, max, o'rtacha) saqlanadi. Pulsga svetofor yo'q.
+- Hisobotda glyukoza yonida o'lchov vaqti (och qoringa / ovqatdan keyin) yoziladi: baho shunga bog'liq. Vebda bu yo'q edi.
+- Vazn ekranidagi «Изоҳ» maydoni ko'chirilmadi: vebda u saqlanmasdi.
+- Bluetooth: `universal_ble` (BSD-3). `flutter_blue_plus` olinmadi: litsenziyasi pub.dev'da aniqlanmagan. Avval faqat tekshiruv ekrani; doimiy o'qish soat signalni berishi tasdiqlangach qo'shiladi. Brendning yopiq protokoli teskari muhandislik qilinmaydi.
+- Bluetooth pulsi faqat ilova ochiq turganda o'qiladi. Fon xizmati qo'shilmadi: doimiy bildirishnoma, batareya va Xiaomi cheklovlari bor, alohida qaror kerak.
+- Soat faqat aniq manzili bilan ulanadi, nomi bilan emas: yaqindagi bir xil modeldagi begona soat pulsi yozilib qolmasin.
+- Bluetooth pulsi alohida belgi (`ble`) bilan saqlanadi: Health Connect qayta o'qilganda yoki uzilganda o'chmaydi, chunki nusxasi boshqa joyda yo'q. Uzishda «yozuvlar qolsin» yoki «o'chirish» so'raladi.
+- Bluetooth pulsi WebView APK'ga ham qo'shildi (1.8). Health Connect'dan farqi: Android'ning o'z `BluetoothGatt` API'si yetarli, kutubxona va Gradle kerak emas. Flutter to'liq paritetga yetguncha asosiy APK shu.
+- Telefondagi Google hisobi yoki Gemini obunasini avtomat ulash qilinmadi: Google hujjatlarida bunday usul topilmadi, OAuth esa ilovaning Cloud loyihasini talab qiladi. Rasmiy yo'l foydalanuvchining o'z API kaliti; kalitsiz umumiy server ishlaydi.
+- Google shartlari Gemini API bilan tibbiy maslahat berishni taqiqlaydi va 18+ talab qiladi. Shuning uchun suhbat tashxis, me'yor va doza bermaydi, 18 yoshgacha o'chiq.
+- Suhbatda birinchi `gemini-3.5-flash-lite`: sinovda taxminan 2-5 soniya, `gemini-3.6-flash` esa ko'pincha 15 soniyada ham javob bermadi. Har model uchun 12 soniya kutiladi.
+- Google orqali kirish majburiy emas: ilova internetsiz ham ishlashi va kundalik telefonda qolishi kerak. Server hisobni saqlamaydi, faqat imzolangan kalit beradi.
+- Google hisobi bilan kirish Gemini kvotasini o'sha hisobga o'tkazmaydi: so'rov serverdagi kalit orqali ketadi. Odamning o'z kvotasi faqat o'z API kaliti bilan ishlaydi.
+- Kunlik chek server nusxasi xotirasida, ya'ni taxminiy. Aniq hisob uchun baza kerak bo'ladi.
+- Sotuv botida mijozning ismi, telefoni va manzili saqlanmaydi: faqat sotuvchining Telegram chatiga boradi. Blob'da mahsulot, buyurtma raqami, summa, holat va xabar kutayotganlarning Telegram raqamli ID'si turadi.
+- Buyurtma suhbat bilan emas, bitta forma (mini-ilova) bilan olinadi: server har qadamda holat saqlamaydi, Blob'ning bepul chegarasi (oyiga 2000 yozish) tejaladi.
+- Botda onlayn to'lov yo'q: to'lov va yetkazish telefonda kelishiladi. Click yoki Payme savdo rasmiylashtirilgandan keyin.

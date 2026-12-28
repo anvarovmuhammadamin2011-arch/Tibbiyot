@@ -5,7 +5,7 @@ const P = {
   back:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', check:'M4 12.500 9.500 18 20 6.500', plus:'M12 5v14M5 12h14', drop:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3z',
   glu:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3zM12 11.500v5.500M9.200 14.200h5.600', leaf:'M5 19C4 10 9 4 20 4c.500 11-5 16-13 14M5 21c1-5 4-8.500 9-11', shoe:'M3 18V9.500l3 1.500 3-5 3 6c2 3 9 2.500 9 6zM3 18v1.500h18V18',
   moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z', mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500', bell:'M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15zM10 21h4',
-  shield:'M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5', alert:'M12 3.500 22 20.500H2zM12 10v5M12 17.800v.2', doc:'M6 2.500h8l4.500 4.500v14.500H6zM14 2.500V7h4.500M9 12.500h6M9 16.500h6',
+  snd:'M4 9.500v5h3.500l5 4.500V5l-5 4.500zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',shield:'M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5', alert:'M12 3.500 22 20.500H2zM12 10v5M12 17.800v.2', doc:'M6 2.500h8l4.500 4.500v14.500H6zM14 2.500V7h4.500M9 12.500h6M9 16.500h6',
   clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2', cal:'M4 5.500h16v15H4zM4 10h16M8 3v4M16 3v4', book:'M12 6C9 4 6 4 3 4.500v14c3-.500 6-.500 9 1.500 3-2 6-2 9-1.500v-14C18 4 15 4 12 6zM12 6v14',
   cam:'M3 7.500h4L8.500 5h7L17 7.500h4v12H3zM12 17a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400z', search:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21',
   hand:'M8 13V5.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-6a1.500 1.500 0 0 1 3 0V11M14 6.500a1.500 1.500 0 0 1 3 0V14c0 4-2 7-6 7-3.500 0-4.500-2-7-6.500 0-1.500 2-2 3-.500l1 1.500', watch:'M7 7.500h10v9H7zM9 7.500 9.500 3h5l.500 4.500M9 16.500l.500 4.500h5l.500-4.500M12 10v2.500h1.500',
@@ -127,7 +127,7 @@ const days=()=>Array.from({length:7},(_,i)=>{const d=dshift(TODAY,i-6),now=i===6
 const MONF=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const todayL=()=>`Бугун, ${+TODAY.slice(8)} ${MONF[+TODAY.slice(5,7)-1]}`;
 /* реал вақтда янгиланадиган қийматлар: draw() кутмасдан paint() ёзади */
-const LIVE={steps:()=>num(S.steps),kcal:()=>'~'+num(burn(S.steps,exSec(TODAY),S.walk)),km:()=>'~'+kmOf(S.steps),eat:()=>'~'+num(eaten()),min:()=>String(Math.floor(S.walk.sec/60)),cad:()=>PD.on&&PD.cad?String(Math.round(PD.cad)):'—'};
+const LIVE={steps:()=>num(S.steps),kcal:()=>'~'+num(burn(S.steps,exSec(TODAY),S.walk)),km:()=>'~'+kmOf(S.steps),eat:()=>'~'+num(eaten()),min:()=>String(Math.floor(S.walk.sec/60)),cad:()=>PD.on&&PD.cad?String(Math.round(PD.cad)):'—',bpm:()=>BL.bpm?String(BL.bpm):'—'};
 const lv=(k,c='')=>`<b class="notr ${c}" data-live="${k}">${LIVE[k]()}</b>`;
 const src=()=>S.walk.s?'Қадам • телефон сенсори':S.man?'Қадам • қўлда киритилган':S.demo?'Қадамлар • намуна':'Ҳали қадам саналмаган';
 const stars=p=>{const n=p?Math.max(1,Math.round(p/20)):0;return`<span class="stars" role="img" aria-label="${n} / 5">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`};
@@ -151,7 +151,7 @@ function chart(ser,lo,hi,days,W=322,H=150,dec=1){
   for(const s of ser){g+=`<polyline points="${s.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.200"/>`+s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.600" fill="${s.c}" stroke="#fff"><title>${dshort(p[0])}: ${p[1]}</title></circle>`).join('')}
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График" style="font:11px Inter,'Segoe UI',sans-serif;fill:#587065;overflow:visible">${g}</svg>`;
 }
-const daily=(t,n,k='v')=>{const o={};within(t,n).forEach(m=>o[m.d]=m[k]);return Object.entries(o)};
+const daily=(t,n,k='v')=>{const o={};within(t,n).forEach(m=>o[m.d]=m.bl?Math.round(m.bl.s/m.bl.n):m[k]);return Object.entries(o)};
 function gChart(n,W,H){const p=daily('glucose',n);if(!p.length)return'<p class="sub" style="margin:0">Ҳали ўлчов йўқ</p>';const v=p.map(x=>x[1]);let a=Math.floor(Math.min(...v)),b=Math.ceil(Math.max(...v));if(a===b)b++;return chart([{c:'#176B4B',p}],a,b,n,W,H)}
 const MAN=(c,k,s=180)=>`<svg class="man ${c}" width="${s}" height="${s*1.06}" viewBox="0 0 170 180" aria-hidden="true"><path d="M30 172H140" stroke="${k.g}" stroke-width="2"/><g stroke="${k.b}" stroke-width="11" stroke-linecap="round" fill="none"><path class="a1" d="M70 72 30 90"/><path class="a2" d="M100 72l40 18"/><path class="g1" d="M78 118 58 168"/><path class="g2" d="M92 118l20 50"/></g><rect x="68" y="58" width="34" height="66" rx="15" fill="${k.t}"/><circle class="hd" cx="85" cy="32" r="21" fill="${k.h}"/></svg>`;
 const M1={g:'#8fc3a7',b:'#176B4B',t:'#176B4B',h:'#5F9F68'},M2={g:'#2A7655',b:'#DDF0B0',t:'#A3D08F',h:'#DDF0B0'};

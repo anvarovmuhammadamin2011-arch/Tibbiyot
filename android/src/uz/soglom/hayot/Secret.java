@@ -18,19 +18,20 @@ final class Secret {
     g.init(new KeyGenParameterSpec.Builder("ai", KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
     return g.generateKey();
   }
-  static boolean set(Context c, String v) {
-    if (v.isEmpty()) { prefs(c).edit().clear().apply(); return true; }
+  /** slot: "" — AI калити, "g" — Google кириши */
+  static boolean set(Context c, String slot, String v) {
+    if (v.isEmpty()) { prefs(c).edit().remove(slot + "iv").remove(slot + "v").apply(); return true; }
     try {
       Cipher x = Cipher.getInstance("AES/GCM/NoPadding"); x.init(Cipher.ENCRYPT_MODE, key());
-      prefs(c).edit().putString("iv", Base64.encodeToString(x.getIV(), Base64.NO_WRAP)).putString("v", Base64.encodeToString(x.doFinal(v.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP)).apply();
+      prefs(c).edit().putString(slot + "iv", Base64.encodeToString(x.getIV(), Base64.NO_WRAP)).putString(slot + "v", Base64.encodeToString(x.doFinal(v.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP)).apply();
       return true;
     } catch (Exception e) { return false; }
   }
   static boolean has(Context c) { return prefs(c).contains("v"); }
-  static String get(Context c) {
+  static String get(Context c, String slot) {
     try {
-      Cipher x = Cipher.getInstance("AES/GCM/NoPadding"); x.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(prefs(c).getString("iv", ""), 0)));
-      return new String(x.doFinal(Base64.decode(prefs(c).getString("v", ""), 0)), StandardCharsets.UTF_8);
+      Cipher x = Cipher.getInstance("AES/GCM/NoPadding"); x.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(prefs(c).getString(slot + "iv", ""), 0)));
+      return new String(x.doFinal(Base64.decode(prefs(c).getString(slot + "v", ""), 0)), StandardCharsets.UTF_8);
     } catch (Exception e) { return null; }
   }
 }

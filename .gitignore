@@ -16,3 +16,6 @@ backend/.pgdata/
 android/build/
 android/keys/
 *.apk
+
+# ElevenLabs namunalari
+reklama/ovozlar/

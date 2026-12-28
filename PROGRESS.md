@@ -111,3 +111,39 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Tibbiy chegara: puls uchun **svetofor bahosi berilmaydi** (tekshirilган chegара yo'q, o'ylab topilmaydi). Faqat qayd + grafik + «shifokor bilan muhokama qiling» izohi. Puls umumiy `history` ro'yxatидан chiqarilган (baho tizimiga tegmaydi), hisobotда ham yo'q.
 - Tekshirildi (lokal): build OK, logic() 78, crawl() 3 tilда toza; puls kiritish→saqlash→grafik, uch til (Юрак уриши/Yurak urishi/Пульс), ovozli yo'naltirish, tarixdan chiqarilganи — hammasi ishlaydi.
 - Hali qilinmagan: 2-bosqich — Health Connect orqали avtomat o'qish (Kotlin/AndroidX kerak, APK kattalashadi — alohida ko'rib chiqiladi). APK hali 1.7 qilib yig'ilmagan (kerak bo'lса oson).
+
+## 2026-12-28: Flutter ilova (`app/`), 1-bosqich
+- Tayyor: tanishuv, «Саломатлик» tabining hamma ekrani, profil, poliklinika va 103, hujjatlar, PDF va matnli hisobot, uch til. Qolgan bo'limlar «кўчириляпти» ekrani.
+- Yangi: Health Connect'dan puls, qadam, uyqu o'qish (`lib/hc.dart`, `lib/watch.dart`). Faqat o'qiydi, kunlik xulosa saqlanadi, 90 kundan eskisi o'chadi.
+- Testlar: tibbiy qoidalar `shared/test_vectors` bilan, lotin va ruscha tarjima veb bilan harfma-harf, har ekran 3 tilda, 320 px va 1.6 karra shriftda.
+- Tekshirilmagan: haqiqiy telefonda ishga tushirish va haqiqiy Health Connect (testlarda soxta manba). Reliz imzosi hali ulanmagan.
+- Qo'shildi (0.2): «Bluetooth текшируви» ekrani (`lib/ble.dart`): soat standart Heart Rate xizmatini (0x180D) berish-bermasligini tekshiradi, jonli pulsni ko'rsatadi. Faqat tekshiruv, qiymat saqlanmaydi. Soxta manba bilan testlangan, haqiqiy soatda TEKSHIRILMAGAN.
+- Foydalanuvchi xabari (2026-12-28): o'z soatida tekshiruv ekranida puls raqami chiqdi, demak soat 0x180D ni beradi.
+- Qo'shildi (0.3): soatni eslab qolish va Bluetooth'dan avtomat puls (`lib/link.dart`): ilova ochilganda ulanadi, 30 soniyada bir saqlaydi, uzilsa qayta ulanadi, ilova yopilganda to'xtaydi. Avtomat ulanish va saqlash haqiqiy soatda TEKSHIRILMAGAN.
+
+## 2026-12-28: APK 1.8, hamma bo'lim va soat pulsi bitta ilovada
+- Sabab: egasi hamma qismi (kaloriya ham) ishlaydigan eng yangi APK so'radi. Flutter ilovada ovqat bo'limi hali yo'q, shuning uchun Bluetooth pulsi to'liq ilovaga qo'shildi: `Heart.java`, `HrPacket.java`, `maket/src/ble.js`, `ble` ekrani.
+- Tekshirildi: jonli `/api/ai` haqiqiy Gemini javobini qaytardi (matn va rasm bilan); `bleTest()` 33, `logic()`, `states()`, `crawl()` uch tilda; JVM testlar; imzo o'zgarmagan.
+- Egasi telefonda sinadi (2026-12-28): taom surati bilan kaloriya chiqdi, soat ulandi. Tekshirilmagan: uzoq vaqt ulanib turish, boshqa soat modellari, bildirishnoma, qadam va ovoz 1.8 da.
+- `maket/build.mjs` endi JS sintaksisini tekshiradi: xato bo'lsa APK yig'ilmaydi.
+
+## 2026-12-28: APK 1.9, ovozli yordamchi haqiqiy Gemini bilan
+- `maket/src/chat.js`: bir marta rozilik so'raladi, keyin erkin savollarga Gemini javob beradi. Ovozli savol javobi ovozda o'qiladi.
+- Telefonda qoladi va yuborilmaydi: xavfli belgi, dori, tashxis savollari va raqamli o'lchovlar. Ilova ism, o'lchov va hujjatni so'rovga qo'shmaydi.
+- «Ўз Gemini’мни улаш»: har kim o'z bepul kalitini nusxadan bir tugma bilan ulaydi; kalit JavaScript'ga berilmaydi.
+- Tekshirildi: `chatTest()`, haqiqiy Gemini `node android/test/chat-live.mjs` (server orqali). Tekshirilmagan: telefonda mikrofon, ovoz chiqarib o'qish va haqiqiy shaxsiy kalit.
+
+## 2026-12-28: APK 2.0, Google orqali kirish
+- `api/google.js`, `GAuth.java`, `maket/src/google.js`: kirish telefon brauzerida, ilova va veb uchun bitta server yo'li. Kirgan odamga AI'da alohida kunlik chek (100).
+- Server sozlanmaguncha tugma ko'rinmaydi, qolgan hammasi avvalgidek ishlaydi.
+- Yoqish uchun: Google Cloud'da Web client (redirect `https://tibbiyot-eta.vercel.app/api/google`), Vercel'da `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET`, keyin push.
+- Tekshirildi: `test_api/google.test.js`, soxta Google bilan veb aylanish, `chatTest()`. Tekshirilmagan: haqiqiy Google hisobi va telefonda brauzerdan ilovaga qaytish.
+
+## 2026-12-28: Telegram sotuv boti
+- `api/bot.js` (vebxuk), `maket/src/buyurtma.*` (buyurtma formasi, mini-ilova), `bot/ulash.mjs` (sotuvchi ID'sini topadi). Mijoz: mahsulotlar, buyurtma, ilova fayli, savol, «sotuv boshlansa xabar bering». Sotuvchi: rasm yuborib mahsulot qo'shish, buyurtma holati, javob yozish, `/shart`, `/hisobot`, `/xabar`.
+- Yoqish: `node bot/ulash.mjs`, Vercel'da `TELEGRAM_BOT_TOKEN` va `TELEGRAM_ADMIN_ID`, Vercel Blob ombori, push, keyin `https://tibbiyot-eta.vercel.app/api/bot?setup`.
+- Tekshirildi: `test_api/bot.test.js` (soxta Telegram), forma brauzerda (`admin-test`). Tekshirilmagan: haqiqiy bot, Telegram ichida ochilgan forma va raqam olish tugmasi.
+- 2026-12-28 da saytdagi `/api/content` 503 qaytardi: Blob hali ulanmagan ko'rinadi. Admin panel ham shuni kutadi.
+
+## 2026-12-28: reklama video
+- `reklama/`: `shots.mjs` (ekranlar), `ovoz.py` yoki `eleven.py` (diktor), `music.py`, `render.mjs`. Hozirgi ovoz sun'iy (edge-tts), ElevenLabs ovozi egasining kalitini kutmoqda.

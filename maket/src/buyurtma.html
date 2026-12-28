@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz-Latn"><head><meta charset="utf-8"><title>Buyurtma</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--bg:var(--tg-theme-secondary-bg-color,#F5F7F2);--card:var(--tg-theme-bg-color,#fff);--ink:var(--tg-theme-text-color,#17362D);--mut:var(--tg-theme-hint-color,#587065);--p:#176B4B;--on:#fff;--line:rgba(120,145,133,.4);--red:#B3303B;--sel:rgba(40,150,105,.16)}
+:root.dark{--p:#5CC797;--on:#08291D;--red:#FF8A92}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,'Segoe UI',Roboto,sans-serif;padding:16px 16px 110px;max-width:560px;margin:auto}
+h1{font-size:22px;margin-bottom:12px}h2{font-size:16px;margin:22px 0 8px}[hidden]{display:none!important}
+.it{display:flex;gap:12px;align-items:center;width:100%;padding:10px;margin-bottom:10px;border:2px solid transparent;border-radius:16px;background:var(--card);cursor:pointer}
+.it img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}.it b{display:block}.it span{display:block}.it small{color:var(--mut);font-size:14px;white-space:pre-line}.pr{font-weight:700;color:var(--p)}
+input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--p)}label:has(input:checked){border-color:var(--p);background:var(--sel)}label:has(input:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer}
+.qt{display:flex;align-items:center;gap:14px}.qt output{min-width:28px;text-align:center;font-size:20px;font-weight:700}.qt button{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.f{margin-top:14px}.f label{display:block;font-weight:600;margin-bottom:6px}.f input,.f textarea{width:100%;min-height:50px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px}.f textarea{min-height:80px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--p)}.bad{border-color:var(--red)!important}.er{color:var(--red);font-size:15px;margin-top:6px}
+.ln{min-height:44px;padding:0;border:0;background:none;color:var(--p);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}.nt{color:var(--mut);font-size:14px;margin-top:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}.bar div{max-width:528px;margin:auto}
+.go{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--p);color:var(--on);font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}.go:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.ms{text-align:center;padding:60px 12px}.ms h1{font-size:24px}.ms p{color:var(--mut);margin-bottom:24px}
+</style><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<main id="msg" class="ms" role="status"><p>Yuklanmoqda…</p></main>
+<form id="form" hidden novalidate>
+<h1>Buyurtma</h1><div id="items" role="radiogroup" aria-label="Mahsulot"></div>
+<div id="colors" hidden><h2 id="ct">Rangi</h2><div class="ch" role="radiogroup" aria-labelledby="ct"></div><p class="er" id="e-c" role="alert"></p></div>
+<h2>Soni</h2><div class="qt"><button type="button" id="less" aria-label="Kamaytirish">−</button><output id="q" aria-live="polite">1</output><button type="button" id="more" aria-label="Ko‘paytirish">+</button></div>
+<div class="f"><label for="name">Ismingiz</label><input id="name" autocomplete="name" maxlength="60"><p class="er" id="e-name" role="alert"></p></div>
+<div class="f"><label for="tel">Telefon raqamingiz</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="90 123 45 67"><button type="button" class="ln" id="mine" hidden>Telegram’dagi raqamimni qo‘yish</button><p class="er" id="e-tel" role="alert"></p></div>
+<div class="f"><label for="city">Shahar va manzil</label><input id="city" autocomplete="street-address" maxlength="150" placeholder="Masalan: Andijon, Baliqchi tumani"><p class="er" id="e-city" role="alert"></p></div>
+<div class="f"><label for="note">Izoh (ixtiyoriy)</label><textarea id="note" maxlength="300"></textarea></div>
+<p class="nt">Ism, telefon va manzilingiz faqat shu buyurtma uchun sotuvchiga yuboriladi. Hozir pul to‘lanmaydi, to‘lovni sotuvchi bilan telefonda kelishasiz.</p><p class="nt">Qurilma tibbiy asbob emas.</p>
+<p class="er" id="e-" role="alert"></p><div class="bar"><div><button class="go" id="go"></button></div></div>
+</form><script src="/buyurtma.js"></script></body></html>
