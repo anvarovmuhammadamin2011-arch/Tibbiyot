@@ -1,0 +1,114 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "note": "Клиник ревьюер тасдиғигача draft. Манба: PROMPT.md 5-бўлим, ТЗ v2.0 3-бўлим.",
+  "evaluation": "Bands tartib bilan tekshiriladi, birinchi mos kelgani olinadi. any ichidagi shartlardan bittasi bajarilsa band mos keladi; any yo'q band - standart holat.",
+  "metrics": {
+    "glucose": {
+      "unit": "ммоль/л",
+      "decimals": 1,
+      "input": { "primary": { "min": "1.0", "max": "35.0" } },
+      "contexts": {
+        "fasting": [
+          { "any": [{ "field": "primary", "op": "lt", "value": "3.0" }], "status": "red", "urgent": true, "message": "glucose_low" },
+          { "any": [{ "field": "primary", "op": "lt", "value": "4.0" }], "status": "yellow", "message": "glucose_low" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "7.0" }], "status": "red", "message": "glucose_fasting_red" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "6.0" }], "status": "yellow", "message": "glucose_fasting_yellow" },
+          { "status": "green", "message": "glucose_green" }
+        ],
+        "after_meal": [
+          { "any": [{ "field": "primary", "op": "lt", "value": "3.0" }], "status": "red", "urgent": true, "message": "glucose_low" },
+          { "any": [{ "field": "primary", "op": "lt", "value": "4.0" }], "status": "yellow", "message": "glucose_low" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "11.1" }], "status": "red", "message": "glucose_after_meal_red" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "7.8" }], "status": "yellow", "message": "glucose_after_meal_yellow" },
+          { "status": "green", "message": "glucose_green" }
+        ]
+      }
+    },
+    "bp": {
+      "unit": "мм сим. уст.",
+      "decimals": 0,
+      "input": { "primary": { "min": "50", "max": "300" }, "secondary": { "min": "30", "max": "200" } },
+      "contexts": {
+        "default": [
+          { "any": [{ "field": "primary", "op": "gte", "value": "180" }, { "field": "secondary", "op": "gte", "value": "120" }], "status": "red", "urgent": true, "message": "bp_urgent" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "140" }, { "field": "secondary", "op": "gte", "value": "90" }], "status": "red", "message": "bp_red" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "130" }, { "field": "secondary", "op": "gte", "value": "85" }], "status": "yellow", "message": "bp_yellow" },
+          { "any": [{ "field": "primary", "op": "lt", "value": "90" }, { "field": "secondary", "op": "lt", "value": "60" }], "status": "yellow", "message": "bp_low" },
+          { "status": "green", "message": "bp_green" }
+        ]
+      }
+    },
+    "bmi": {
+      "unit": "кг/м²",
+      "decimals": null,
+      "suppressed_in_pregnancy": true,
+      "contexts": {
+        "default": [
+          { "any": [{ "field": "primary", "op": "gte", "value": "30" }], "status": "red", "message": "bmi_red" },
+          { "any": [{ "field": "primary", "op": "gte", "value": "25" }], "status": "yellow", "message": "bmi_yellow" },
+          { "any": [{ "field": "primary", "op": "lt", "value": "18.5" }], "status": "yellow", "message": "bmi_low" },
+          { "status": "green", "message": "bmi_green" }
+        ]
+      }
+    },
+    "waist": {
+      "unit": "см",
+      "decimals": 1,
+      "suppressed_in_pregnancy": true,
+      "input": { "primary": { "min": "40", "max": "200" } },
+      "contexts": {
+        "male": [
+          { "any": [{ "field": "primary", "op": "gt", "value": "102" }], "status": "red", "message": "waist_high" },
+          { "any": [{ "field": "primary", "op": "gt", "value": "94" }], "status": "yellow", "message": "waist_high" },
+          { "status": "green", "message": "waist_green" }
+        ],
+        "female": [
+          { "any": [{ "field": "primary", "op": "gt", "value": "88" }], "status": "red", "message": "waist_high" },
+          { "any": [{ "field": "primary", "op": "gt", "value": "80" }], "status": "yellow", "message": "waist_high" },
+          { "status": "green", "message": "waist_green" }
+        ]
+      }
+    }
+  },
+  "profile_input": {
+    "height_cm": { "min": "120", "max": "220" },
+    "weight_kg": { "min": "30", "max": "250" },
+    "waist_cm": { "min": "40", "max": "200" },
+    "min_age": 30
+  },
+  "survey": {
+    "symptoms": ["dry_mouth", "sleepy_after_meal", "fatigue", "thirst", "headache"],
+    "symptom_points": 1,
+    "age": { "from": 45, "points": 1 },
+    "bmi": [{ "from": "30", "points": 2 }, { "from": "25", "points": 1 }],
+    "family_diabetes_points": 2,
+    "family_hypertension_points": 1,
+    "unknown_limit": 3,
+    "red_from": 6,
+    "yellow_from": 3
+  },
+  "messages": {
+    "glucose_green": "Қанд меъёрда",
+    "glucose_low": "Қанд паст. Зудлик билан шифокорга ёки 103 га мурожаат қилинг",
+    "glucose_fasting_yellow": "Предиабет хавфи! Ширинлик ва оқ нонни тўхтатинг, 40 дақиқа юринг",
+    "glucose_fasting_red": "Диққат! Қанд юқори. Оилавий поликлиника шифокорига кўрининг",
+    "glucose_after_meal_yellow": "Кечки овқатни енгил сабзавотли салат билан алмаштиринг",
+    "glucose_after_meal_red": "Шифокор кўриги зарур!",
+    "bp_green": "Босим меъёрда",
+    "bp_low": "Босим меъёрдан паст, шифокорга кўрининг",
+    "bp_yellow": "Туз истеъмолини камайтиринг ва дам олинг",
+    "bp_red": "Босим меъёрдан юқори, шифокорга кўрининг",
+    "bp_urgent": "Кўкрак оғриғи, нафас қисиши, ҳолсизлик ёки нутқ бузилиши бўлса, дарҳол 103 га қўнғироқ қилинг",
+    "bmi_low": "Вазн меъёрдан кам, шифокор билан маслаҳатлашинг",
+    "bmi_green": "Вазнингиз меъёрда!",
+    "bmi_yellow": "Эҳтиёт чораси: ширинлик ва оқ нонни камайтиринг, 30 дақиқа пиёда юринг",
+    "bmi_red": "Хавф юқори: оилавий шифокор билан маслаҳатлашинг",
+    "waist_green": "Бел айланаси меъёрда",
+    "waist_high": "Бел айланаси меъёрдан юқори, шифокорга кўрининг",
+    "pregnancy": "Шифокорингиз тавсиясига амал қилинг",
+    "insufficient_data": "Маълумот етарли эмас",
+    "survey_next_step": "Поликлиникада текширтиринг",
+    "survey_green": "Ҳафталик кузатувни давом эттиринг"
+  }
+}
