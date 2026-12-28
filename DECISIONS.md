@@ -116,3 +116,11 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Matn qanday yig'iladi: har bo'lak alohida tarjima qilinadi (`ru()` butun satrни izlagani uchun), keyin `say()` tilni tanlaydi. Taom nomlari AI'dан to'g'ri tilда keladi (rusча so'rovда — ruscha nom). Yangi tarjima: 2 ta (`Овозли тушунтириш`, `Таомингизда тахминан # ккал`); «AI ишончи …» allaqachon bor edi.
 - Tibbiy chegara: ovozли matn faqat kaloriya bahosi (taxminiy, ekrandagidek) — doza yoki tashxis o'ylab topilmaydi. Hom. holatда kaloriya o'qilmaydi.
 - Cheklov (halol): ovoz qurilmada o'zbek/turk/rus TTS ovozi bo'lsagina chiqadi; yo'q bo'lsa xabar beriladi. Bu APK va web uchun bir xil (`index.html`ga kiradi).
+
+## Smartwatch / soat qarori (2026-12-28)
+- Savol: foydalanuvchining smartwatch'iga (Amazfit/Mi Band turi) ilovani o'rnatish. Javob: **mumkin emas** — bu bandlar Android emas (yopiq proshivka), umuman uchinchi tomon APK qabul qilmaydi. Wear OS soatлари APK oladi, lekin ozchilik va telefon UI sig'maydi. Apple Watch — Android APK yurmaydi.
+- To'g'ri model: soat ilovani yuritmaydi, **datchik** bo'lib ma'lumotни telefonга beradi. Android'да standart ko'prik — Health Connect (soat ilovasi → Health Connect → bizning ilova o'qiydi). Mediik ham shu modelда.
+- Foydalanuvchi tanlovi: «avval yengil (qo'lda), keyin Health Connect».
+- 1-bosqich (bajarildi): qo'lda yurak urishi (puls) o'lchovi — `hr`/`hrentry`. Har qanday soat bilan ishlaydi (foydalanuvchi raqamni o'zi kiritadi), APK deyarli o'smaydi, offline, sof Java.
+- Puls uchun svetofor bahosi YO'Q: tekshirilган tibbiy chegара yo'q, o'ylab topilmaydi (PROMPT qoidаси). Faqat qayd + grafik + shifokorga yo'naltirish. `mstat` da hr → gray (himoя uchun), lekin hech qayerда lamp ko'rsatilmaydi; umumiy `history` dan chiqarilган.
+- 2-bosqich (keyin): Health Connect avtomat o'qish. Og'ir — loyihага Kotlin + AndroidX + coroutines kiradi, Gradlesiz AAR ulash murakkab, APK 197 KB dan bir necha MB ga o'sadi, yig'ilishi oldindan kafolatsiz. Faqat Health Connect'ни qo'llайдиган bandlarda. Alohida qaror talab qiladi.

@@ -103,3 +103,11 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Hom. holatда kaloriya o'qilmaydi (ekrandagidek), faqat taomlar sanaladi.
 - Tekshirildi (lokal, APP-mock): build OK, logic() 78, crawl() 3 tilда toza; `scanresult` tugmasi 3 tilда to'g'ri («Овозли тушунтириш / Ovozli tushuntirish / Голосовое объяснение»); `readScan()` xatosiz; ovozли jumla 3 tilда to'g'ri yig'iladi.
 - Tekshirilmagan (FAQAT telefon/brauzer): ovoz haqiqatda chiqishi — qurilmada o'zbek/turk/rus TTS ovozi o'rnatilган bo'lsagina ishlaydi (yo'q bo'lsa «овоз ўрнатилмаган» xabari chiqadi). Ko'p Android telefonда rus/ingliz TTS bor, o'zbekcha kam — o'zbekча matnни rus ovozi talaffuz qiladi (tushunarli, lekin ideal emas).
+- Chiqarildi: APK 1.6 (versionCode 7) yig'ildi, imzo o'zgarmagan, GitHub Release `v1.6` ga APK yuklandi.
+
+## 2026-12-28: Soat bilan ishlash — qo'lda yurak urishi (puls)
+- Sabab: foydalanuvchi smartwatch'ini (Amazfit/Mi Band turi) ilovaga ulamoqchi edi. Bunday bandlar Android emas — ilova o'rnatib bo'lmaydi. Kelishilган yo'l: «avval yengil (qo'lda), keyin Health Connect».
+- Qo'shildi: yangi `hr` o'lchov turi + `hrentry`/`hr` ekranlari. Foydalanuvchi istalган soat/pulsometr ko'rsatган yurak urishini qo'lda kiritadi; `hr` ekranida oxirgi qiymat + 7 kunlik grafik. Salomatlik xaritasiga va «ko'rsatkich qo'shish» ro'yxatiga puls qatori. Ovozli yordamchi «yurak urishim 72» ni `hrentry` ga yo'naltiradi (raqamни oldindan to'ldiradi).
+- Tibbiy chegara: puls uchun **svetofor bahosi berilmaydi** (tekshirilган chegара yo'q, o'ylab topilmaydi). Faqat qayd + grafik + «shifokor bilan muhokama qiling» izohi. Puls umumiy `history` ro'yxatидан chiqarilган (baho tizimiga tegmaydi), hisobotда ham yo'q.
+- Tekshirildi (lokal): build OK, logic() 78, crawl() 3 tilда toza; puls kiritish→saqlash→grafik, uch til (Юрак уриши/Yurak urishi/Пульс), ovozli yo'naltirish, tarixdan chiqarilganи — hammasi ishlaydi.
+- Hali qilinmagan: 2-bosqich — Health Connect orqали avtomat o'qish (Kotlin/AndroidX kerak, APK kattalashadi — alohida ko'rib chiqiladi). APK hali 1.7 qilib yig'ilmagan (kerak bo'lса oson).
