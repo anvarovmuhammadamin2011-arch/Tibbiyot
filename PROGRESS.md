@@ -97,3 +97,9 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Qo'shildi: standalone yoki telefon ekranida (<760px) `<body class="app">` — yon panel va soxta status bar yo'q, toza ilova ko'rinishi. Keng ekranда namoyish uchun telefon ramkаsi qoladi. APK'ga ta'sir yo'q (`!window.Native`), APK o'zi build'да `class="app"` oladi.
 - Tekshirildi (lokal): build OK, logic() 78, crawl() 3 tilда toza (tarjimasiz/xato yo'q), SW skripti ishga tushadi.
 - Tekshirilmagan (deploy'dan keyin): jonli saytда manifest/SW/app-mode, web AI haqiqiy Gemini javobi, telefonга o'rnatish.
+
+## 2026-12-28: 1.6 — AI taom natijasini ovozда tushuntirish
+- Qo'shildi: AI kamera/qo'lda taom natija ekranига (`scanresult`) «Овозли тушунтириш» tugmasi. Natijani tabiiy jumlага aylantirib ovozда o'qiydi: «Таомингизда тахминан N ккал. <taom>, <N> грамм. AI ишончи …». Mavjud `say()` dvigateli ishlatiladi (APK→Android TTS, web→`speechSynthesis`), til o'zi tanlanadi. Raqobatchi (Mediik) «AI ovozда tushuntiradi» deb sotayotgan narsа — bizда endi bor, qurilmasiz/bepul.
+- Hom. holatда kaloriya o'qilmaydi (ekrandagidek), faqat taomlar sanaladi.
+- Tekshirildi (lokal, APP-mock): build OK, logic() 78, crawl() 3 tilда toza; `scanresult` tugmasi 3 tilда to'g'ri («Овозли тушунтириш / Ovozli tushuntirish / Голосовое объяснение»); `readScan()` xatosiz; ovozли jumla 3 tilда to'g'ri yig'iladi.
+- Tekshirilmagan (FAQAT telefon/brauzer): ovoz haqiqatda chiqishi — qurilmada o'zbek/turk/rus TTS ovozi o'rnatilган bo'lsagina ishlaydi (yo'q bo'lsa «овоз ўрнатилмаган» xabari chiqadi). Ko'p Android telefonда rus/ingliz TTS bor, o'zbekcha kam — o'zbekча matnни rus ovozi talaffuz qiladi (tushunarli, lekin ideal emas).

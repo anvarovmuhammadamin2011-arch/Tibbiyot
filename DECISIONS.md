@@ -108,3 +108,11 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - App rejimi: standalone YOKI <760px ekranда `.app` klassi JS orqali. Desktop brauzerда maket ramkаsi qoladi (havolani ulashish/namoyish uchun qulay). APK o'zi build'да `class="app"` oladi, shuning uchun bu JS faqat web uchun (`!window.Native`).
 - SVG ikonка: PNG yasash vositasi yo'q (ImageMagick yo'q, faqat Windows `convert`). Android Chrome manifest SVG ikonkани qo'llaydi (Chrome 91+), auditoriya Android — shuning uchun `icon.svg` (`any` + `maskable`), PNG shart emas.
 - Service worker: tarmoq-avval, keshга tushirib boriladi; `/api/` va `/admin` hech qachon keshlanmaydi (doim yangi). Kesh nomi `soglom-v1` — qobiq o'zgarsa versiya oshiriladi.
+
+## Ovozli AI qarori (2026-12-28, 1.6)
+- Sabab: raqobatchi (mediik.uz, aqlli braslet + ilova) marketingida asosiy sotuv nuqtasi — «AI natijani o'zbekcha ovozда tushuntiradi, u bilan gaplashasiz». Foydalanuvchi so'rovi bilan shu g'oyani oldik, lekin qurilmasiz/bepul tarzda.
+- Qayerga: AI taom natijasi (`scanresult`) ekranига «Овозли тушунтириш» tugmasi. Ilovada ovoz allaqachon bor edi (`say()`, `listen()`, `readScreen()`, `readRec()`) — faqat AI natijasини ovozда o'qish yo'q edi. `readRec` naqshi aynan takrorlandi.
+- Nega AI (chat) emas, taom natijasi: haqiqiy AI (Gemini) natijasi — taom skaneri. Ovozли yordamchi (`assistant`/`ask1`) qoidага asoslangan, u allaqachon ovoz bilan ishlaydi. Shuning uchun eng katta bo'shliq — AI natijasini ovozда tushuntirish.
+- Matn qanday yig'iladi: har bo'lak alohida tarjima qilinadi (`ru()` butun satrни izlagani uchun), keyin `say()` tilni tanlaydi. Taom nomlari AI'dан to'g'ri tilда keladi (rusча so'rovда — ruscha nom). Yangi tarjima: 2 ta (`Овозли тушунтириш`, `Таомингизда тахминан # ккал`); «AI ишончи …» allaqachon bor edi.
+- Tibbiy chegara: ovozли matn faqat kaloriya bahosi (taxminiy, ekrandagidek) — doza yoki tashxis o'ylab topilmaydi. Hom. holatда kaloriya o'qilmaydi.
+- Cheklov (halol): ovoz qurilmada o'zbek/turk/rus TTS ovozi bo'lsagina chiqadi; yo'q bo'lsa xabar beriladi. Bu APK va web uchun bir xil (`index.html`ga kiradi).
