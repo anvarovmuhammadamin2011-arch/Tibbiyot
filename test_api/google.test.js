@@ -4,7 +4,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import * as g from '../api/google.js';
 import * as ai from '../api/ai.js';
 
-const H = 'https://tibbiyot-eta.vercel.app', ID = '123-sinov.apps.googleusercontent.com', EV = { GOOGLE_CLIENT_ID: ID, GOOGLE_CLIENT_SECRET: 'sinov-maxfiy-kalit-1' };
+const H = 'https://tibbiyot-eta.vercel.app', ID = '123-sinov.apps.googleusercontent.com', EV = { GOOGLE_CLIENT_ID: ID, GOOGLE_CLIENT_SECRET: 'sinov-maxfiy-kalit-1\n' };
 const logs = []; console.error = (...a) => logs.push(a.join(' ')); Object.assign(process.env, EV);
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), ver = () => { const v = randomBytes(32).toString('base64url'); return [v, createHash('sha256').update(v).digest('base64url')]; };
 const claims = o => ({ aud: ID, iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, sub: '1234567890', name: 'Дилором <b>', email: 'd@x.test', ...o });

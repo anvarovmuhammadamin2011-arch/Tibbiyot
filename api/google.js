@@ -4,7 +4,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, ran
 import { json, body } from './_lib.js';
 
 const PROD = 'https://tibbiyot-eta.vercel.app', APP = 'uz.soglom.hayot://google', LIFE = 180 * 86400e3;
-const id = () => process.env.GOOGLE_CLIENT_ID || '', secret = () => process.env.GOOGLE_CLIENT_SECRET || '';
+const id = () => (process.env.GOOGLE_CLIENT_ID || '').trim(), secret = () => (process.env.GOOGLE_CLIENT_SECRET || '').trim(); // нусхада ортиқча бўшлиқ қолса ҳам ишлайди
 export const ready = () => /^[\w-]+\.apps\.googleusercontent\.com$/.test(id()) && secret().length >= 16;
 const key = use => Buffer.from(hkdfSync('sha256', secret(), 'soglom-google', use, 32));
 const sha = s => createHash('sha256').update(s).digest('base64url');
