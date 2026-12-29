@@ -28,7 +28,8 @@ function parseChat(text){const r=aiJson(text);if(typeof r?.say!=='string')return
 const chatBody=()=>{const h=S.chat.filter(m=>m[6]).slice(-7);while(h.length&&h[0][0]!=='me')h.shift();
   return{systemInstruction:{parts:[{text:chatPrompt()}]},contents:h.map(m=>m[0]==='me'?{role:'user',parts:[{text:m[1]}]}:{role:'model',parts:[{text:JSON.stringify({say:m[1]})}]}),generationConfig:{responseMimeType:'application/json',temperature:.5,thinkingConfig:{thinkingLevel:'low'}}}};
 const chatPush=(...m)=>{S.chat.push(...m);if(S.chat.length>100)S.chat.splice(0,S.chat.length-100)};
-const chatEnd=()=>{if(cur!=='assistant')return save();draw();const b=$('#body');b.scrollTop=b.scrollHeight};
+/* қайта чизилганда ёзилаётган матн (T.cq) ва клавиатура йўқолмайди */
+const chatEnd=()=>{if(cur!=='assistant')return save();const f=document.activeElement?.id==='cq';draw();if(f)$('#cq').focus({preventScroll:true});const b=$('#body');b.scrollTop=b.scrollHeight};
 const chatSay=m=>say(m[1]);
 const NEEDKEY='Бугунги умумий чегара тугади. Ўз Gemini’нгизни уласангиз, давом этади.';
 function chatAi(q,voice){if(T.cBusy)return toast('Аввалги саволга жавоб келяпти');const me=['me',q.slice(0,300),0,0,0,0,1],st=S;chatPush(me);const id=T.cBusy=Date.now();chatEnd();
@@ -37,8 +38,13 @@ function chatAi(q,voice){if(T.cBusy)return toast('Аввалги саволга 
 const CONSENT=()=>`<p>Саволингиз ва суҳбатнинг охирги хабарлари жавоб олиш учун Google Gemini’га юборилади. ${APP?'Ўз Gemini калитингиз бўлмаса, серверимиз орқали ўтади.':'Сўров серверимиз орқали ўтади.'}</p><p>Илова исмингиз, ўлчовларингиз ва ҳужжатларингизни қўшмайди. Бепул тарифда Google ёзганларингизни ўқиши ва хизматини яхшилашда ишлатиши мумкин, шунинг учун шахсий маълумот ёзманг.</p><p>AI шифокор эмас ва хато қилиши мумкин. 18 ёшдан катталар учун.</p>`;
 const chatAskOk=()=>sheet('AI’ни ишлатишга розимисиз?',`${CONSENT()}${btns(btn('Ҳа, розиман',{act:'chatOk'}),btn('Йўқ',{k:'s',act:'chatNo'}))}`);
 /* суҳбат тепасидаги ҳолат қатори */
-const chatTop=()=>!aiReady()||minor()?'':S.aiChat===1?(!ownKey()&&gUser()?row({i:'user',t:'Google орқали кирилган',s:'Жавобни Gemini беради, кунлик чегара фақат сизники',act:'gAcc'}):!ownKey()&&gShow()?gBtn():APP?row({i:'star',t:ownKey()?'Ўз Gemini’нгиз уланган':'Ўз Gemini’мни улаш',s:ownKey()?'Жавоблар сизнинг калитингиз орқали келади':'Ҳозир илова хизмати орқали ишлаяпти',go:'aikey'}):''):S.aiChat===0?row({i:'star',t:'AI суҳбат',s:'Ўчирилган. Ёқиш учун босинг',act:'chatAsk'}):`<div class="card"><b style="font-size:18px">AI’ни ишлатишга розимисиз?</b>${CONSENT()}${btns(btn('Ҳа, розиман',{act:'chatOk'}),btn('Йўқ',{k:'s',act:'chatNo'}))}</div>`;
-const chatMsg=(m,i)=>m[0]==='me'?`<div class="msg me notr">${esc(m[1])}</div>`:`<div class="msg ai"><span${m[6]&&(m[6]==='ru'||S.lang==='ru')?' class="notr"':''} style="white-space:pre-line">${esc(m[1])}</span>${m[2]&&!m[4]?(m[2]==='go'?btn(m[5]||'Очиш',{k:m[3]==='emergency'?'d':'f',go:m[3]}):btn('Ҳа, тасдиқлайман',{k:'f',act:'chatYes',arg:i})):m[4]?chip('green').replace('Меъёр','Бажарилди'):''}${m[6]?`<div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><small style="color:var(--mut)">AI жавоби, хато бўлиши мумкин</small><button class="icb" data-act="chatRead" data-arg="${i}" aria-label="Овозда эшитиш">${ic('snd',20)}</button></div>`:''}</div>`;
+const cst=(t,a)=>`<button class="cst" ${a}><i></i>${t}</button>`;
+const chatTop=()=>{if(!aiReady()||minor())return'';const n=!S.chat.length;
+  if(S.aiChat===1)return ownKey()?cst('Ўз Gemini’нгиз уланган','data-go="aikey"'):gUser()?cst('Gemini ёқилган','data-act="gAcc"'):gShow()?cst('Gemini ёқилган','data-go="privacy"')+(n?gBtn():''):APP?cst('Gemini ёқилган','data-go="aikey"'):'';
+  return S.aiChat===0||!n?row({i:'star',t:'AI суҳбат',s:S.aiChat===0?'Ўчирилган. Ёқиш учун босинг':'Ёқиш учун босинг',act:'chatAsk'}):`<div class="card okk"><b style="font-size:18px">AI’ни ишлатишга розимисиз?</b>${CONSENT()}${btns(btn('Ҳа, розиман',{act:'chatOk'}),btn('Йўқ',{k:'s',act:'chatNo'}))}</div>`};
+const chatMsg=(m,i)=>{if(m[0]==='me')return`<div class="msg me notr">${esc(m[1])}</div>`;
+  const b=m[4]?chip('green').replace('Меъёр','Бажарилди'):!m[2]?'':m[2]==='go'?btn(m[5]||'Очиш',{k:m[3]==='emergency'?'d':'f',go:m[3]}):btn('Ҳа, тасдиқлайман',{k:'f',act:'chatYes',arg:i}),r=m[6]?`<button class="icb" data-act="chatRead" data-arg="${i}" aria-label="Овозда эшитиш">${ic('snd',21)}</button>`:'';
+  return`<div class="msg ai"><span${m[6]&&(m[6]==='ru'||S.lang==='ru')?' class="notr"':''} style="white-space:pre-line">${esc(m[1])}</span>${b||r?`<div class="mact">${b}${r}</div>`:''}</div>`};
 const A4={
  chatAsk(){T.pq=null;chatAskOk()},
  chatOk(){S.aiChat=1;const p=T.pq;T.pq=null;closeOv();save();if(p){cur==='assistant'?0:go('assistant');chatAi(p.q,p.v)}else upd();

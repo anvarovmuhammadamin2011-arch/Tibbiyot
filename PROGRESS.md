@@ -156,4 +156,9 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 ## 2026-12-29: APK 2.1, Google bilan kirsa Gemini o'zi yoqiladi
 - `maket/src/google.js`: rozilik va kirish bitta oynada, ilova va vebda bir xil.
 - Tekshirildi: `chatTest()`, `logic()`, `crawl()` uch tilda, soxta Google bilan vebda to'liq qaytish, `npm test`, APK imzosi o'zgarmagan. Tekshirilmagan: haqiqiy Google hisobi va telefon.
-- Yoqish uchun egasidan: Vercel'da `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (hozir jonli saytda o'chiq), keyin push.
+- Jonli saytda yoqildi (Google Cloud «Gemini Project», `/maxfiylik` sahifasi). Egasi haqiqiy hisobi bilan kirdi va Gemini yoqildi. Qolgani: chatga yozilgan eski Secret'ni almashtirish, telefonda sinash.
+
+## 2026-12-29: APK 2.2, AI suhbat ekrani soddalashtirildi
+- `screens2.js`, `chat.js`, `style.css`: bo'sh suhbatda salom va 4 ta taklif, boshlangach faqat xabarlar. Yozuv, mikrofon va yuborish bitta qatorda; tozalash yuqorida. Holat bitta qatorda («Gemini yoqilgan»), ogohlantirish yozuv ostida.
+- Javob kelayotganda yozilgan matn yo'qolmaydi (`T.cq`), klaviatura ochilganda pastki menyu yashirinadi.
+- Tekshirildi: `chatTest()`, `logic()`, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon va klaviatura.
