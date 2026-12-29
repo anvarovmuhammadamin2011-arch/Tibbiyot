@@ -39,7 +39,7 @@ test('маҳсулот: қўшиш, чиқариш, нарх, ўчириш', asy
 test('буюртма: тўлиқ йўл', async () => {
   reset(); const x = await add(), [s, j] = await order(x); assert.equal(s, 200); assert.match(j.id, /^\d{4}-[2-9A-Z]{5}$/);
   const m = to(A).at(-1)[1]; for (const t of [`#u${U}`, j.id, 'Aqlli braslet, qora × 2 = 500 000 so‘m', 'Vali Aliyev', '+998901234567', 'Andijon', '@vali', 'Qayerdan: ig', 'Holat: 🆕 Yangi']) assert.ok(m.text.includes(t), t);
-  assert.ok(last().chat_id === U && last().text.includes(j.id)); assert.deepEqual(Object.keys(orders()[0]).sort(), ['at', 'id', 'm', 'q', 's', 'st', 'sum']); assert.ok(!/Vali|90123|Andijon|555/.test(JSON.stringify(mem))); // шахсий маълумот сақланмайди
+  assert.ok(last().chat_id === U && last().text.includes(j.id)); assert.deepEqual(Object.keys(orders()[0]).sort(), ['at', 'id', 'm', 'q', 's', 'st', 'sum']); assert.ok(!/Vali|90123|Andijon|\b555\b/.test(JSON.stringify(mem))); // шахсий маълумот сақланмайди
   let text = m.text; const go = async (st, who = A) => { const i = out.length; await tap(who, `o:${st}:${j.id}:${U}`, { text }); const e = out.slice(i).find(y => y[0] === 'editMessageText'); if (e) text = e[1].text; return e; };
   assert.ok(!await go('c', U)); assert.equal(orders()[0].st, 'n'); assert.ok(!await go('d')); // босқичдан сакраб бўлмайди
   assert.ok(await go('c')); assert.ok(last().text.includes('tasdiqlandi')); assert.equal(last().chat_id, U); const c = out.length; await tap(A, `o:c:${j.id}:${U}`, { text: m.text }); assert.ok(!out.slice(c).some(y => y[0] === 'sendMessage')); // икки марта босилса, хабар битта

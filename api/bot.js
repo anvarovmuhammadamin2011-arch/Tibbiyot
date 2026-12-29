@@ -29,7 +29,7 @@ const cb = (text, callback_data) => ({ text, callback_data });
 const EMPTY = { items: [], apk: null, info: '', wait: [] };
 let cache = null;
 export const _reset = () => { cache = null; seen.clear(); hits.clear(); setupAt = 0; };
-async function shop(fresh) { if (!fresh && cache && Date.now() - cache.at < 30e3) return cache.d; const d = { ...EMPTY, ...(await store.now.read(SHOP)).data }; cache = { d, at: Date.now() }; return d; }
+export async function shop(fresh) { if (!fresh && cache && Date.now() - cache.at < 30e3) return cache.d; const d = { ...EMPTY, ...(await store.now.read(SHOP)).data }; cache = { d, at: Date.now() }; return d; }
 async function edit(file, base, fn) {
   for (let i = 0; i < 5; i++) { const r = await store.now.read(file), d = { ...structuredClone(base), ...r.data }, out = fn(d); if (out === false) return d; if (await store.now.write(file, d, r.etag) !== null) { if (file === SHOP) cache = { d, at: Date.now() }; return d; } }
   throw Object.assign(new Error('saqlash'), { code: 'band' });
@@ -43,10 +43,13 @@ const limit = (k, n, ms) => { const now = Date.now(); let h = hits.get(k); if (!
 
 /* ---- мижоз ---- */
 const form = (s, m) => `${PROD}/buyurtma?${new URLSearchParams({ ...(m ? { m } : {}), ...(s ? { s } : {}) })}`;
-const live = d => d.items.filter(x => x.on);
+/* компьютерда (bot/local.mjs) мини-илова йўқ: ўша тугма буюртмани чат ичида бошлайди */
+export const conf = { chat: false };
+const buy = (s, m) => ({ text: '🛍 Buyurtma berish', ...(conf.chat ? { callback_data: `b:${m || ''}:${s || ''}` } : { web_app: { url: form(s, m) } }) });
+export const live = d => d.items.filter(x => x.on);
 async function menu(chat, src) {
   const d = await shop(), on = live(d).length;
-  const rows = [on ? [{ text: '🛍 Buyurtma berish', web_app: { url: form(src) } }] : [cb('🔔 Sotuv boshlansa, xabar bering', 'wait')]];
+  const rows = [on ? [buy(src)] : [cb('🔔 Sotuv boshlansa, xabar bering', 'wait')]];
   if (on) rows.push([cb('⌚ Mahsulotlar', 'list')]);
   if (d.apk) rows.push([cb('📲 Ilovani yuklash', 'apk')]);
   if (d.info) rows.push([cb('🚚 Yetkazish va kafolat', 'info')]);
@@ -57,7 +60,7 @@ const cardText = x => `${x.n}\n💰 ${som(x.p)}${x.c.length ? `\n🎨 ${x.c.join
 const photo = (chat_id, x, caption, rows) => tg('sendPhoto', { chat_id, photo: x.ph, caption: caption.slice(0, 1000), reply_markup: { inline_keyboard: rows } });
 async function list(chat) {
   const l = live(await shop()); if (!l.length) return menu(chat);
-  for (const x of l.slice(0, 10)) await photo(chat, x, cardText(x) + '\n\nQurilma tibbiy asbob emas.', [[{ text: '🛍 Buyurtma berish', web_app: { url: form('', x.id) } }]]);
+  for (const x of l.slice(0, 10)) await photo(chat, x, cardText(x) + '\n\nQurilma tibbiy asbob emas.', [[buy('', x.id)]]);
 }
 async function apk(chat) {
   const { apk: a } = await shop(); if (!a) return say(chat, 'Ilova fayli hozircha qo‘yilmagan.');
@@ -178,6 +181,10 @@ export function orderId(uid, k, now = Date.now()) { const A = '23456789ABCDEFGHJ
 
 async function order(req) {
   const b = await body(req, 8000), u = b && initUser(b.init); if (!u) return json(401, { err: 'Sahifa eskirgan. Uni yoping va botdan qayta oching.' });
+  return place(u, b);
+}
+/* u: Telegram тасдиқлаган одам */
+export async function place(u, b) {
   if (!admin()) return json(503, { err: 'Sotuvchi hali ulanmagan. Keyinroq urinib ko‘ring.' });
   const name = clean(b.name, 60), tel = phone(b.tel), city = clean(b.city, 150), note = clean(b.note, 300), q = b.q, k = clean(b.k, 40), src = /^[\w-]{1,20}$/.test(b.s) ? b.s : '';
   const bad = name.length < 2 ? ['name', 'Ismingizni yozing.'] : !tel ? ['tel', 'Telefon raqami to‘liq emas. Masalan: 90 123 45 67'] : city.length < 3 ? ['city', 'Shahar va manzilni yozing.'] : !(Number.isInteger(q) && q >= 1 && q <= 10) ? ['q', 'Soni 1 dan 10 gacha bo‘lsin.'] : k.length < 8 ? ['', 'Sahifani qayta oching.'] : null;
@@ -238,14 +245,15 @@ async function press(q) {
   if (a === 'wait') { if (!(await shop()).wait.includes(id)) await editShop(s => { if (s.wait.includes(id) || s.wait.length >= 5000) return false; s.wait.push(id); }); return say(id, 'Yozib qo‘ydik. Sotuv boshlanganda bir marta xabar beramiz.', [[cb('Xabar kerak emas', 'unwait')]]); }
   if (a === 'unwait') { await editShop(s => { if (!s.wait.includes(id)) return false; s.wait = s.wait.filter(u => u !== id); }); return say(id, 'Ro‘yxatdan chiqarildingiz.'); }
 }
-const menuNews = u => say(u, 'Sotuv boshlandi! Siz xabar berishni so‘ragan edingiz.', [[{ text: '🛍 Buyurtma berish', web_app: { url: form('kutgan') } }], [cb('⌚ Mahsulotlar', 'list')]]);
+const menuNews = u => say(u, 'Sotuv boshlandi! Siz xabar berishni so‘ragan edingiz.', [[buy('kutgan')], [cb('⌚ Mahsulotlar', 'list')]]);
 
 /* ---- улаш: вебхук, буйруқлар ва тавсиф. Такрор чақирса ҳам зарари йўқ ---- */
+export const CMD = { pub: [['start', 'Bosh menyu'], ['mahsulotlar', 'Mahsulotlar va narxlar'], ['ilova', 'Ilovani yuklash']], own: [['start', 'Sotuvchi bo‘limi'], ['mahsulot', 'Hamma mahsulot'], ['hisobot', 'Sotuv hisoboti'], ['shart', 'Yetkazish va kafolat matni'], ['xabar', 'Kutayotganlarga xabar'], ['mijoz', 'Mijoz ko‘rinishi']] };
 let setupAt = 0;
 async function setup() {
   if (Date.now() - setupAt < 20e3) return json(429, { err: 'Birozdan keyin qayta oching.' }); setupAt = Date.now();
   try {
-    const me = await tg('getMe'), pub = [['start', 'Bosh menyu'], ['mahsulotlar', 'Mahsulotlar va narxlar'], ['ilova', 'Ilovani yuklash']], own = [['start', 'Sotuvchi bo‘limi'], ['mahsulot', 'Hamma mahsulot'], ['hisobot', 'Sotuv hisoboti'], ['shart', 'Yetkazish va kafolat matni'], ['xabar', 'Kutayotganlarga xabar'], ['mijoz', 'Mijoz ko‘rinishi']], C = l => l.map(([command, description]) => ({ command, description }));
+    const me = await tg('getMe'), { pub, own } = CMD, C = l => l.map(([command, description]) => ({ command, description }));
     await tg('setWebhook', { url: PROD + '/api/bot', secret_token: hookSecret(), allowed_updates: ['message', 'callback_query'], max_connections: 20 });
     await Promise.all([tg('setMyCommands', { commands: C(pub) }), tg('setMyDescription', { description: '«Sog‘lom hayot 30+»: ilovani yuklab oling, mahsulot buyurtma qiling va savol bering.' }), tg('setMyShortDescription', { short_description: '«Sog‘lom hayot 30+» rasmiy boti: ilova va buyurtma.' })].map(quiet));
     const adm = admin() ? !!await quiet(tg('setMyCommands', { commands: C(own), scope: { type: 'chat', chat_id: admin() } })) : false; // сотувчи ҳали START босмаган бўлса, false

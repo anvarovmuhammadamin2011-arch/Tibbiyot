@@ -147,3 +147,13 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 
 ## 2026-12-28: reklama video
 - `reklama/`: `shots.mjs` (ekranlar), `ovoz.py` yoki `eleven.py` (diktor), `music.py`, `render.mjs`. Hozirgi ovoz sun'iy (edge-tts), ElevenLabs ovozi egasining kalitini kutmoqda.
+
+## 2026-12-28: bot kompyuterda
+- `bot/yurgiz.cmd` yoki `node bot/local.mjs`: Vercel va Blob'siz ishlaydi. Token va sotuvchi ID `bot/.env` da, katalog va hisob `bot/malumot/` da, ikkalasi git'ga tushmaydi. Buyurtma formasi o'rniga chatda savol-javob (`bot/chat.mjs`).
+- Kompyuter yoki oyna yopilsa bot to'xtaydi. Saytga ulangan bot bilan bir vaqtda ishlamaydi: local ishga tushsa vebxuk uziladi, saytga qaytarish `/api/bot?setup`.
+- Tekshirildi: `test_api/local.test.js` (soxta Telegram, alohida jarayon). Haqiqiy bot egasi tokenni qo'ygach sinaladi.
+
+## 2026-12-29: APK 2.1, Google bilan kirsa Gemini o'zi yoqiladi
+- `maket/src/google.js`: rozilik va kirish bitta oynada, ilova va vebda bir xil.
+- Tekshirildi: `chatTest()`, `logic()`, `crawl()` uch tilda, soxta Google bilan vebda to'liq qaytish, `npm test`, APK imzosi o'zgarmagan. Tekshirilmagan: haqiqiy Google hisobi va telefon.
+- Yoqish uchun egasidan: Vercel'da `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (hozir jonli saytda o'chiq), keyin push.

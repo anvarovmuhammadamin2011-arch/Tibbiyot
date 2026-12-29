@@ -14,6 +14,9 @@ mem['bot-shop.json'] = { etag: 'b', data: { items: [{ id: 'a1', n: 'Aqlli brasle
 const iq = new URLSearchParams({ auth_date: String(Math.floor(Date.now() / 1000)), user: JSON.stringify({ id: 77, first_name: 'Dilorom' }) }); iq.set('hash', createHmac('sha256', createHmac('sha256', 'WebAppData').update(TK).digest()).update([...iq].map(([k, v]) => `${k}=${v}`).sort().join('\n')).digest('hex'));
 console.log(`http://localhost:8124/buyurtma?s=ig#tgWebAppData=${encodeURIComponent(iq)}&tgWebAppVersion=8.0&tgWebAppPlatform=android`);
 const api = { '/api/login': await import('../api/login.js'), '/api/content': await import('../api/content.js'), '/api/google': await import('../api/google.js'), '/api/bot': await import('../api/bot.js') };
+// Сохта Google: саҳифада localStorage.soglom_google_v = 'v' × 43 қўйиб, шу ҳаволани очинг
+const { createHash } = await import('node:crypto'), GV = 'v'.repeat(43); process.env.GOOGLE_CLIENT_ID = '1-sinov.apps.googleusercontent.com'; process.env.GOOGLE_CLIENT_SECRET = 'sinov-uchun-soxta-kalit';
+console.log('GOOGLE http://localhost:8124/#g=' + (await import('../api/google.js')).seal('ticket', { ch: createHash('sha256').update(GV).digest('base64url'), sub: '1234567', name: 'Dilorom Sinova', email: 'sinov@example.test' }, 86400e3));
 const cfg = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url))), MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8' };
 createServer(async (q, s) => {
   const u = new URL(q.url, 'http://' + q.headers.host), h = {};

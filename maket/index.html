@@ -1909,6 +1909,11 @@ Google ҳисобидан чиқдингиз = Вы вышли из аккаун
 Google орқали кирилган = Вход через Google выполнен
 Жавобни Gemini беради, кунлик чегара фақат сизники = Отвечает Gemini, дневной лимит только ваш
 Google орқали кирасизми? = Войти через Google?
+Google орқали кирдингиз. Gemini ёқилди = Вы вошли через Google. Gemini включён
+Кирсангиз, Gemini ўзи ёқилади. Калит керак эмас. = После входа Gemini включится сам. Ключ не нужен.
+Таом расми ёки номини юборсангиз, улар ҳам Gemini’га кетади. Расмга одам ёки ҳужжат тушмасин. = Фото или название еды, которые вы отправите, тоже уйдут в Gemini. Следите, чтобы на фото не было людей и документов.
+Розиман, кириш = Согласен, войти
+AI’сиз кириш = Войти без AI
 Кирсангиз, AI суҳбатда ўзингизга алоҳида кунлик чегара бўлади. Калит керак эмас. = После входа у вас будет отдельный дневной лимит для чата с AI. Ключ не нужен.
 Кирмасдан давом этиш = Продолжить без входа
 `.trim().split('\n').map(l=>{const i=l.indexOf(' = ');return[l.slice(0,i),l.slice(i+3)]}));
@@ -2035,7 +2040,7 @@ const eaten=()=>S.meals.reduce((a,m)=>a+(m.kcal||0),0);
 
 /* Google орқали кириш. Иловада телефон браузери очилади, вебда шу саҳифа Google'га ўтиб қайтади.
    Сервер созланмаган бўлса (T.gOn йўқ), тугмалар кўринмайди ва ҳаммаси аввалгидек ишлайди. */
-const GK='soglom_google', GV='soglom_google_v';
+const GK='soglom_google', GV='soglom_google_v', GA='soglom_google_ai';
 const gGet=k=>{try{return localStorage.getItem(k)||''}catch{return''}},gPut=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}};
 let gU;
 /* {name,email} ёки null. Вебда калит ҳам шу ёзувда, S'га ва экспортга тушмайди */
@@ -2046,19 +2051,22 @@ const gShow=()=>!!T.gOn&&!gUser();
 const gBtn=()=>gShow()?`<button class="btn s" data-act="gIn"${T.gBusy?' disabled':''}>${GLOGO}${T.gBusy?'Кириляпти…':'Google орқали кириш'}</button>`:'';
 window.onGoogleCfg=on=>{T.gOn=!!on;if(['welcome','profile','assistant','privacy'].includes(cur)&&!$('#ov')&&!$('#cq')?.value)draw(1)};
 /* 1: кирилди, 0: бекор қилинди, -1: интернет йўқ */
-window.onGoogle=r=>{T.gBusy=0;gU=undefined;const u=r===1&&gUser();if(!u){if(cur!=='assistant'||!T.cBusy)draw(1);return toast(r===-1?'Интернетга уланиб бўлмади':'Google орқали кирилмади')}
-  T.gOn=true;if(!S.onboard&&!S.profile.name)S.profile.name=u.name;save();closeOv();cur==='welcome'?go('disclaimer'):draw(1);toast('Google орқали кирдингиз')};
+window.onGoogle=r=>{T.gBusy=0;gU=undefined;const ai=gGet(GA);gPut(GA,'');const u=r===1&&gUser();if(!u){if(cur!=='assistant'||!T.cBusy)draw(1);return toast(r===-1?'Интернетга уланиб бўлмади':'Google орқали кирилмади')}
+  T.gOn=true;const on=ai&&!minor();if(on){S.aiChat=1;S.aiOk=true}if(!S.onboard&&!S.profile.name)S.profile.name=u.name;save();closeOv();cur==='welcome'?go('disclaimer'):draw(1);toast(on?'Google орқали кирдингиз. Gemini ёқилди':'Google орқали кирдингиз')};
 const gB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const gCfg=()=>{if(APP)N.gCfg();else if(AIWEB)fetch('/api/google?cfg=1').then(r=>r.ok?r.json():{}).then(j=>onGoogleCfg(j.on===true),()=>{})};
 /* вебда Google'дан қайтиш: /#g=чипта */
 function gBack(){const m=!APP&&location.hash.match(/^#g=([\w-]*)$/);if(!m)return;history.replaceState(null,'',location.pathname);const v=gGet(GV);gPut(GV,'');if(!v||m[1].length<60)return setTimeout(()=>onGoogle(0),0);T.gBusy=1;
   fetch('/api/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ticket:m[1],verifier:v})}).then(async r=>{const j=r.ok?await r.json():null;if(j?.token)gPut(GK,JSON.stringify({token:j.token,name:j.name,email:j.email}));onGoogle(j?.token?1:0)},()=>onGoogle(-1))}
 const A5={
- async gIn(){if(APP)return N.gStart();const v=gB64(crypto.getRandomValues(new Uint8Array(32))),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));gPut(GV,v);save();location.href='/api/google?ch='+gB64(h)},
+ /* рухсат ва кириш битта ойнада: рози бўлса, кирган заҳоти Gemini ёқилади. Белги GA браузерга ўтиб қайтгунча сақланади */
+ gIn(){if(!aiReady()||minor()||S.aiChat===1)return A.gGo();sheet('Google орқали кириш',`<p><b>Кирсангиз, Gemini ўзи ёқилади. Калит керак эмас.</b></p>${CONSENT()}<p>Таом расми ёки номини юборсангиз, улар ҳам Gemini’га кетади. Расмга одам ёки ҳужжат тушмасин.</p>${btns(btn('Розиман, кириш',{act:'gAi'}),btn('AI’сиз кириш',{k:'s',act:'gGo'}))}`)},
+ gAi(){A.gGo(1)},
+ async gGo(ai){gPut(GA,ai===1?'1':'');closeOv();if(APP)return N.gStart();const v=gB64(crypto.getRandomValues(new Uint8Array(32))),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));gPut(GV,v);save();location.href='/api/google?ch='+gB64(h)},
  gAcc(){const u=gUser();if(u)sheet('Google ҳисоби',`<p class="notr"><b>${esc(u.name)}</b><br>${esc(u.email)}</p><p>Исм ва почтангиз фақат шу телефонда туради, серверимизда сақланмайди. Ҳисобдан чиқсангиз, кундалигингиз ўчмайди.</p>${btn('Ҳисобдан чиқиш',{k:'s',act:'gOut'})}`)},
  gOut(){gDrop();closeOv();upd();toast('Google ҳисобидан чиқдингиз')},
 };
-const gDrop=()=>{APP?N.gOut():(gPut(GK,''),gPut(GV,''));gU=undefined};
+const gDrop=()=>{APP?N.gOut():(gPut(GK,''),gPut(GV,''),gPut(GA,''));gU=undefined};
 
 /* Админ таҳрирлай оладиган матнлар: майдонлар ва чегаралар. Илова, админ саҳифаси ва йиғишда бир хил ишлатилади.
    Инсульт, хавфли белгилар, чегаралар ва режа тартиби бу ерда атайлаб йўқ: улар фақат янги APK билан ўзгаради */

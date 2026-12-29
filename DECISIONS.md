@@ -147,3 +147,5 @@ Quyidagilar PROMPT.md yoki TZ'da yo'q yoki noaniq. Hammasi `shared/medical_rules
 - Sotuv botida mijozning ismi, telefoni va manzili saqlanmaydi: faqat sotuvchining Telegram chatiga boradi. Blob'da mahsulot, buyurtma raqami, summa, holat va xabar kutayotganlarning Telegram raqamli ID'si turadi.
 - Buyurtma suhbat bilan emas, bitta forma (mini-ilova) bilan olinadi: server har qadamda holat saqlamaydi, Blob'ning bepul chegarasi (oyiga 2000 yozish) tejaladi.
 - Botda onlayn to'lov yo'q: to'lov va yetkazish telefonda kelishiladi. Click yoki Payme savdo rasmiylashtirilgandan keyin.
+- 2026-12-29: Google orqali kirganda Gemini o'zi yoqiladi: AI roziligi va kirish bitta oynada so'raladi («Розиман, кириш» / «AI’сиз кириш»). Rozilik kirish tugaganda kuchga kiradi, bekor qilinsa yoki 18 yoshgacha bo'lsa yoqilmaydi. Belgi va sog'liq qiymatlari uchun alohida rozilik (`aiMed`) saqlanib qoldi.
+- Odamning o'z Gemini kvotasini Google kirishi orqali ulash bo'lmaydi: Google xodimi forumda uchinchi tomon ilovalariga oddiy API kalitni tavsiya qilgan (discuss.ai.google.dev/t/209101). Shuning uchun so'rov server kaliti bilan ketadi, chek har hisobga alohida.
