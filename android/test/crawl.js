@@ -2,7 +2,7 @@
 window.crawl = async lang => {
   const wait = ms => new Promise(r => setTimeout(r, ms)), BAD = /.{0,30}(NaN|undefined|\bnull\b|Infinity).{0,20}/;
   const bad = new Set(), vals = new Set(Object.values(RU));
-  S.lang = lang; MISS.clear();
+  S.lang = lang; MISS.clear(); T.mo = new Proxy({}, { get: () => 1, set: () => true });
   let n = 0;
   const chk = (w, t) => { const m = t.match(BAD); if (m) bad.add(w + ': ' + m[0]); };
   const wide = (w, e) => { if (e.scrollWidth > e.clientWidth + 1) bad.add(w + ' тошди'); };

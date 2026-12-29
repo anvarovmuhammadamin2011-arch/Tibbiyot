@@ -36,23 +36,23 @@ window.onNoApp=()=>toast('Бу амал учун телефонда илова �
 window.onBack=()=>{if($('#pock'))return true;if($('#ov')){closeOv();return true}if(cur==='home'||cur==='welcome')return false;if(TABS.some(t=>t[1]===cur)&&!stack.length){go('home',false);return true}A.back();return true};
 
 /* ---- кунлик эслатмалар: рўйхат ўзгарса, телефонга қайта ёзилади ---- */
-const REMX=['Бир стакан сув ичинг','Енгил машқ вақти келди','Уйқуга тайёрланиш вақти'];
+const REMX=['Бир стакан сув ичинг','Енгил машқ вақти келди','Уйқуга тайёрланиш вақти',,,'Бугун қанча едингиз ва қанча сарфладингиз? Очиб кўринг'], REMI=[0,1,2,5];
 let remKey='';
-function pushRem(){if(!APP||!S.onboard)return;const l=S.rem.slice(0,3).map((r,i)=>r[2]&&{id:i,t:r[1],title:lng(r[0]),text:lng(REMX[i])}).filter(Boolean);
-  if(S.rem[3][2])S.meds.forEach((m,i)=>l.push({id:100+i,t:m.t,title:lng('Дори вақти'),text:m.n+(m.note?' • '+m.note:'')}));
+function pushRem(){if(!APP||!S.onboard)return;const l=REMI.map(i=>[S.rem[i],i]).map(([r,i])=>r[2]&&{id:i,t:r[1],title:lng(r[0]),text:lng(REMX[i])}).filter(Boolean);
+  if(S.rem[3][2])S.meds.forEach((m,i)=>{if(!m.days||TODAY<=medEnd(m))m.ts.forEach((t,j)=>l.push({id:100+i*10+j,t,from:m.from,to:medEnd(m),title:lng('Дори вақти'),text:m.n+(m.note?' • '+m.note:'')}))});
   const j=JSON.stringify(l);if(j!==remKey){remKey=j;N.reminders(j,lng('Эслатмалар'))}}
-/* янгилик билдиришномаси: телефон тахминан ҳар 6 соатда ўзи текширади */
+/* янгилик билдиришномаси: телефон тахминан ҳар 2 соатда ўзи текширади */
 let newsKey='';function pushNews(){if(!APP||!S.onboard)return;const k=S.news+S.lang;if(k!==newsKey){newsKey=k;N.newsJob(!!S.news,S.lang,lng('Янгиликлар'))}}
 const askNotify=()=>{if(APP&&!N.notifyOk())N.askNotify()};
 
 /* ---- камера ---- */
 let cam=null;
 const camStop=()=>{cam?.getTracks().forEach(t=>t.stop());cam=null};
-function camStart(video,fail){if(!navigator.mediaDevices?.getUserMedia)return fail();
-  const at=cur;navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}},audio:false}).then(s=>{if(cur!==at||!video.isConnected){s.getTracks().forEach(t=>t.stop());return}camStop();cam=s;video.srcObject=s;video.play().catch(()=>{});video.closest('.cam')?.classList.add('live')},()=>{if(cur===at)fail()})}
+function camStart(video,fail,again){if(!navigator.mediaDevices?.getUserMedia)return fail();
+  const at=cur;navigator.mediaDevices.getUserMedia({video:again?true:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}},audio:false}).then(s=>{if(cur!==at||!video.isConnected){s.getTracks().forEach(t=>t.stop());return}camStop();cam=s;video.srcObject=s;video.play().catch(()=>{});video.closest('.cam')?.classList.add('live')},e=>{if(cur!==at)return;if(e?.name==='OverconstrainedError'||e?.name==='NotReadableError'&&!again){return setTimeout(()=>cur===at&&video.isConnected&&camStart(video,fail,1),600)}fail(e)})}
 /* расм кичрайтирилади: EXIF ва жойлашув маълумоти ҳам шу ерда тушиб қолади */
 function shrink(src,w,h,max=1024){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
-function pickImage(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{const d=shrink(m,m.naturalWidth,m.naturalHeight);URL.revokeObjectURL(u);cb(d)};m.onerror=()=>{URL.revokeObjectURL(u);toast('Расмни очиб бўлмади')};m.src=u};i.click()}
+function pickImage(cb,max){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{const d=shrink(m,m.naturalWidth,m.naturalHeight,max);URL.revokeObjectURL(u);cb(d)};m.onerror=()=>{URL.revokeObjectURL(u);toast('Расмни очиб бўлмади')};m.src=u};i.click()}
 
 /* ---- ҳужжат расмлари: IndexedDB, фақат шу қурилмада ---- */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('soglom',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -75,11 +75,19 @@ const foodPrompt=q=>`You estimate food energy for a health diary in Uzbekistan. 
 /* жавоб текширилади: ақлга сиғмайдиган рақам ўтмайди */
 function aiJson(text){try{const p=(JSON.parse(text).candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');return JSON.parse(p.slice(p.indexOf('{'),p.lastIndexOf('}')+1))}catch{return null}}
 function parseFood(text){const r=aiJson(text);if(!Array.isArray(r?.items))return null;
-  return{conf:['low','medium','high'].includes(r.confidence)?r.confidence:'low',items:r.items.slice(0,12).map(x=>({n:String(x?.name??'').trim().slice(0,60),g:Math.round(+x?.grams),k:+x?.kcal_per_100g})).filter(x=>x.n&&x.g>=1&&x.g<=3000&&x.k>=0&&x.k<=900)}}
-const askFood=({img,q})=>aiAsk({contents:[{role:'user',parts:[...(img?[{inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}}]:[]),{text:foodPrompt(q)}]}],generationConfig:{responseMimeType:'application/json',temperature:.2}},parseFood,'Бугунги бепул чегара тугади. Кейинроқ уриниб кўринг ёки таомни қўлда киритинг.');
+  return{conf:['low','medium','high'].includes(r.confidence)?r.confidence:'low',items:r.items.slice(0,12).map(x=>({n:(S.lang==='la'?lat:String)(String(x?.name??'')).trim().slice(0,60),g:Math.round(+x?.grams),k:+x?.kcal_per_100g})).filter(x=>x.n&&x.g>=1&&x.g<=3000&&x.k>=0&&x.k<=900)}}
+const askFood=({img,q})=>aiRace({contents:[{role:'user',parts:[...(img?[{inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}}]:[]),{text:foodPrompt(q)}]}],generationConfig:{responseMimeType:'application/json',temperature:.2,thinkingConfig:{thinkingLevel:'low'}}},parseFood,'Бугунги бепул чегара тугади. Кейинроқ уриниб кўринг ёки таомни қўлда киритинг.');
 async function aiAsk(body,parse,over='Бугунги бепул чегара тугади. Кейинроқ уриниб кўринг.',models=AI_MODELS,ms=0){let last={code:0},lim=0;
   for(const m of models){last=await(ms?Promise.race([aiSend(m,body),new Promise(r=>setTimeout(r,ms,{code:504,text:''}))]):aiSend(m,body));if(last.code===200){const r=parse(last.text);if(r)return r;last={code:-1};continue}if(last.code===429)lim=1;
     if([0,401,403].includes(last.code)||/API_KEY_INVALID/.test(last.text))break}
-  const e=last.code;throw/API_KEY_INVALID/.test(last.text)||e===401||e===403?'Калит нотўғри ёки ҳали фаоллашмаган. Бир дақиқадан кейин қайта уриниб кўринг ёки калитни алмаштиринг.':e===0?'Интернетга уланиб бўлмади':lim||e===402?over:'Хизмат жавоб бермади. Кейинроқ уриниб кўринг.'}
+  throw aiErr(last,lim,over)}
+const aiErr=(last,lim,over)=>{const e=last.code;return/API_KEY_INVALID/.test(last.text)||e===401||e===403?'Калит нотўғри ёки ҳали фаоллашмаган. Бир дақиқадан кейин қайта уриниб кўринг ёки калитни алмаштиринг.':e===0?'Интернетга уланиб бўлмади':lim||e===402?over:'Хизмат жавоб бермади. Кейинроқ уриниб кўринг.'};
+/* расм таҳлили: Google модели банд бўлса ёки жим қолса, кутиб ўтирмай навбатдагисини ҳам ишга солади, биринчи тўғри жавоб олинади */
+const RACE={models:['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-flash-latest'],gap:9000,max:50000};
+const aiRace=(body,parse,over)=>new Promise((ok,no)=>{let i=0,open=0,lim=0,end=0,last={code:504,text:''},tm;
+  const stop=(f,v)=>{if(end)return;end=1;clearTimeout(tm);clearTimeout(all);f(v)},all=setTimeout(()=>stop(no,aiErr(last,lim,over)),RACE.max);
+  const next=()=>{clearTimeout(tm);if(end)return;if(i>=RACE.models.length){if(!open)stop(no,aiErr(last,lim,over));return}
+    open++;aiSend(RACE.models[i++],body).then(r=>{open--;if(end)return;if(r.code===200){const v=parse(r.text);if(v)return stop(ok,v);last={code:-1,text:''}}else{last=r;if(r.code===429)lim=1;if([0,401,403].includes(r.code)&&!open||/API_KEY_INVALID/.test(r.text))return stop(no,aiErr(r,lim,over))}next()});
+    tm=setTimeout(next,RACE.gap)};next()});
 const scanSum=()=>T.scan?Math.round(T.scan.items.reduce((a,x)=>a+x.g*x.k/100,0)):0;
 const eaten=()=>S.meals.reduce((a,m)=>a+(m.kcal||0),0);

@@ -13,7 +13,7 @@ import org.json.*;
 /** Админ киритган янгиликлар. Фақат битта манзилдан ўқийди, фойдаланувчи ҳақида ҳеч нарса юбормайди. */
 public class News extends JobService {
   static final String URL = "https://tibbiyot-eta.vercel.app/api/content", CH = "news";
-  static final int JOB = 7;
+  static final int JOB = 7; static final long EVERY = 2 * 3_600_000L;
   private volatile Thread work;
 
   static SharedPreferences prefs(Context c) { return c.getSharedPreferences("news", MODE_PRIVATE); }
@@ -22,7 +22,7 @@ public class News extends JobService {
     prefs(c).edit().putBoolean("on", on).putString("lang", lang).putString("channel", channel).apply();
     JobScheduler j = c.getSystemService(JobScheduler.class);
     if (!on) { j.cancel(JOB); return; }
-    if (j.getPendingJob(JOB) == null) j.schedule(new JobInfo.Builder(JOB, new ComponentName(c, News.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(6 * 3_600_000L).setPersisted(true).build());
+    JobInfo o = j.getPendingJob(JOB); if (o == null || o.getIntervalMillis() != EVERY) j.schedule(new JobInfo.Builder(JOB, new ComponentName(c, News.class)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPeriodic(EVERY).setPersisted(true).build());
   }
 
   static String version(Context c) { try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (android.content.pm.PackageManager.NameNotFoundException e) { return ""; } }
@@ -70,6 +70,7 @@ public class News extends JobService {
   }
 
   @Override public boolean onStartJob(JobParameters p) {
+    int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY); if (h < 8 || h >= 22) return false; // тунда безовта қилмайди, эрталаб кўрсатади
     work = new Thread(() -> { String s = fetch(); if (s != null && work == Thread.currentThread()) seen(this, s, true); if (work == Thread.currentThread()) jobFinished(p, false); });
     work.start(); return true;
   }

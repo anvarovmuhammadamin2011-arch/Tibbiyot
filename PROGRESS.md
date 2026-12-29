@@ -162,3 +162,27 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - `screens2.js`, `chat.js`, `style.css`: bo'sh suhbatda salom va 4 ta taklif, boshlangach faqat xabarlar. Yozuv, mikrofon va yuborish bitta qatorda; tozalash yuqorida. Holat bitta qatorda («Gemini yoqilgan»), ogohlantirish yozuv ostida.
 - Javob kelayotganda yozilgan matn yo'qolmaydi (`T.cq`), klaviatura ochilganda pastki menyu yashirinadi.
 - Tekshirildi: `chatTest()`, `logic()`, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon va klaviatura.
+
+## 2026-12-29: APK 2.3, suhbat ChatGPT/Claude uslubida
+- `screens2.js`, `chat.js`, `style.css`: suhbat to'liq ekranda (pastki menyusiz), AI javobi pufaksiz va so'zma-so'z ochiladi, javob ostida nusxa olish, eshitish, qayta javob. Yozuv maydoni ko'p qatorli (1000 belgi), «+» menyusi, to'xtatish tugmasi.
+- Suhbatlar tarixi `S.chats` da, faqat qurilmada, ko'pi bilan 30 ta. Yangi suhbat, eskisini ochish, o'chirish va qaytarish bor.
+- Bosh sahifa tepasida «AI'ga o'tish»; pastdagi «Ovozli yordamchi» tugmasi olindi (mikrofon suhbat ichida).
+- Tekshirildi: `chatTest()` 130, `logic()` 78, `crawl()` uch tilda, `npm test`. Tekshirilmagan: haqiqiy telefon.
+
+## 2026-12-30: APK 2.4, kaloriya hisobi, haftalik menyu, parhez stollari, dori kurslari, tungi rejim
+- `screens4.js` (yangi): kunlik kaloriya. Tana sarfi Mifflin–St Jeor × 1.2, harakat qadam va mashqdan, MET 2024 Compendium. Kun oxirida «necha kkal ortdi» va uni yoqadigan mashqlar. Homiladorlik, xavfli o'lchov, kam vazn va yotoq stollarida mashq taklif qilinmaydi.
+- Haftalik menyu dushanba–yakshanba, `shared/menu/menu.json`: 20 taom, 16 meva, 11 sabzavot, kaloriya USDA FoodData Central'dan. «Yedim» kunlik hisobga yoziladi. Rasmlar `maket/img/` (47 ta, Wikimedia Commons, mualliflar ilova ichida), ba'zilari taomga faqat yaqin.
+- Parhez stollari 1–15, foydalanuvchi shifokor aytganini tanlaydi, menyu shunga moslanadi. Matn va menyu QORALAMA: shifokor yoki dietolog tekshirmagan.
+- Dori kursi 7/15/30 kun, istalgan son yoki doimiy, kuniga 1–4 mahal. Android'da `When.java` boshlanish va tugash sanasini hisobga oladi.
+- AI kamera: javob bermagan model kutib o'tirilmaydi, keyingisi parallel so'raladi; kamera ruxsati yo'q bo'lsa sozlamani ochadigan tugma bor.
+- Admin: fasl bo'yicha tayyor xabarlar (CDC va JSST manbalari bilan). Telefon har 2 soatda tekshiradi, 22:00–08:00 da bezovta qilmaydi.
+- Yo'riqnoma (7 qadam, birinchi kirishda) va tungi rejim.
+- Tekshirildi: `planTest()` 82, `chatTest()` 132, `logic()` 78, `crawl()` uch tilda, `states('ru')`, `npm test` 23, `WhenTest`, APK imzosi. Tekshirilmagan: haqiqiy telefon (bildirishnoma, kamera, tungi rejim).
+- Admin xabarlari jonli saytda ishlashi uchun hali Vercel Blob va `ADMIN_PASSWORD` ulanmagan (`/api/content` 503).
+
+## 2026-12-30: APK 2.5, sodda ko'rinish (30+ foydalanuvchilar uchun)
+- Har bo'limda faqat 3–4 asosiy narsa, qolgani «Yana ko'rsatish» ortida (`more()` in `core.js`). Hech qaysi imkoniyat o'chirilmagan.
+- Bosh sahifa: AI, kaloriya bitta gap bilan, «Bugungi 4 ish» (o'ng tomonda katta belgi) va bugungi dori. Kichik yozuvlar bir pog'ona yiriklashdi.
+- «Glyukoza» o'rniga «Qand», «Qon bosimi» o'rniga «Bosim» (Salomatlik sahifasida). Yo'riqnoma 7 qadam emas, 4 qadam. Ro'yxatdan o'tishda viloyat va mahalla so'ralmaydi (hech qayerda ishlatilmas edi).
+- Tungi rejim tugmasi endi faqat Profilda.
+- Tekshirildi: `planTest()` 83, `chatTest()` 132, `logic()` 78, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon.

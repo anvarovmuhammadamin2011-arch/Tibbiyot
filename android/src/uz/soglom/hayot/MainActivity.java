@@ -11,6 +11,7 @@ import android.print.PrintManager;
 import android.provider.Settings;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
+import android.view.*;
 import android.webkit.*;
 import java.io.*;
 import java.net.*;
@@ -26,12 +27,12 @@ public class MainActivity extends Activity {
   private WebView web; private TextToSpeech tts; private volatile boolean ttsOk;
   private Heart heart; private int bleN;
   private ValueCallback<Uri[]> file; private PermissionRequest camera;
-  private final ExecutorService io = Executors.newFixedThreadPool(3);
+  private final ExecutorService io = Executors.newFixedThreadPool(6);
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     heart = new Heart(this, (n, e, a, x, c) -> js("onBle", n, e, a, x, c));
-    web = new WebView(this); web.setBackgroundColor(Color.rgb(245, 247, 242));
+    web = new WebView(this); look(getSharedPreferences("ui", MODE_PRIVATE).getBoolean("dark", false));
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
     s.setMediaPlaybackRequiresUserGesture(false); s.setTextZoom(100); s.setGeolocationEnabled(false);
@@ -43,6 +44,7 @@ public class MainActivity extends Activity {
         Uri u = r.getUrl(); String sc = String.valueOf(u.getScheme());
         if (sc.equals("data") || sc.equals("blob")) return null;
         if (HOST.equals(u.getHost()) && "/index.html".equals(u.getPath())) try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); } catch (IOException e) { /* пастда 404 */ }
+        if (HOST.equals(u.getHost()) && String.valueOf(u.getPath()).matches("/img/[a-z_]{1,30}\\.webp")) try { return new WebResourceResponse("image/webp", null, getAssets().open(u.getPath().substring(1))); } catch (IOException e) { /* пастда 404 */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
@@ -71,6 +73,13 @@ public class MainActivity extends Activity {
   private void google(Intent i) {
     Uri u = i == null ? null : i.getData(); if (u == null || !"uz.soglom.hayot".equals(u.getScheme()) || !"google".equals(u.getHost())) return;
     i.setData(null); String t = String.valueOf(u.getQueryParameter("t")); io.execute(() -> js("onGoogle", GAuth.finish(this, t)));
+  }
+
+  /* ёруғ ва тунги кўриниш: ойна фони, ҳолат ва навигация қатори */
+  @SuppressWarnings("deprecation") private void look(boolean dark) {
+    int bg = dark ? Color.rgb(16, 27, 23) : Color.rgb(245, 247, 242); Window w = getWindow();
+    web.setBackgroundColor(bg); w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg)); w.setStatusBarColor(bg); w.setNavigationBarColor(dark ? Color.rgb(24, 38, 31) : Color.WHITE);
+    w.getDecorView().setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
   }
 
   boolean has(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
@@ -139,6 +148,8 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void stepStop() { StepService.stop(MainActivity.this); }
     @JavascriptInterface public void stepClear() { StepService.stop(MainActivity.this); StepLog l = StepService.log(MainActivity.this); synchronized (l) { l.days.clear(); l.rebase(); } StepService.prefs(MainActivity.this).edit().remove("log").remove("sleep").apply(); SleepLog z = StepService.sleep(MainActivity.this); synchronized (z) { z.off.clear(); z.steps.clear(); z.open = 0; } }
     @JavascriptInterface public void battery() { open(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
+    @JavascriptInterface public void appSettings() { open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))); }
+    @JavascriptInterface public void theme(boolean dark) { getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean("dark", dark).apply(); runOnUiThread(() -> { if (web != null) look(dark); }); }
     /* эслатма */
     @JavascriptInterface public boolean reminders(String json, String channel) { try { Reminders.prefs(MainActivity.this).edit().putString("channel", channel).apply(); Reminders.set(MainActivity.this, json); return true; } catch (JSONException e) { return false; } }
     @JavascriptInterface public boolean notifyOk() { return getSystemService(NotificationManager.class).areNotificationsEnabled(); }

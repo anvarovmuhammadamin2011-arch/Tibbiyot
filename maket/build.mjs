@@ -1,8 +1,8 @@
 // src/ ва shared/ дан битта index.html йиғади: node maket/build.mjs
 import{readFileSync as r,writeFileSync as w}from'node:fs';
 const u=p=>new URL(p,import.meta.url),t=p=>r(u(p),'utf8'),j=p=>JSON.parse(t('../shared/'+p));
-const data=`const RULES=${JSON.stringify(j('medical_rules/1.0.0.json'))};\nconst FOODS=${JSON.stringify(j('foods/foods.json').items)};\nconst RECIPES=${JSON.stringify(j('recipes/recipes.json').items)};\nconst SEASON=${JSON.stringify(j('season/calendar.json'))};\n${[['VIDEOS','videos'],['DIS','diseases'],['PLANS','plans'],['VEGS','vegetables']].map(([n,f])=>`const ${n}=${JSON.stringify(j(`content/${f}.json`))};`).join('\n')}`;
-const js=[data,...['ru','pedo','native','google','texts','core','ble','screens1','screens2','screens3','chat','app'].map(f=>t(`src/${f}.js`))].join('\n').replaceAll('</script','<\\/script');
+const data=`const RULES=${JSON.stringify(j('medical_rules/1.0.0.json'))};\nconst FOODS=${JSON.stringify(j('foods/foods.json').items)};\nconst RECIPES=${JSON.stringify(j('recipes/recipes.json').items)};\nconst SEASON=${JSON.stringify(j('season/calendar.json'))};\nconst MENU=${JSON.stringify(j('menu/menu.json'))};\nconst PICS=${JSON.stringify(j('menu/photos.json'))};\n${[['VIDEOS','videos'],['DIS','diseases'],['PLANS','plans'],['VEGS','vegetables']].map(([n,f])=>`const ${n}=${JSON.stringify(j(`content/${f}.json`))};`).join('\n')}`;
+const js=[data,...['ru','pedo','native','google','texts','core','ble','screens1','screens2','screens3','screens4','chat','app'].map(f=>t(`src/${f}.js`))].join('\n').replaceAll('</script','<\\/script');
 new Function(js); // синтаксис хатоси бўлса, йиғиш шу ерда тўхтайди
 w(u('index.html'),`<!DOCTYPE html>
 <html lang="uz-Cyrl"><head><meta charset="utf-8"><title>Соғлом ҳаёт 30+ макет</title>

@@ -6,7 +6,7 @@ import android.os.Build;
 import java.util.*;
 import org.json.*;
 
-/** Кунлик эслатмалар. Рўйхат: [{"id":1,"t":"08:00","title":"…","text":"…"}] */
+/** Кунлик эслатмалар. Рўйхат: [{"id":1,"t":"08:00","from":"2026-12-30","to":"2027-01-05","title":"…","text":"…"}], from/to ихтиёрий */
 public class Reminders extends BroadcastReceiver {
   // CH янгиланди: Android канал яратилгандан кейин унинг товушини ўзгартирмайди, шунинг учун янги ном
   static final String CH = "reminders2", OLDCH = "reminders", ACT = "uz.soglom.hayot.REMIND";
@@ -27,14 +27,11 @@ public class Reminders extends BroadcastReceiver {
 
   static void next(Context c, JSONObject o) {
     if (o == null) return;
-    String[] t = o.optString("t").split(":");
-    Calendar k = Calendar.getInstance();
-    try { k.set(Calendar.HOUR_OF_DAY, Integer.parseInt(t[0])); k.set(Calendar.MINUTE, Integer.parseInt(t[1])); } catch (RuntimeException e) { return; }
-    k.set(Calendar.SECOND, 0); k.set(Calendar.MILLISECOND, 0);
-    if (k.getTimeInMillis() <= System.currentTimeMillis()) k.add(Calendar.DATE, 1);
+    long at = When.next(System.currentTimeMillis(), o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault());
+    if (at < 0) return; // курс тугаган
     AlarmManager am = c.getSystemService(AlarmManager.class); PendingIntent p = pi(c, o.optInt("id"));
-    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, k.getTimeInMillis(), p);
-    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, k.getTimeInMillis(), p);
+    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
   }
 
   @Override public void onReceive(Context c, Intent i) {

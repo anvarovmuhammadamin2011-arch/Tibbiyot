@@ -17,14 +17,14 @@ const api = { '/api/login': await import('../api/login.js'), '/api/content': awa
 // Сохта Google: саҳифада localStorage.soglom_google_v = 'v' × 43 қўйиб, шу ҳаволани очинг
 const { createHash } = await import('node:crypto'), GV = 'v'.repeat(43); process.env.GOOGLE_CLIENT_ID = '1-sinov.apps.googleusercontent.com'; process.env.GOOGLE_CLIENT_SECRET = 'sinov-uchun-soxta-kalit';
 console.log('GOOGLE http://localhost:8124/#g=' + (await import('../api/google.js')).seal('ticket', { ch: createHash('sha256').update(GV).digest('base64url'), sub: '1234567', name: 'Dilorom Sinova', email: 'sinov@example.test' }, 86400e3));
-const cfg = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url))), MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8' };
+const cfg = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url))), MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', webp: 'image/webp' };
 createServer(async (q, s) => {
   const u = new URL(q.url, 'http://' + q.headers.host), h = {};
   for (const r of cfg.headers) if (new RegExp('^' + r.source + '$').test(u.pathname)) r.headers.forEach(x => h[x.key.toLowerCase()] = x.value);
   try {
     const a = api[u.pathname];
     if (a) { const b = []; for await (const c of q) b.push(c); const f = a[q.method]; if (!f) { s.writeHead(405).end(); return; } const r = await f(new Request(u, { method: q.method, headers: q.headers, body: b.length ? Buffer.concat(b) : undefined })); s.writeHead(r.status, { ...h, ...Object.fromEntries(r.headers) }).end(Buffer.from(await r.arrayBuffer())); return; }
-    const p = cfg.rewrites.find(r => r.source === u.pathname)?.destination || (u.pathname === '/' ? '/index.html' : u.pathname); if (!/^\/[\w-]+\.(html|js)$/.test(p)) throw 0;
+    const p = cfg.rewrites.find(r => r.source === u.pathname)?.destination || (u.pathname === '/' ? '/index.html' : u.pathname); if (!/^\/(img\/)?[\w-]+\.(html|js|webp)$/.test(p)) throw 0;
     const f = await readFile(new URL('../maket' + p, import.meta.url)); s.writeHead(200, { ...h, 'content-type': MIME[p.split('.').pop()] }).end(f);
   } catch { s.writeHead(404).end(); }
 }).listen(8124, '127.0.0.1', () => console.log('http://localhost:8124/admin'));

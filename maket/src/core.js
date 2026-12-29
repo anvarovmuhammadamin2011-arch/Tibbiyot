@@ -2,7 +2,7 @@
 const P = {
   home:'M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z', heart:'M12 20S3 14.5 3 8.7A4.7 4.7 0 0 1 12 6.6 4.7 4.7 0 0 1 21 8.7C21 14.5 12 20 12 20z',
   food:'M5 3v6a2.5 2.5 0 0 0 5 0V3M7.500 3v18M19 21V3c-3 1-4.500 4-4.500 8v3H19', pulse:'M2 12h5l3-8 4 16 3-8h5', user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
-  back:'M15 5l-7 7 7 7', up:'M12 20V5M5.500 11.500L12 5l6.500 6.500',next:'M9 5l7 7-7 7', check:'M4 12.500 9.500 18 20 6.500', plus:'M12 5v14M5 12h14', drop:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3z',
+  back:'M15 5l-7 7 7 7', up:'M12 20V5M5.500 11.500L12 5l6.500 6.500',compose:'M12 4H5.500A1.500 1.500 0 0 0 4 5.500v13A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V12M9 15l.700-3.200L18 3.500a1.750 1.750 0 0 1 2.500 2.500l-8.300 8.300z',copy:'M9 9h11.500v11.500H9zM5.500 15H3.500V3.500H15v2',stop:'M7 7h10v10H7z',next:'M9 5l7 7-7 7', check:'M4 12.500 9.500 18 20 6.500', plus:'M12 5v14M5 12h14', drop:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3z',
   glu:'M12 3s-6.500 6.700-6.500 11.200a6.500 6.500 0 0 0 13 0C18.500 9.700 12 3 12 3zM12 11.500v5.500M9.200 14.200h5.600', leaf:'M5 19C4 10 9 4 20 4c.500 11-5 16-13 14M5 21c1-5 4-8.500 9-11', shoe:'M3 18V9.500l3 1.500 3-5 3 6c2 3 9 2.500 9 6zM3 18v1.500h18V18',
   moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z', mic:'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500', bell:'M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15zM10 21h4',
   snd:'M4 9.500v5h3.500l5 4.500V5l-5 4.500zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',shield:'M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5', alert:'M12 3.500 22 20.500H2zM12 10v5M12 17.800v.2', doc:'M6 2.500h8l4.500 4.500v14.500H6zM14 2.500V7h4.500M9 12.500h6M9 16.500h6',
@@ -39,34 +39,36 @@ function seed(){
     water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},sl:Object.fromEntries([['23:10','06:20'],['22:50','06:10'],['23:40','06:00'],['22:45','06:15'],['23:00','06:30'],['22:30','05:50'],['22:45','06:05']].map(([b,w],i)=>{const[h,m]=sleepDur(b,w);return[dshift(TODAY,i-6),{b,w,m:h*60+m}]})),rp:null,hd:{},dz:null,q:[],news:true,
     habit:0,week:Array.from({length:7},(_,i)=>+(i<=wd())),metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
     garden:['sabzi','karam','pomidor','ismaloq','kashnich'],meals:[{slot:0,name:'Тухум ва сабзавот',unit:'',kcal:null},{slot:1,name:'Палов',unit:'1 ликопча',kcal:650}],
-    plan:[['Сабзавотли димлама','Мошли таом ва салат','Қайнатма шўрва','Ловия ва сабзавотлар','Томорқа салати'],['Мош шўрва','Карам димлама','Ошқовоқ шўрва','Енгил мошкичири','Лавлаги ва сабзи салати']],saved:[],
+    saved:[],diet:null,mn:{},theme:'light',guide:0,
     shop:[['Карам',1],['Сабзи',1],['Мош',0],['Ловия',0],['Тухум',0],['Кўкатлар',0]],
     fam:[{n:'Муаззам опа',r:'Она',s:'Улашиш фаол • 2 тур маълумот',c:[1,1,0,0]},{n:'Азизбек',full:'Азизбек Каримов',r:'Фарзанд',s:'Огоҳлантиришга розилик',c:[1,1,0,0]}],
-    meds:[{n:'Шифокор белгилаган дори',t:'08:00',note:'Намуна эслатма',done:false}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal']],
+    meds:[{n:'Шифокор белгилаган дори',ts:['08:00','20:00'],from:dshift(TODAY,-4),days:15,note:'Намуна эслатма',at:'',log:Object.fromEntries([-4,-3,-2,-1].map(k=>[dshift(TODAY,k),k===-2?[0]:[0,1]]))}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal'],['Кун якуни','21:00',1,'sun']],
     goal:{k:'active',steps:6000,min:10},
     ex:[[-6,300],[-4,420],[-3,300],[-1,600],[0,300]].map(([k,sec])=>({d:dshift(TODAY,k),sec,tm:'17:05',demo:1})),salt:false,seen:[],clinic:{n:'Оилавий поликлиника',t:''},a11y:{z:1,hc:false,voice:false,calm:false},
-    chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
+    chats:[],chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
 }
 /* APK бўш ҳолатдан бошланади: намуна шахс ва ўлчовлар фақат веб макетда */
 function blank(){const z={s:0,sec:0,kc:0},d='Билмайман';return{...seed(),demo:false,metrics:[],nid:1,steps:0,walk:z,hist:{},ex:[],water:[],veg:false,hyg:[0,0,0,0],week:[0,0,0,0,0,0,0],sleep:{bed:'22:30',wake:'06:30',done:false},sl:{},
-  profile:{name:'',year:'',sex:'Аёл',region:'',mahalla:'',h:null,w:null,waist:null,diab:d,fbp:d,preg:false,limit:null},sym:{dry:d,thirst:d,tired:d,head:d,sleepy:d},surveys:0,docs:[],garden:[],meals:[],shop:[],fam:[],meds:[],chat:[],
+  profile:{name:'',year:'',sex:'Аёл',region:'',mahalla:'',h:null,w:null,waist:null,diab:d,fbp:d,preg:false,limit:null},sym:{dry:d,thirst:d,tired:d,head:d,sleepy:d},surveys:0,docs:[],garden:[],meals:[],shop:[],fam:[],meds:[],chat:[],chats:[],
   rem:seed().rem.map((r,i)=>[r[0],r[1],i===3?1:0,r[3]])}}
 const fresh=()=>APP?blank():seed();
 const KEY='soglom-maket-5'; let S;
 try{S=JSON.parse(localStorage.getItem(KEY));}catch{} S=S&&S.v===5?{...fresh(),day:'2026-12-23',...S}:fresh();
 if(!APP)S.fam=S.fam.map(f=>f.wait?{...f,wait:0}:f);
+/* эски кўринишдаги дори ёзуви (битта вақт, кунлик белги) доимий курсга айланади */
+S.meds=S.meds.map(m=>m.ts?m:{n:m.n,ts:[m.t],from:S.day,days:0,at:'',note:m.note||'',log:m.done?{[S.day]:[0]}:{}});while(S.rem.length<6)S.rem.push(seed().rem[S.rem.length]);
 /* янги кун: кечаги қадамлар тарихга ўтади, кунлик белгилар тозаланади */
 function roll(){const d=localDay();TODAY=d;if(S.day===d)return false;
   S.hist[S.day]={s:S.steps,w:S.walk,x:S.extra||0,e:eaten()};S.extra=0;const ks=Object.keys(S.hist).sort();while(ks.length>90)delete S.hist[ks.shift()];
   if(dshift(d,-wd(d))!==dshift(S.day,-wd(S.day)))S.week=[0,0,0,0,0,0,0];
-  const h=S.hist[d];delete S.hist[d];S.day=d;S.steps=h?h.s:0;S.walk=h?h.w:{s:0,sec:0,kc:0};S.man=0;S.water=[];S.veg=false;S.hyg=[0,0,0,0];S.sleep.done=false;S.meals=[];S.salt=false;S.meds.forEach(m=>m.done=false);return true}
+  const h=S.hist[d];delete S.hist[d];S.day=d;S.steps=h?h.s:0;S.walk=h?h.w:{s:0,sec:0,kc:0};S.man=0;S.water=[];S.veg=false;S.hyg=[0,0,0,0];S.sleep.done=false;S.meals=[];S.salt=false;const old=dshift(d,-120);S.meds.forEach(m=>Object.keys(m.log).forEach(k=>k<old&&delete m.log[k]));Object.keys(S.mn).forEach(k=>k<dshift(d,-14)&&delete S.mn[k]);return true}
 /* биринчи ҳақиқий ўлчовда намуна қадам ва машқлар олиб ташланади */
 function real(){if(!S.demo)return;S.demo=false;S.hist={};S.ex=S.ex.filter(e=>!e.demo);if(!S.man)S.steps=0;S.week[wd()]=0}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 /* қадам ўлчагич ҳолати */
 const PD={on:false,ok:false,cad:0};
 /* экранлар орасидаги вақтинчалик танловлар */
-const T={gper:7,hist:'all',mode:'fasting',portion:1,food:'',foodCat:'',scan:null,busy:0,scanErr:'',lesson:0,member:0,rec:null,q:'',wk:0,month:+TODAY.slice(5,7),find:'',device:0,edit:0,more:false,last:null};
+const T={mo:{},gper:7,hist:'all',mode:'fasting',portion:1,food:'',foodCat:'',scan:null,busy:0,scanErr:'',lesson:0,member:0,rec:null,q:'',wk:0,month:+TODAY.slice(5,7),find:'',device:0,edit:0,more:false,last:null};
 
 /* ---- ҳисоб-китоб (PROMPT.md 5-бўлим, shared/medical_rules) ---- */
 const OPS={lt:(a,b)=>a<b,gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lte:(a,b)=>a<=b};
@@ -111,7 +113,7 @@ const lamps=s=>`<div class="lamps" role="img" aria-label="Ҳолат: ${(LAMP.fi
 /* умумий ҳолат: охирги ўлчовлар ичидаги энг оғири */
 function overall(){const g=last('glucose'),b=last('bp'),w=last('waist'),l=[];
   if(g)l.push({n:'Глюкоза',e:mstat(g),m:g});if(b)l.push({n:'Қон босими',e:mstat(b),m:b});
-  if(S.profile.h&&S.profile.w)l.push({n:'ТВИ',e:evalBmi(S.profile.h,S.profile.w)});if(w||S.profile.waist)l.push({n:'Бел айланаси',e:evalWaist(w?w.v:S.profile.waist)});
+  if(S.profile.h&&S.profile.w)l.push({n:'Вазн меъёри',e:evalBmi(S.profile.h,S.profile.w)});if(w||S.profile.waist)l.push({n:'Бел айланаси',e:evalWaist(w?w.v:S.profile.waist)});
   const s=['red','yellow','green'].find(c=>l.some(x=>x.e.status===c))||'gray';return{s,l:l.filter(x=>x.e.status===s).sort((a,b)=>!!b.e.urgent-!!a.e.urgent)}}
 /* фаоллик. ккал/дақ = MET × 3.5 × вазн / 200. Машқ 2.5 MET (2024 Adult Compendium, 02140).
    Сенсор қадамлари ўлчанган суръат ва вақтдан, қўлда ёзилгани 100 қадам/дақ (3 MET) деб ҳисобланади */
@@ -138,23 +140,25 @@ const btns=(...b)=>`<div class="btns">${b.join('')}</div>`;
 const info=(t,x,k='',i='shield')=>`<div class="info ${k}"><b>${ic(i,21)}<span>${t}</span></b>${x}</div>`;
 const fld=(l,id,v,o={})=>`<label class="fld"><span>${l}</span>${o.opts?`<select id="${id}">${o.opts.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`}).join('')}</select>`:`<input id="${id}" value="${esc(v)}" type="${o.type==='time'?'text':o.type||'text'}"${o.type==='time'?' class="tin" inputmode="numeric" maxlength="5"':''} autocomplete="off"${o.im?` inputmode="${o.im}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.max?` maxlength="${o.max}"`:''}>`}</label>`;
 const sec=(t,r='')=>`<h2 class="sec"><span>${t}</span>${r}</h2>`;
+/* асосий нарсалар кўриниб туради, қолгани битта тугма ортида */
+const more=(k,h)=>(T.mo[k]?h:'')+btn(T.mo[k]?'Камроқ кўрсатиш':'Яна кўрсатиш',{k:'s',act:'more',arg:k});
 const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
-const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 const DISC='Ушбу илова тиббий ташхис қўймайди ва шифокор рецепти ўрнини босмайди. У соғлом турмуш тарзига риоя қилиш ва кўрсаткичларни кузатиб бориш учун ёрдамчи воситадир.';
 const LOGO=`<span class="lg">${ic('heart',24)}</span>`;
 const ORB=s=>`<svg class="orb" width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="64" cy="60" r="52" fill="#2A7655" opacity=".75"/><circle cx="64" cy="60" r="28" fill="#A3D08F"/><circle cx="15" cy="92" r="8" fill="#DDF0B0"/><path d="M55 69c-2-14 5-20 19-20 1 14-5 21-16 18M54 72c2-8 7-12 12-15" fill="none" stroke="#0E4B35" stroke-width="2.200" stroke-linecap="round"/></svg>`;
 /* чизиқли график: ser=[{c,p:[[кун,қиймат]]}] */
 function chart(ser,lo,hi,days,W=322,H=150,dec=1){
   const L=34,R=8,Tt=10,B=24,x0=dt(TODAY)-(days-1)*DAY,X=d=>L+(dt(d)-x0)/((days-1)*DAY)*(W-L-R),Y=v=>Tt+(hi-v)/(hi-lo)*(H-Tt-B);
-  let g='';for(let i=0;i<4;i++){const v=hi-(hi-lo)*i/3,y=Y(v);g+=`<path d="M${L} ${y}H${W-R}" stroke="#DFE8E2"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+v.toFixed(dec)}</text>`}
+  let g='';for(let i=0;i<4;i++){const v=hi-(hi-lo)*i/3,y=Y(v);g+=`<path d="M${L} ${y}H${W-R}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+v.toFixed(dec)}</text>`}
   const step=days<=7?1:days<=30?7:22;for(let i=days-1;i>=0;i-=step){const d=dshift(TODAY,-i);g+=`<text x="${X(d)}" y="${H-5}" text-anchor="middle">${days<=7?+d.slice(8):+d.slice(8)+'.'+d.slice(5,7)}</text>`}
-  for(const s of ser){g+=`<polyline points="${s.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.200"/>`+s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.600" fill="${s.c}" stroke="#fff"><title>${dshort(p[0])}: ${p[1]}</title></circle>`).join('')}
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График" style="font:11px Inter,'Segoe UI',sans-serif;fill:#587065;overflow:visible">${g}</svg>`;
+  for(const s of ser){g+=`<polyline points="${s.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.200"/>`+s.p.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.600" fill="${s.c}" stroke="var(--card)"><title>${dshort(p[0])}: ${p[1]}</title></circle>`).join('')}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График" style="font:11px Inter,'Segoe UI',sans-serif;fill:var(--mut);overflow:visible">${g}</svg>`;
 }
 const daily=(t,n,k='v')=>{const o={};within(t,n).forEach(m=>o[m.d]=m.bl?Math.round(m.bl.s/m.bl.n):m[k]);return Object.entries(o)};
-function gChart(n,W,H){const p=daily('glucose',n);if(!p.length)return'<p class="sub" style="margin:0">Ҳали ўлчов йўқ</p>';const v=p.map(x=>x[1]);let a=Math.floor(Math.min(...v)),b=Math.ceil(Math.max(...v));if(a===b)b++;return chart([{c:'#176B4B',p}],a,b,n,W,H)}
+function gChart(n,W,H){const p=daily('glucose',n);if(!p.length)return'<p class="sub" style="margin:0">Ҳали ўлчов йўқ</p>';const v=p.map(x=>x[1]);let a=Math.floor(Math.min(...v)),b=Math.ceil(Math.max(...v));if(a===b)b++;return chart([{c:'var(--p)',p}],a,b,n,W,H)}
 const MAN=(c,k,s=180)=>`<svg class="man ${c}" width="${s}" height="${s*1.06}" viewBox="0 0 170 180" aria-hidden="true"><path d="M30 172H140" stroke="${k.g}" stroke-width="2"/><g stroke="${k.b}" stroke-width="11" stroke-linecap="round" fill="none"><path class="a1" d="M70 72 30 90"/><path class="a2" d="M100 72l40 18"/><path class="g1" d="M78 118 58 168"/><path class="g2" d="M92 118l20 50"/></g><rect x="68" y="58" width="34" height="66" rx="15" fill="${k.t}"/><circle class="hd" cx="85" cy="32" r="21" fill="${k.h}"/></svg>`;
-const M1={g:'#8fc3a7',b:'#176B4B',t:'#176B4B',h:'#5F9F68'},M2={g:'#2A7655',b:'#DDF0B0',t:'#A3D08F',h:'#DDF0B0'};
+const M1={g:'#8fc3a7',b:'var(--p)',t:'var(--p)',h:'#5F9F68'},M2={g:'#2A7655',b:'#DDF0B0',t:'#A3D08F',h:'#DDF0B0'};
 const PLATE=s=>{let r=7,g='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*66;g+=`<rect x="${90+Math.cos(a)*d-5}" y="${90+Math.sin(a)*d-2}" width="10" height="4.500" rx="2" fill="${i%11==0?'#9a5b34':i%3?'#C9A35B':'#E0963F'}" transform="rotate(${rnd()*180} ${90+Math.cos(a)*d} ${90+Math.sin(a)*d})"/>`}return`<svg width="${s}" height="${s}" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="88" fill="#fff"/><circle cx="90" cy="90" r="76" fill="#EBD9AE"/>${g}</svg>`};
 const VEG=s=>{let r=11,g='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<30;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*58;g+=`<rect x="${82+Math.cos(a)*d}" y="${84+Math.sin(a)*d}" width="17" height="12" rx="3" fill="${['#4E8B4F','#E08A4A','#C2574A'][i%3]}"/>`}return`<svg width="${s}" height="${s}" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="88" fill="#fff"/><circle cx="90" cy="90" r="76" fill="#CFE0A0"/>${g}</svg>`};
 
