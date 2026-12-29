@@ -29,4 +29,4 @@ w(u('admin.html'),t('src/admin.html'));
 w(u('admin.js'),`${latSrc}\nconst PLANS=${JSON.stringify({tasks:j('content/plans.json').tasks})};\n${t('src/texts.js')}\nconst TEXTS=${JSON.stringify(TEXTS)};\nconst SECTIONS=${JSON.stringify(V.sections)}, BUILTIN=${JSON.stringify(V.items.map(({id,s,t,by})=>({id,s,t,by})))};\n${t('src/admin.js')}`);
 
 // Telegram мини-иловаси: буюртма формаси
-new Function(t('src/buyurtma.js'));for(const f of['buyurtma.html','buyurtma.js'])w(u(f),t('src/'+f));
+new Function(t('src/buyurtma.js'));for(const f of['buyurtma.html','buyurtma.js','maxfiylik.html'])w(u(f),t('src/'+f));

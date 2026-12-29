@@ -69,6 +69,10 @@
     {
       "source": "/buyurtma",
       "destination": "/buyurtma.html"
+    },
+    {
+      "source": "/maxfiylik",
+      "destination": "/maxfiylik.html"
     }
   ]
 }
