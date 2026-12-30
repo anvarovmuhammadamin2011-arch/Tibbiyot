@@ -39,12 +39,13 @@ public class MainActivity extends Activity {
     web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
     web.addJavascriptInterface(new Bridge(), "Native");
     web.setWebViewClient(new WebViewClient() {
-      /* саҳифа фақат ўз файлини юклайди, бошқа ҳеч қандай манзилга сўров кетмайди */
+      /* саҳифа фақат ўз файлини ва YouTube видео расмини юклайди, бошқа ҳеч қандай манзилга сўров кетмайди */
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl(); String sc = String.valueOf(u.getScheme());
         if (sc.equals("data") || sc.equals("blob")) return null;
         if (HOST.equals(u.getHost()) && "/index.html".equals(u.getPath())) try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); } catch (IOException e) { /* пастда 404 */ }
-        if (HOST.equals(u.getHost()) && String.valueOf(u.getPath()).matches("/img/[a-z_]{1,30}\\.webp")) try { return new WebResourceResponse("image/webp", null, getAssets().open(u.getPath().substring(1))); } catch (IOException e) { /* пастда 404 */ }
+        if ("i.ytimg.com".equals(u.getHost()) && "https".equals(sc) && String.valueOf(u.getPath()).matches("/vi/[A-Za-z0-9_-]{11}/mqdefault\\.jpg")) return null; // видео расми, бошқа ташқи манзил йўқ
+        if (HOST.equals(u.getHost()) && String.valueOf(u.getPath()).matches("/img/[a-z0-9_]{1,40}\\.webp")) try { return new WebResourceResponse("image/webp", null, getAssets().open(u.getPath().substring(1))); } catch (IOException e) { /* пастда 404 */ }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
@@ -157,6 +158,10 @@ public class MainActivity extends Activity {
     @JavascriptInterface public boolean reminders(String json, String channel) { try { Reminders.prefs(MainActivity.this).edit().putString("channel", channel).apply(); Reminders.set(MainActivity.this, json); return true; } catch (JSONException e) { return false; } }
     /* дори билдиришномаси: рухсат, 10 сонияли синов, «Ичдим» босилганлар ва билдиришномадан очилган саҳифа */
     @JavascriptInterface public boolean medOk() { return Reminders.ok(MainActivity.this); }
+    @JavascriptInterface public String medInfo() { try { return Reminders.info(MainActivity.this).toString(); } catch (JSONException | RuntimeException e) { return "{}"; } }
+    /* батарея чеклови битта босишда олинади; ойна бўлмаса, созламалар рўйхати очилади */
+    @JavascriptInterface public void batteryOff() { runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", getPackageName(), null))); } catch (RuntimeException e) { battery(); } }); }
+    @JavascriptInterface public void soundSettings() { open(new Intent(Settings.ACTION_SOUND_SETTINGS)); }
     @JavascriptInterface public void noteOn() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) { noteSet = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, R_NOTE); } else noteSettings(); }); }
     @JavascriptInterface public void medTest(String title, String text, String channel) { Reminders.test(MainActivity.this, title, text, channel); }
     @JavascriptInterface public String medSync() { String g = goTo; goTo = ""; try { return new JSONObject().put("taken", Reminders.taken(MainActivity.this)).put("go", g).toString(); } catch (JSONException e) { return "{}"; } }
@@ -204,17 +209,19 @@ public class MainActivity extends Activity {
   static final String AI_PROXY = "https://tibbiyot-eta.vercel.app/api/ai?model=";
   private void post(int id, String model, String body) {
     if (!model.matches("[a-z0-9.-]{3,60}")) { js("onAi", id, 400, ""); return; }
-    String k = Secret.get(this, ""); boolean proxy = (k == null);
+    // voice — серверимиз ўзи овоз моделини танлайди; …-tts — фойдаланувчининг ўз калити билан
+    String k = model.equals("voice") ? null : Secret.get(this, ""); boolean proxy = (k == null), tts = model.endsWith("-tts"); int max = tts || proxy && model.equals("voice") ? 8_000_000 : 1_000_000;
+    if (tts && proxy) { js("onAi", id, 400, ""); return; }
     HttpURLConnection c = null; int code = 0; String out = "";
     try {
-      c = (HttpURLConnection) new URL(proxy ? AI_PROXY + model : "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").openConnection();
+      c = (HttpURLConnection) new URL(proxy ? AI_PROXY + model : tts ? "https://generativelanguage.googleapis.com/v1beta/interactions" : "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").openConnection();
       c.setRequestMethod("POST"); c.setConnectTimeout(15000); c.setReadTimeout(60000); c.setDoOutput(true); c.setInstanceFollowRedirects(false);
       c.setRequestProperty("Content-Type", "application/json"); if (!proxy) c.setRequestProperty("x-goog-api-key", k);
       else { String g = GAuth.token(this); if (g != null) c.setRequestProperty("Authorization", "Bearer " + g); }
       byte[] d = body.getBytes(StandardCharsets.UTF_8); c.setFixedLengthStreamingMode(d.length);
       try (OutputStream o = c.getOutputStream()) { o.write(d); }
       code = c.getResponseCode();
-      try (InputStream i = code < 400 ? c.getInputStream() : c.getErrorStream()) { if (i != null) { ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] f = new byte[8192]; int n; while ((n = i.read(f)) > 0 && b.size() < 1_000_000) b.write(f, 0, n); out = b.toString("UTF-8"); } }
+      try (InputStream i = code < 400 ? c.getInputStream() : c.getErrorStream()) { if (i != null) { ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] f = new byte[8192]; int n; while ((n = i.read(f)) > 0 && b.size() < max) b.write(f, 0, n); out = b.toString("UTF-8"); } }
     } catch (IOException e) { code = 0; out = ""; } finally { if (c != null) c.disconnect(); }
     js("onAi", id, code, out);
   }

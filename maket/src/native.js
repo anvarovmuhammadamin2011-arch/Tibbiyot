@@ -30,8 +30,10 @@ function syncSteps(){if(!stepsNative())return false;const j=JSON.parse(N.steps()
   return was!==PD.on||had!==S.walk.s>0}
 window.onSteps=ok=>{syncSteps();if(ok){S.week[wd()]=S.week[wd()]||0;upd();toast('Қадам санаш ёқилди')}else noSensor(1)};
 window.onResumeApp=()=>{gU=undefined;if(!T.gOn)gCfg();roll();syncSteps();loadNews();blResume();const g=medSync();if(g)go(g);else if(SC[cur])draw(1)};
-window.onPauseApp=()=>{blPause();save()};
-window.onNotify=ok=>{if(!ok)toast('Билдиришномага рухсат берилмади');if(cur==='meds'||cur==='home')draw(1)};
+window.onPauseApp=()=>{hush();blPause();save()};
+window.onNotify=ok=>{if(!ok)toast('Билдиришномага рухсат берилмади');if(cur==='meds'||cur==='home')draw(1);if(ok&&T.batAsk)batAsk()};
+/* батарея чеклови хабарни кечиктиради: дори қўшилганда бир марта сўралади */
+function batAsk(){T.batAsk=0;if(medInfo().bat===false&&!$('#ov'))sheet('Эслатма кечикмасин',`<p>Телефон батареяни тежаш учун дори хабарини кечиктириши мумкин. Кейинги ойнада «Рухсат бериш»ни босинг.</p>${btns(btn('Давом этиш',{act:'batteryOff'}),btn('Кейинроқ',{k:'s',act:'close'}))}`)}
 window.onNoApp=()=>toast('Бу амал учун телефонда илова топилмади');
 window.onBack=()=>{if($('#pock'))return true;if($('#ov')){closeOv();return true}if(cur==='home'||cur==='welcome')return false;if(TABS.some(t=>t[1]===cur)&&!stack.length){go('home',false);return true}A.back();return true};
 
@@ -45,6 +47,8 @@ function pushRem(){if(!APP||!S.onboard)return;const l=REMI.map(i=>[S.rem[i],i]).
 let newsKey='';function pushNews(){if(!APP||!S.onboard)return;const k=S.news+S.lang;if(k!==newsKey){newsKey=k;N.newsJob(!!S.news,S.lang,lng('Янгиликлар'))}}
 /* билдиришномада «Ичдим» босилган бўлса, шу ерда қайд этилади; билдиришномадан кирилса, дорилар очилади */
 const medKey=(m,t)=>`${m.from}|${t}|${m.n}`, medBad=()=>APP&&N.medOk()===false;
+/* телефон созламалари: {next, ok, exact, bat, bg, vol}; браузерда ва эски APK'да бўш */
+const medInfo=()=>{if(!APP)return{};try{return JSON.parse(N.medInfo())||{}}catch{return{}}};
 function medSync(){if(!APP)return'';let r;try{r=JSON.parse(N.medSync())}catch{return''}
   (r.taken||[]).forEach(({d,k})=>S.meds.forEach(m=>m.ts.forEach((t,j)=>{if(medKey(m,t)!==k||!medOn(m,d))return;const l=m.log[d]||(m.log[d]=[]);if(!l.includes(j))l.push(j)})));
   save();return r.go==='meds'&&S.onboard?'meds':''}

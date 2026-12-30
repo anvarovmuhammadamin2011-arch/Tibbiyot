@@ -14,9 +14,9 @@ import org.json.*;
  */
 public class Reminders extends BroadcastReceiver {
   // CH янгиланди: Android канал яратилгандан кейин унинг товушини ўзгартирмайди, шунинг учун янги ном
-  static final String CH = "reminders2", OLDCH = "reminders", MED = "meds1", P = "uz.soglom.hayot.";
+  static final String CH = "reminders2", OLDCH = "reminders", MED = "meds2", OLDMED = "meds1", P = "uz.soglom.hayot.";
   static final String ACT = P + "REMIND", DONE = P + "DONE", LATER = P + "LATER", AGAIN = P + "AGAIN", TEST = P + "TEST";
-  static final long MIN = 60_000L, LATE = 180 * MIN; // телефон ўчиқ бўлган бўлса, 3 соатгача кечиккан дори ҳам айтилади
+  static final long MIN = 60_000L, LATE = 180 * MIN, FRESH = 10 * MIN; // телефон ўчиқ бўлган бўлса, 3 соатгача кечиккан дори ҳам айтилади
   static SharedPreferences prefs(Context c) { return c.getSharedPreferences("rem", Context.MODE_PRIVATE); }
 
   static JSONArray list(Context c) { return arr(c, "list"); }
@@ -30,15 +30,16 @@ public class Reminders extends BroadcastReceiver {
     AlarmManager am = c.getSystemService(AlarmManager.class);
     for (int i = 0; i < o.length(); i++) { am.cancel(pi(c, o.getJSONObject(i).getInt("id"))); String k = key(o.getJSONObject(i)); had.add(k); if (!k.isEmpty() && !open.contains(k)) clear(c, k); }
     prefs(c).edit().putString("list", n.toString()).apply();
-    // ҳозиргина киритилган дорининг ўтиб кетган вақти «кечикди» деб айтилмайди
-    for (int i = 0; i < n.length(); i++) { JSONObject x = n.getJSONObject(i); if (!key(x).isEmpty() && !had.contains(key(x))) { String d = due(x); if (d != null) first(c, d + "|" + key(x)); } }
+    // янги киритилган дорининг вақти ҳозир ёки 10 дақиқа ичида ўтган бўлса, дарҳол айтилади, ундан эскиси айтилмайди
+    for (int i = 0; i < n.length(); i++) { JSONObject x = n.getJSONObject(i); if (!key(x).isEmpty() && !had.contains(key(x))) { long d = dueAt(x); if (d > 0 && d < System.currentTimeMillis() - FRESH) first(c, When.day(d, TimeZone.getDefault()) + "|" + key(x)); } }
     all(c);
   }
   static synchronized void all(Context c) { JSONArray l = list(c); for (int i = 0; i < l.length(); i++) next(c, l.optJSONObject(i)); late(c); }
 
   /** Вақти ўтган, лекин ҳали айтилмаган ва ичилмаган дорилар */
   static synchronized void late(Context c) { JSONArray l = list(c); for (int i = 0; i < l.length(); i++) { JSONObject o = l.optJSONObject(i); if (!key(o).isEmpty()) med(c, o, due(o)); } }
-  private static String due(JSONObject o) { long d = When.due(System.currentTimeMillis(), o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault(), LATE); return d < 0 ? null : When.day(d, TimeZone.getDefault()); }
+  private static long dueAt(JSONObject o) { return When.due(System.currentTimeMillis(), o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault(), LATE); }
+  private static String due(JSONObject o) { long d = dueAt(o); return d < 0 ? null : When.day(d, TimeZone.getDefault()); }
   private static void med(Context c, JSONObject o, String day) {
     if (day == null || day.equals(o.optString("done")) || !first(c, day + "|" + key(o))) return;
     show(c, o, day); again(c, key(o), day, 15);
@@ -50,8 +51,8 @@ public class Reminders extends BroadcastReceiver {
     prefs(c).edit().putString("shown", n.put(mark).toString()).apply(); return true;
   }
 
-  static PendingIntent pi(Context c, int id) { return PendingIntent.getBroadcast(c, id, new Intent(c, Reminders.class).setAction(ACT).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
-  private static PendingIntent act(Context c, String a, String k, String day) { return PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(a).setData(Uri.fromParts("med", k, null)).putExtra("k", k).putExtra("day", day), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
+  static PendingIntent pi(Context c, int id) { return PendingIntent.getBroadcast(c, id, new Intent(c, Reminders.class).setAction(ACT).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
+  private static PendingIntent act(Context c, String a, String k, String day) { return PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(a).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).setData(Uri.fromParts("med", k, null)).putExtra("k", k).putExtra("day", day), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
   private static PendingIntent openApp(Context c, boolean med) { Intent i = new Intent(c, MainActivity.class); if (med) i.putExtra("go", "meds"); return PendingIntent.getActivity(c, med ? 3 : 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
 
   static void next(Context c, JSONObject o) {
@@ -69,7 +70,7 @@ public class Reminders extends BroadcastReceiver {
   private static void again(Context c, String k, String day, int min) { alarm(c, System.currentTimeMillis() + min * MIN, act(c, AGAIN, k, day), false); }
   static void test(Context c, String title, String text, String channel) {
     prefs(c).edit().putString("tt", title).putString("tx", text).putString("medch", channel).apply();
-    alarm(c, System.currentTimeMillis() + 10_000L, PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(TEST), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT), true);
+    alarm(c, System.currentTimeMillis() + 10_000L, PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(TEST).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT), true);
   }
   private static void clear(Context c, String k) { c.getSystemService(NotificationManager.class).cancel(k, 1); c.getSystemService(AlarmManager.class).cancel(act(c, AGAIN, k, "")); }
 
@@ -94,17 +95,29 @@ public class Reminders extends BroadcastReceiver {
   static synchronized JSONArray taken(Context c) { JSONArray t = arr(c, "taken"); prefs(c).edit().remove("taken").apply(); return t; }
   static boolean ok(Context c) { NotificationManager nm = c.getSystemService(NotificationManager.class); NotificationChannel h = nm.getNotificationChannel(MED); return nm.areNotificationsEnabled() && (h == null || h.getImportance() != NotificationManager.IMPORTANCE_NONE); }
 
+  /** Хабар нега келмаслиги мумкинлиги: илова шунга қараб нимани ёқиш кераклигини айтади */
+  static JSONObject info(Context c) throws JSONException {
+    JSONArray l = list(c); long now = System.currentTimeMillis(), next = 0;
+    for (int i = 0; i < l.length(); i++) { JSONObject o = l.optJSONObject(i); if (key(o).isEmpty()) continue; long t = When.next(now, o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault()); if (t > 0 && (next == 0 || t < next)) next = t; }
+    ActivityManager a = c.getSystemService(ActivityManager.class); android.media.AudioManager v = c.getSystemService(android.media.AudioManager.class);
+    return new JSONObject().put("next", next).put("ok", ok(c)).put("exact", Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms())
+        .put("bat", c.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName())).put("bg", Build.VERSION.SDK_INT < 28 || !a.isBackgroundRestricted()).put("vol", v.getStreamVolume(android.media.AudioManager.STREAM_ALARM) > 0);
+  }
+
   /** day: null — оддий эслатма, "" — синов, бўлмаса дори куни */
   static void show(Context c, JSONObject o, String day) {
     NotificationManager nm = c.getSystemService(NotificationManager.class); boolean med = day != null; String id = med ? MED : CH, k = key(o);
     NotificationChannel ch = new NotificationChannel(id, med ? o.optString("ch", "Дори") : prefs(c).getString("channel", "Эслатмалар"), NotificationManager.IMPORTANCE_HIGH);
     ch.enableVibration(true); ch.setVibrationPattern(med ? new long[]{0, 600, 300, 600, 300, 600} : new long[]{0, 400, 200, 400}); ch.enableLights(true);
-    ch.setSound(android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION),
-        new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+    // дори будильник овозида чалинади: телефон «овозсиз» ҳолатда бўлса ҳам эшитилади
+    Uri tone = android.media.RingtoneManager.getDefaultUri(med ? android.media.RingtoneManager.TYPE_ALARM : android.media.RingtoneManager.TYPE_NOTIFICATION);
+    if (tone == null) tone = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+    ch.setSound(tone,
+        new android.media.AudioAttributes.Builder().setUsage(med ? android.media.AudioAttributes.USAGE_ALARM : android.media.AudioAttributes.USAGE_NOTIFICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
     nm.createNotificationChannel(ch);
-    try { nm.deleteNotificationChannel(OLDCH); } catch (RuntimeException e) { /* эски товушсиз канал тозаланади */ }
+    try { nm.deleteNotificationChannel(OLDCH); nm.deleteNotificationChannel(OLDMED); } catch (RuntimeException e) { /* эски товушсиз канал тозаланади */ }
     // дори номи қулфланган экранда кўринмайди
-    Notification.Builder b = new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setColor(0xFF176B4B).setAutoCancel(true).setContentIntent(openApp(c, med)).setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE)
+    Notification.Builder b = new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setColor(0xFF176B4B).setAutoCancel(true).setContentIntent(openApp(c, med)).setCategory(med ? Notification.CATEGORY_ALARM : Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE)
         .setPublicVersion(new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setContentTitle(o.optString("title")).build())
         .setContentTitle(o.optString("title")).setContentText(o.optString("text")).setStyle(new Notification.BigTextStyle().bigText(o.optString("text"))).setShowWhen(true);
     if (!k.isEmpty()) { Icon ic = Icon.createWithResource(c, R.drawable.ic_note); b.addAction(new Notification.Action.Builder(ic, o.optString("ok"), act(c, DONE, k, day)).build()).addAction(new Notification.Action.Builder(ic, o.optString("later"), act(c, LATER, k, day)).build()); }

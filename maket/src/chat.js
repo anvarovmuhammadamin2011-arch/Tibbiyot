@@ -19,7 +19,10 @@ Reply with JSON only: {"say":"<answer>","go":"<one id or empty>","sos":false}. "
 /* жавоб текширилади: дори, доза ва ҳозир мумкин бўлмаган машқ маслаҳати экранга чиқмайди */
 const DOSE=/\d\s*(мг|мкг|mg|mcg)(?![а-яёa-z])|таблетк|капсула|антибиотик|инсулин|метформин|парацетамол|ибупрофен|аспирин|анальгин|цитрамон|каптоприл|эналаприл|лозартан|амлодипин|нурофен|статин(?![а-яё])/i;
 const MOVE=/машқ|югур|гимнастик|упражн|трениров|пробеж/i, KCAL=/ккал|калори|озиш|вазн ташла|похуд/i;
-function parseChat(text){const r=aiJson(text);if(typeof r?.say!=='string')return null;const t=r.say.replace(/[*_#`]+/g,'').trim().slice(0,900);if(!t||/[а-яёўқғҳ][a-z]|[a-z][а-яёўқғҳ]/i.test(t))return null;
+/* модель баъзан кирилл сўзга лотин ҳарф қўшиб юборади («қisқа»): сўзнинг ярмидан кўпи кирилл бўлса, тузатилади */
+const MIX={a:'а',b:'б',c:'с',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з'};
+const unmix=t=>t.replace(/[a-zа-яёўқғҳ]+/gi,w=>{const l=w.match(/[a-z]/gi)?.length||0;return l&&l*2<=w.length?w.replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/[a-z]/gi,c=>{const x=MIX[c.toLowerCase()]||c;return c===c.toLowerCase()?x:x.toUpperCase()}):w});
+function parseChat(text){const r=aiJson(text);if(typeof r?.say!=='string')return null;const t=unmix(r.say.replace(/[*_#`]+/g,'')).trim().slice(0,900);if(!t||/[а-яёўқғҳ][a-z]|[a-z][а-яёўқғҳ]/i.test(t))return null;
   if(r.sos===true)return[...SOS];if(DOSE.test(t))return[...NODOSE];
   if(S.profile.preg&&(MOVE.test(t)||KCAL.test(t)))return['ai','Ҳомиладорликда илова машқ ва овқат режасини бермайди. Шифокорингиз билан гаплашинг.'];
   if(noEx()&&MOVE.test(t))return['ai','Ҳозирги ҳолатингизда илова машқ тавсия қилмайди. Аввал шифокор билан гаплашинг.'];
@@ -30,7 +33,7 @@ const chatBody=()=>{const h=S.chat.filter(m=>m[6]).slice(-7);while(h.length&&h[0
 const chatPush=(...m)=>{S.chat.push(...m);if(S.chat.length>100)S.chat.splice(0,S.chat.length-100)};
 /* қайта чизилганда ёзилаётган матн (T.cq) ва клавиатура йўқолмайди */
 const chatEnd=()=>{if(cur!=='assistant')return save();const f=document.activeElement?.id==='cq';draw();if(f)$('#cq').focus({preventScroll:true});const b=$('#body');b.scrollTop=b.scrollHeight};
-const chatSay=m=>say(m[1]);
+const chatSay=m=>voice(m[1]);
 const NEEDKEY='Бугунги умумий чегара тугади. Ўз Gemini’нгизни уласангиз, давом этади.';
 function chatAi(q,voice){if(T.cBusy)return toast('Аввалги саволга жавоб келяпти');const me=['me',q.slice(0,1000),0,0,0,0,1],st=S;chatPush(me);const id=T.cBusy=Date.now();chatEnd();
   aiAsk(chatBody(),parseChat,NEEDKEY,CHAT_MODELS,CHAT_MS).then(r=>r,e=>{me[6]=0;const t=typeof e==='string'?e:'Хизмат жавоб бермади. Кейинроқ уриниб кўринг.',k=APP&&(t===NEEDKEY||ownKey()&&t.startsWith('Калит'));return k?['ai',t,'go','aikey',0,'Ўз Gemini’мни улаш']:['ai',t]}).then(r=>{if(T.cBusy!==id)return;T.cBusy=0;if(S!==st)return;
@@ -60,7 +63,7 @@ const A4={
   if(APP&&!ownKey()&&!gUser())sheet('Ўз Gemini’нгизни улайсизми?',`<p>Google ҳисобингиздан бепул калит олсангиз, AI айнан сизнинг Gemini’нгиз орқали ишлайди. Уламасангиз ҳам суҳбат илова хизмати орқали ишлайверади.</p>${btns(btn('Ўз Gemini’мни улаш',{go:'aikey'}),btn('Ҳозирча шундай ишлатиш',{k:'s',act:'close'}))}`)},
  chatNo(){S.aiChat=0;const p=T.pq;T.pq=null;T.cBusy=0;closeOv();upd();if(p)A.ask1(p.q,p.v)},
  chatT(){if(S.aiChat===1){S.aiChat=0;T.cBusy=0;upd();toast('AI суҳбат ўчирилди')}else A.chatAsk()},
- chatRead(i){hush();if(!chatSay(S.chat[i]))toast(NOVOICE)},
+ chatRead(i){if(vNow||$('.vload'))return hush();chatSay(S.chat[i])},
  chatNew(){if(!S.chat.length)return $('#cq')?.focus();hush();chatKeep();draw()},
  chatHist(){const l=S.chats||[],it=(n,m,d,del)=>`<div class="hrow"><button data-act="chatOpen" data-arg="${n}"><b class="notr">${esc(chatName(m))}</b><small>${d===TODAY?'Бугун':ddot(d)}</small></button>${del?`<button class="icb" data-act="chatDel" data-arg="${n}" aria-label="Ўчириш">${ic('trash',20)}</button>`:''}</div>`;
   sheet('Суҳбатлар',`${btn('Янги суҳбат',{k:'f',i:'compose',act:'chatNew2'})}${S.chat.length?it(-1,S.chat,TODAY,1):''}${l.map((c,i)=>it(i,c.m,c.d,1)).join('')}${S.chat.length||l.length?'':'<p>Ҳали суҳбат йўқ.</p>'}<p class="hnt">Суҳбатлар фақат шу қурилмада сақланади.</p>`);$('#ov').classList.add('side')},

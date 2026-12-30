@@ -33,6 +33,14 @@ test('созланмаган бўлса ўчиқ, логда шахсий маъ
   process.env.GOOGLE_CLIENT_SECRET = ''; assert.deepEqual(await (await get('cfg')).json(), { on: false }); assert.equal((await get('ch=' + ver()[1])).status, 503); assert.equal((await post({})).status, 503); Object.assign(process.env, EV); assert.deepEqual(await (await get('cfg')).json(), { on: true });
   assert.ok(!/d@x|Дилором|12345678/.test(logs.join()));
 });
+test('AI овози: иккинчи модель, товуш ва чекланган матн', async () => {
+  process.env.GEMINI_API_KEY = 'k'; const seen = [], A = 'A'.repeat(1000), old = console.error, log = []; console.error = (...a) => log.push(a.join(' '));
+  const ask = b => ai.POST(new Request(H + '/api/ai?model=voice', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b) }));
+  globalThis.fetch = async (u, o) => { const b = JSON.parse(o.body); seen.push([u.split('/').pop(), b.model]); return b.model.includes('lite') ? new Response('{}', { status: 503 }) : Response.json({ steps: [{ type: 'model_output', content: [{ type: 'audio', data: A }] }] }); };
+  const r = await ask({ text: 'Салом' }); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { type: 'audio', data: A }); assert.deepEqual(seen, [['interactions', 'gemini-3.8-flash-lite-tts'], ['interactions', 'gemini-3.8-flash-tts']]);
+  for (const b of [{}, { text: ' ' }, { text: 'а'.repeat(701) }, 'x']) assert.equal((await ask(b)).status, 400);
+  globalThis.fetch = async () => new Response('{}', { status: 429 }); assert.equal((await ask({ text: 'Маҳфий гап' })).status, 429); assert.ok(!log.join().includes('Маҳфий')); console.error = old;
+});
 test('AI: ҳар ҳисобга алоҳида чек, кирмаганга ҳам ишлайди', async () => {
   process.env.GEMINI_API_KEY = 'k'; globalThis.fetch = async () => new Response('{}'); const ask = t => ai.POST(new Request(H + '/api/ai?model=gemini-3.5-flash-lite', { method: 'POST', headers: t ? { authorization: 'Bearer ' + t } : {}, body: '{}' })).then(r => r.status);
   const a = g.token('11111'), b = g.token('22222'); for (let i = 0; i < 100; i++) assert.equal(await ask(a), 200); assert.equal(await ask(a), 429); assert.equal(await ask(b), 200); assert.equal(await ask(), 200); assert.equal(await ask('sohta'), 200);

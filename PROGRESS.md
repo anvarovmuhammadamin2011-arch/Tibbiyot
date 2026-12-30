@@ -193,3 +193,11 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Telefon o'chiq bo'lgan bo'lsa, 3 soatgacha kechikkan dori yongandan keyin aytiladi, undan eskisi aytilmaydi. Har dori vaqti bir marta (`shown`).
 - Ruxsat o'chiq bo'lsa, bosh sahifa va dori sahifasi ogohlantiradi. 10 soniyalik sinov tugmasi bor. Dori nomi qulflangan ekranda ko'rinmaydi.
 - Tekshirildi: `Reminders.java` mantig'i soxta soat va soxta Android sinflari bilan kompyuterda, `planTest()` 96, `chatTest()` 132, `logic()` 78, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon.
+
+## 2026-12-30: APK 2.7, dori eslatmasi, AI ovozi, haqiqiy video va rasmlar
+- Dori: joriy daqiqaga (yoki 10 daqiqagacha oldinga) qo'yilgan vaqt endi o'tkazib yuborilmaydi, darhol keladi. Xabar budilnik ovozida chalinadi. Dori sahifasida keyingi xabar vaqti, batareya cheklovi va budilnik ovozi haqida ogohlantirish bor.
+- AI ovozi: Gemini TTS (`/api/ai?model=voice`), kelmasa telefon ovozi o'qiydi. Matn logga yozilmaydi, rozilik berilmasa yuborilmaydi.
+- Mashqlar: YouTube'dagi ko'p ko'rilgan 22 ta video, ko'rishlar soni 2026-12-30 holatida.
+- Chizmalar o'rniga erkin litsenziyali haqiqiy rasmlar; mualliflar «Rasmlar» sahifasida. Bug'da sabzi va duxovkada karam uchun tayyor taom rasmi topilmadi, mahsulotning o'zi turibdi.
+- Tekshirilgan: brauzerda 114 + 137 + 78 ta sinov, 3 tilda 577 tadan ekran, `npm test` 24, eslatma jadvali JVM'da.
+- Tekshirilmagan: haqiqiy telefonda dori xabari; haqiqiy Gemini ovozi (server yangilangandan keyin).

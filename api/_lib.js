@@ -1,7 +1,7 @@
 // Админ қисми: кириш, текширув ва сақлаш. Фойдаланувчи маълумоти бу ерга умуман келмайди.
 import { createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 
-export const TYPES = ['news', 'weather', 'advice', 'warn', 'veg'], SECTIONS = ['life', 'food', 'weight', 'care'];
+export const TYPES = ['news', 'weather', 'advice', 'warn', 'veg'], SECTIONS = ['gym', 'life', 'food', 'weight', 'care'];
 export const EMPTY = { items: [], videos: [], off: [], texts: {}, app: null };
 /* maket/src/texts.js'даги билан бир хил (синов солиштиради) */
 export const APKURL = /^https:\/\/(github\.com\/anvarovmuhammadamin2011-arch\/Tibbiyot\/releases\/(?!.*\.\.)[\w.\/-]{1,150}|tibbiyot-eta\.vercel\.app\/[\w-][\w.-]{0,80}\.apk)$/;
@@ -47,7 +47,7 @@ export function validate(j) {
   const items = j.items.map((x, i) => { const w = `${i + 1}-ёзув`, r = { id: one(w, x?.id, /^[\w-]{1,40}$/), type: TYPES.includes(x?.type) ? x.type : bad(w, 'тури нотўғри'), t: text(w + ' сарлавҳаси', x?.t, 120, true), b: text(w + ' матни', x?.b, 2000, true), from: x?.from ?? '', to: x?.to ?? '', pub: x?.pub === true };
     if (!okDate(r.from) || !okDate(r.to)) bad(w, 'санаси нотўғри'); else if (r.from && r.to && r.to < r.from) bad(w, 'тугаш санаси бошланишдан олдин'); return r; });
   ids.clear();
-  const videos = j.videos.map((x, i) => { const w = `${i + 1}-видео`, min = +x?.min || 0; return { id: one(w, x?.id, /^[\w-]{11}$/), s: SECTIONS.includes(x?.s) ? x.s : bad(w, 'бўлими нотўғри'), l: x?.l === 'ru' ? 'ru' : 'uz', min: min >= 0 && min <= 600 ? Math.round(min) : bad(w, 'давомийлиги нотўғри'), by: typeof x?.by === 'string' ? x.by.trim().slice(0, 60) : '', t: text(w + ' номи', x?.t, 120, true), pub: x?.pub === true }; });
+  const videos = j.videos.map((x, i) => { const w = `${i + 1}-видео`, min = +x?.min || 0; return { id: one(w, x?.id, /^[\w-]{11}$/), s: SECTIONS.includes(x?.s) ? x.s : bad(w, 'бўлими нотўғри'), l: ['ru', 'en'].includes(x?.l) ? x.l : 'uz', min: min >= 0 && min <= 600 ? Math.round(min) : bad(w, 'давомийлиги нотўғри'), by: typeof x?.by === 'string' ? x.by.trim().slice(0, 60) : '', t: text(w + ' номи', x?.t, 120, true), pub: x?.pub === true }; });
   const off = [...new Set(j.off)]; if (off.some(x => typeof x !== 'string' || !/^[\w-]{11}$/.test(x))) bad('Яширилган видео', 'белгиси нотўғри');
   const texts = {}, tk = Object.entries(j.texts && typeof j.texts === 'object' && !Array.isArray(j.texts) ? j.texts : {});
   if (tk.length > 150) return { err: ['Матнлар 150 тадан ошмасин'] };
