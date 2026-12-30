@@ -109,8 +109,12 @@ def test_every_band_message_exists_and_names_no_diagnosis():
 
 
 def test_foods_match_formula_vectors():
-    foods = load("foods/foods.json")["items"]
-    assert [f["kcal"] for f in foods] == [c["kcal"] for c in CALC["meals"][:5]]
+    # ro'yxat o'sib boradi, shuning uchun taomlar tartib bilan emas, id bilan topiladi
+    items = load("foods/foods.json")["items"]
+    foods = {f["id"]: f["kcal"] for f in items}
+    assert len(foods) == len(items)
+    ids = ["palov", "somsa", "shorva", "oq_non", "salat"]
+    assert [foods[i] for i in ids] == [c["kcal"] for c in CALC["meals"][:5]]
 
 
 def test_local_day_and_week():

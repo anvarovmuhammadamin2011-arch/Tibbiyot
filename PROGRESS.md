@@ -217,5 +217,5 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Cheklov: sozlamalardan «Majburiy to'xtatish» bosilsa, Android ilova qayta ochilguncha hech qanday xabarni o'tkazmaydi. Yopiq saytga xabar kelmaydi, bu faqat APK'da ishlaydi.
 - Video butun ekranda ochiladi: APK'da yotiq holatda, saytda butun oyna.
 - AI skaneri, retsept va likopcha sahifalarida haqiqiy fotolar har 3,5 soniyada almashadi. Harakat o'chirilgan bo'lsa, silliq o'tishsiz almashadi.
-- 28 ta rasm (skanerdagi 5 taom, mevalar, ayrim taomlar) 960×640 da; qolgan 49 tasi, jumladan retsept rasmlari, hali 480×320 (manba va mualliflar: `shared/menu/photos.json`).
+- 77 rasmdan 70 tasi 960×640 da (28 tasi 2.9 da, 42 tasi 2.9.1 da); Flickr'dan olingan 7 tasi (chalop, moshxo'rda va b.) hali 480×320 (manba va mualliflar: `shared/menu/photos.json`).
 - Sinalmagan: haqiqiy telefonda yopiq holat, ishlab chiqaruvchi sozlama oynalari.
