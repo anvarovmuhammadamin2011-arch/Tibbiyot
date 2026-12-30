@@ -11,7 +11,9 @@ const files=(d,e)=>fs.readdirSync(d,{recursive:true}).map(f=>path.join(d,f)).fil
 fs.rmSync(B,{recursive:true,force:true});for(const d of['gen','cls','test','dex','assets'])fs.mkdirSync(path.join(B,d),{recursive:true});
 run(process.execPath,[path.join(R,'maket/build.mjs')]);
 const html=fs.readFileSync(path.join(R,'maket/index.html'),'utf8').replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/,'').replace(/<meta name="claude:search"[^>]*>\n?/,'').replace('<body>','<body class="app">');
-if(html.includes('fonts.googleapis'))throw Error('ташқи ҳавола қолди');fs.writeFileSync(path.join(B,'assets/index.html'),html);fs.cpSync(path.join(R,'maket/img'),path.join(B,'assets/img'),{recursive:true});
+if(html.includes('fonts.googleapis'))throw Error('ташқи ҳавола қолди');fs.writeFileSync(path.join(B,'assets/index.html'),html);
+// aapt2 Windows'да ички папкани «assets/img\\x» деб ёзади ва телефон расмни тополмайди, шунинг учун расмлар jar билан қўшилади
+const P=path.join(B,'pics');fs.cpSync(path.join(R,'maket/img'),path.join(P,'assets/img'),{recursive:true});
 // қадам ва уйқу ҳисоби синови
 run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog','Ver','HrPacket','When'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
 for(const c of['StepLogTest','SleepLogTest','VerTest','HrPacketTest','WhenTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
@@ -19,7 +21,9 @@ run(T('aapt2'),['compile','--dir',path.join(D,'res'),'-o',path.join(B,'res.zip')
 run(T('aapt2'),['link','-I',jar,'--manifest',path.join(D,'AndroidManifest.xml'),'-A',path.join(B,'assets'),'--java',path.join(B,'gen'),'-o',path.join(B,'base.apk'),path.join(B,'res.zip')]);
 run(J('javac'),['-encoding','UTF-8','-Xlint:-options','-source','11','-target','11','-classpath',jar,'-d',path.join(B,'cls'),...files(path.join(D,'src'),'.java'),...files(path.join(B,'gen'),'.java')]);
 run(J('java'),['-cp',lib('d8'),'com.android.tools.r8.D8','--release','--min-api','26','--lib',jar,'--output',path.join(B,'dex'),...files(path.join(B,'cls'),'.class')]);
-run(J('jar'),['uf0',path.join(B,'base.apk'),'-C',path.join(B,'dex'),'classes.dex']);
+run(J('jar'),['uf0',path.join(B,'base.apk'),'-C',path.join(B,'dex'),'classes.dex','-C',P,'assets/img']);
+const names=new Set(x(J('jar'),['tf',path.join(B,'base.apk')],{encoding:'utf8'}).split(/\r?\n/)),lost=fs.readdirSync(path.join(R,'maket/img')).filter(f=>!names.has('assets/img/'+f));
+if(lost.length||[...names].some(n=>n.includes('\\')))throw Error('APK ичида расм йўли нотўғри: '+lost.slice(0,5));
 run(T('zipalign'),['-f','-p','4',path.join(B,'base.apk'),path.join(B,'aligned.apk')]);
 // имзо калити git'га тушмайди (android/keys). Йўқолса, эски ўрнатилган иловани янгилаб бўлмайди
 const K=path.join(D,'keys'),ks=path.join(K,'release.p12'),pw=path.join(K,'password.txt');

@@ -19,7 +19,7 @@ public class MedService extends Service {
   /** Дори бўлса ёқади, қолмаса ўчиради */
   static void sync(Context c) {
     Intent i = new Intent(c, MedService.class);
-    if (Reminders.nextMed(c) == 0) { c.stopService(i); return; }
+    if (Reminders.soon(c) == 0) { c.stopService(i); return; }
     try { c.startForegroundService(i); } catch (RuntimeException e) { /* фондан бошлаш тақиқланган: будильник барибир ишлайди */ }
   }
 
@@ -30,7 +30,7 @@ public class MedService extends Service {
   }
 
   @Override public int onStartCommand(Intent i, int flags, int id) {
-    long next = Reminders.nextMed(this);
+    long next = Reminders.soon(this);
     try {
       if (Build.VERSION.SDK_INT >= 34) startForeground(NOTE, note(next), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(NOTE, note(next));
     } catch (RuntimeException e) { stopSelf(); return START_NOT_STICKY; }
@@ -40,7 +40,7 @@ public class MedService extends Service {
     return START_STICKY;
   }
   private void check() {
-    Reminders.late(this); long next = Reminders.nextMed(this);
+    Reminders.late(this); long next = Reminders.soon(this);
     if (next == 0) { end(); return; }
     String was = shown; Notification n = note(next); if (!was.equals(shown)) getSystemService(NotificationManager.class).notify(NOTE, n);
     tick.postDelayed(this::check, 60_000);

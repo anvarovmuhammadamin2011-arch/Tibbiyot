@@ -37,12 +37,12 @@ function seed(){
   return {v:5,day:TODAY,demo:true,man:0,lang:'cy',onboard:false,profile:{name:'Дилором Каримова',year:1981,sex:'Аёл',region:'Андижон / Балиқчи',mahalla:'Чинобод',h:165,w:70,waist:82,diab:'Билмайман',fbp:'Йўқ',preg:false,limit:null},
     walk:{s:0,sec:0,kc:0},hist:Object.fromEntries([2600,4300,3200,4600,3900,5200].map((s,i)=>[dshift(TODAY,i-6),{s,w:{s:0,sec:0,kc:0}}])),
     water:['08:00','10:30','12:40','15:10'],veg:true,steps:3240,hyg:[1,0,1,0],sleep:{bed:'22:45',wake:'06:05',done:true},sl:Object.fromEntries([['23:10','06:20'],['22:50','06:10'],['23:40','06:00'],['22:45','06:15'],['23:00','06:30'],['22:30','05:50'],['22:45','06:05']].map(([b,w],i)=>{const[h,m]=sleepDur(b,w);return[dshift(TODAY,i-6),{b,w,m:h*60+m}]})),rp:null,hd:{},dz:null,q:[],news:true,
-    habit:0,week:Array.from({length:7},(_,i)=>+(i<=wd())),metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],
+    habit:0,week:Array.from({length:7},(_,i)=>+(i<=wd())),metrics:M,nid:n,sym:{dry:'Йўқ',thirst:'Йўқ',tired:'Йўқ',head:'Йўқ',sleepy:'Баъзида'},surveys:1,docs:[],visits:[],kor:[],
     garden:['sabzi','karam','pomidor','ismaloq','kashnich'],meals:[{slot:0,name:'Тухум ва сабзавот',unit:'',kcal:null},{slot:1,name:'Палов',unit:'1 ликопча',kcal:650}],
     saved:[],diet:null,mn:{},theme:'light',guide:0,
     shop:[['Карам',1],['Сабзи',1],['Мош',0],['Ловия',0],['Тухум',0],['Кўкатлар',0]],
     fam:[{n:'Муаззам опа',r:'Она',s:'Улашиш фаол • 2 тур маълумот',c:[1,1,0,0]},{n:'Азизбек',full:'Азизбек Каримов',r:'Фарзанд',s:'Огоҳлантиришга розилик',c:[1,1,0,0]}],
-    meds:[{n:'Шифокор белгилаган дори',ts:['08:00','20:00'],from:dshift(TODAY,-4),days:15,note:'Намуна эслатма',at:'',log:Object.fromEntries([-4,-3,-2,-1].map(k=>[dshift(TODAY,k),k===-2?[0]:[0,1]]))}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal'],['Кун якуни','21:00',1,'sun']],
+    meds:[{n:'Шифокор белгилаган дори',ts:['08:00','20:00'],from:dshift(TODAY,-4),days:15,note:'Намуна эслатма',at:'',log:Object.fromEntries([-4,-3,-2,-1].map(k=>[dshift(TODAY,k),k===-2?[0]:[0,1]]))}],rem:[['Сув ичиш','10:30',1,'drop'],['Гимнастика','17:00',1,'pulse'],['Уйқу','22:30',1,'moon'],['Дори','Шахсий режа',0,'pill'],['Тиббий кўрик','Сана танлаш',0,'cal'],['Кун якуни','21:00',1,'sun'],['Юриш','18:00',1,'shoe']],
     goal:{k:'active',steps:6000,min:10},
     ex:[[-6,300],[-4,420],[-3,300],[-1,600],[0,300]].map(([k,sec])=>({d:dshift(TODAY,k),sec,tm:'17:05',demo:1})),salt:false,seen:[],clinic:{n:'Оилавий поликлиника',t:''},a11y:{z:1,hc:false,voice:false,calm:false},
     chats:[],chat:[['me','Бугун 1 стакан сув ичдим.'],['ai','250 мл сувни кундаликка қўшайми?','water',1]]};
@@ -50,13 +50,13 @@ function seed(){
 /* APK бўш ҳолатдан бошланади: намуна шахс ва ўлчовлар фақат веб макетда */
 function blank(){const z={s:0,sec:0,kc:0},d='Билмайман';return{...seed(),demo:false,metrics:[],nid:1,steps:0,walk:z,hist:{},ex:[],water:[],veg:false,hyg:[0,0,0,0],week:[0,0,0,0,0,0,0],sleep:{bed:'22:30',wake:'06:30',done:false},sl:{},
   profile:{name:'',year:'',sex:'Аёл',region:'',mahalla:'',h:null,w:null,waist:null,diab:d,fbp:d,preg:false,limit:null},sym:{dry:d,thirst:d,tired:d,head:d,sleepy:d},surveys:0,docs:[],garden:[],meals:[],shop:[],fam:[],meds:[],chat:[],chats:[],
-  rem:seed().rem.map((r,i)=>[r[0],r[1],i===3?1:0,r[3]])}}
+  rem:seed().rem.map((r,i)=>[r[0],r[1],+(i===3||i===6),r[3]])}}
 const fresh=()=>APP?blank():seed();
 const KEY='soglom-maket-5'; let S;
 try{S=JSON.parse(localStorage.getItem(KEY));}catch{} S=S&&S.v===5?{...fresh(),day:'2026-12-23',...S}:fresh();
 if(!APP)S.fam=S.fam.map(f=>f.wait?{...f,wait:0}:f);
 /* эски кўринишдаги дори ёзуви (битта вақт, кунлик белги) доимий курсга айланади */
-S.meds=S.meds.map(m=>m.ts?m:{n:m.n,ts:[m.t],from:S.day,days:0,at:'',note:m.note||'',log:m.done?{[S.day]:[0]}:{}});while(S.rem.length<6)S.rem.push(seed().rem[S.rem.length]);
+S.meds=S.meds.map(m=>m.ts?m:{n:m.n,ts:[m.t],from:S.day,days:0,at:'',note:m.note||'',log:m.done?{[S.day]:[0]}:{}});while(S.rem.length<7)S.rem.push(seed().rem[S.rem.length]);
 /* янги кун: кечаги қадамлар тарихга ўтади, кунлик белгилар тозаланади */
 function roll(){const d=localDay();TODAY=d;if(S.day===d)return false;
   S.hist[S.day]={s:S.steps,w:S.walk,x:S.extra||0,e:eaten()};S.extra=0;const ks=Object.keys(S.hist).sort();while(ks.length>90)delete S.hist[ks.shift()];

@@ -65,7 +65,8 @@ public class StepService extends Service implements SensorEventListener {
     return new Notification.Builder(this, CH).setSmallIcon(R.drawable.ic_note).setColor(0xFF176B4B).setOngoing(true).setShowWhen(false).setOnlyAlertOnce(true).setContentIntent(open)
         .setContentTitle(prefs(this).getString("title", "Бугунги қадамлар")).setContentText(String.format(Locale.US, "%,d", n).replace(',', ' ')).build();
   }
-  private long today() { StepLog l = log(this); synchronized (l) { StepLog.Day d = l.days.get(day(System.currentTimeMillis())); return d == null ? 0 : d.s; } }
+  private long today() { return today(this); }
+  static long today(Context c) { StepLog l = log(c); synchronized (l) { StepLog.Day d = l.days.get(day(System.currentTimeMillis())); return d == null ? 0 : d.s; } }
   static String day(long t) { return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(t)); }
 
   @Override public void onSensorChanged(SensorEvent e) {

@@ -35,7 +35,7 @@ self.addEventListener('notificationclick', e => {
   if (!d.med) return;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
     const c = l.find(x => !/\/(admin|buyurtma)/.test(x.url));
-    if (!c) return self.clients.openWindow('/#meds');
+    if (!c) return self.clients.openWindow(({ v: '/#kor', w: '/#steps' })[String(d.k)[0]] || '/#meds');
     c.postMessage({ med: 1, k: d.k, a: e.action });
     return e.action ? undefined : c.focus();
   }));

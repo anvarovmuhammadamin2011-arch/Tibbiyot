@@ -34,14 +34,19 @@ public class Reminders extends BroadcastReceiver {
     for (int i = 0; i < n.length(); i++) { JSONObject x = n.getJSONObject(i); if (!key(x).isEmpty() && !had.contains(key(x))) { long d = dueAt(x); if (d > 0 && d < System.currentTimeMillis() - FRESH) first(c, When.day(d, TimeZone.getDefault()) + "|" + key(x)); } }
     all(c);
   }
-  static synchronized void all(Context c) { plan(c); MedJob.set(c, nextMed(c) > 0); MedService.sync(c); }
+  static synchronized void all(Context c) { plan(c); MedJob.set(c, list(c).length() > 0); MedService.sync(c); }
   static synchronized void plan(Context c) { JSONArray l = list(c); for (int i = 0; i < l.length(); i++) next(c, l.optJSONObject(i)); late(c); }
   /** Навбатдаги дори вақти, 0 — йўқ */
-  static long nextMed(Context c) {
+  static long nextMed(Context c) { return nextOf(c, false); }
+  private static long nextOf(Context c, boolean pills) {
     JSONArray l = list(c); long next = 0;
-    for (int i = 0; i < l.length(); i++) { JSONObject o = l.optJSONObject(i); if (key(o).isEmpty()) continue; long t = When.next(System.currentTimeMillis(), o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault()); if (t > 0 && (next == 0 || t < next)) next = t; }
+    for (int i = 0; i < l.length(); i++) { JSONObject o = l.optJSONObject(i); if (key(o).isEmpty() || pills && visit(key(o))) continue; long t = When.next(System.currentTimeMillis(), o.optString("t"), o.optString("from"), o.optString("to"), TimeZone.getDefault()); if (t > 0 && (next == 0 || t < next)) next = t; }
     return next;
   }
+  /** Соқчи фақат яқин (36 соат) эслатма учун туради: бир ойдан кейинги кўрик учун доимий билдиришнома керак эмас */
+  static long soon(Context c) { long t = nextMed(c); return t > 0 && t - System.currentTimeMillis() < 36 * 60 * MIN ? t : 0; }
+  /** Поликлиника кўриги: калити v билан бошланади, дориники сана билан */
+  static boolean visit(String k) { return k.startsWith("v"); }
   /** Илова тилидаги ёзув: рўйхат билан бирга келади */
   static String word(Context c, String k, String def) { JSONArray l = list(c); for (int i = 0; i < l.length(); i++) { JSONObject o = l.optJSONObject(i); if (o != null && !o.optString(k).isEmpty()) return o.optString(k); } return def; }
   static void wake(Context c, long ms) { alarm(c, System.currentTimeMillis() + ms, PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(WAKE).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT), false); }
@@ -57,6 +62,14 @@ public class Reminders extends BroadcastReceiver {
     prefs(c).edit().putBoolean("missed", System.currentTimeMillis() - dueAt(o) > 12 * MIN).apply();
     show(c, o, day); again(c, key(o), day, 15);
   }
+  /** «Юринг» эслатмаси: бугунги қадам min'га етган бўлса жим. Қадам саналаётган бўлса, қанча қолгани ёзилади */
+  private static void walk(Context c, JSONObject o) {
+    if (When.day(System.currentTimeMillis(), TimeZone.getDefault()).equals(o.optString("done"))) return;
+    if (!StepService.on(c)) { show(c, o, null); return; }
+    long n = StepService.today(c), left = o.optInt("min") - n; if (left <= 0) return;
+    try { show(c, new JSONObject(o.toString()).put("text", o.optString("left").replace("{n}", num(n)).replace("{m}", num(left))), null); } catch (JSONException e) { show(c, o, null); }
+  }
+  private static String num(long n) { return String.format(Locale.US, "%,d", n).replace(',', ' '); }
   /** Ҳар дори вақти бир марта айтилади. Охирги 200 та ёзув сақланади */
   private static boolean first(Context c, String mark) {
     JSONArray s = arr(c, "shown"), n = new JSONArray(); for (int i = Math.max(0, s.length() - 199); i < s.length(); i++) n.put(s.optString(i));
@@ -66,7 +79,8 @@ public class Reminders extends BroadcastReceiver {
 
   static PendingIntent pi(Context c, int id) { return PendingIntent.getBroadcast(c, id, new Intent(c, Reminders.class).setAction(ACT).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
   private static PendingIntent act(Context c, String a, String k, String day) { return PendingIntent.getBroadcast(c, 0, new Intent(c, Reminders.class).setAction(a).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).setData(Uri.fromParts("med", k, null)).putExtra("k", k).putExtra("day", day), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
-  static PendingIntent openApp(Context c, boolean med) { Intent i = new Intent(c, MainActivity.class); if (med) i.putExtra("go", "meds"); return PendingIntent.getActivity(c, med ? 3 : 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
+  static PendingIntent openApp(Context c, boolean med) { return openApp(c, med ? "meds" : ""); }
+  private static PendingIntent openApp(Context c, String go) { Intent i = new Intent(c, MainActivity.class); if (!go.isEmpty()) i.putExtra("go", go); return PendingIntent.getActivity(c, go.isEmpty() ? 0 : go.equals("kor") ? 4 : go.equals("steps") ? 5 : 3, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT); }
 
   static void next(Context c, JSONObject o) {
     if (o == null) return;
@@ -92,8 +106,8 @@ public class Reminders extends BroadcastReceiver {
     String k = i.getStringExtra("k"), day = i.getStringExtra("day"); JSONObject m = k == null ? null : find(c, k);
     if (a.equals(ACT)) {
       int id = i.getIntExtra("id", -1); JSONArray l = list(c);
-      for (int n = 0; n < l.length(); n++) { JSONObject o = l.optJSONObject(n); if (o == null || o.optInt("id") != id) continue; if (key(o).isEmpty()) show(c, o, null); else med(c, o, due(o)); next(c, o); }
-      if (nextMed(c) > 0) MedService.sync(c);
+      for (int n = 0; n < l.length(); n++) { JSONObject o = l.optJSONObject(n); if (o == null || o.optInt("id") != id) continue; if (o.optInt("min") > 0) walk(c, o); else if (key(o).isEmpty()) show(c, o, null); else med(c, o, due(o)); next(c, o); }
+      if (soon(c) > 0) MedService.sync(c);
     } else if (a.equals(AGAIN)) { if (m != null && !String.valueOf(day).equals(m.optString("done"))) show(c, m, day); }
     else if (a.equals(LATER) && k != null) { clear(c, k); again(c, k, day, 10); }
     else if (a.equals(DONE) && k != null) {
@@ -111,9 +125,9 @@ public class Reminders extends BroadcastReceiver {
 
   /** Хабар нега келмаслиги мумкинлиги: илова шунга қараб нимани ёқиш кераклигини айтади */
   static JSONObject info(Context c) throws JSONException {
-    long next = nextMed(c);
+    long next = nextOf(c, true);
     ActivityManager a = c.getSystemService(ActivityManager.class); android.media.AudioManager v = c.getSystemService(android.media.AudioManager.class);
-    return new JSONObject().put("next", next).put("missed", prefs(c).getBoolean("missed", false)).put("brand", Build.MANUFACTURER.toLowerCase(Locale.US)).put("ok", ok(c)).put("exact", Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms())
+    return new JSONObject().put("next", next).put("any", nextMed(c)).put("missed", prefs(c).getBoolean("missed", false)).put("brand", Build.MANUFACTURER.toLowerCase(Locale.US)).put("ok", ok(c)).put("exact", Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms())
         .put("bat", c.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName())).put("bg", Build.VERSION.SDK_INT < 28 || !a.isBackgroundRestricted()).put("vol", v.getStreamVolume(android.media.AudioManager.STREAM_ALARM) > 0);
   }
 
@@ -130,10 +144,10 @@ public class Reminders extends BroadcastReceiver {
     nm.createNotificationChannel(ch);
     try { nm.deleteNotificationChannel(OLDCH); nm.deleteNotificationChannel(OLDMED); } catch (RuntimeException e) { /* эски товушсиз канал тозаланади */ }
     // дори номи қулфланган экранда кўринмайди
-    Notification.Builder b = new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setColor(0xFF176B4B).setAutoCancel(true).setContentIntent(openApp(c, med)).setCategory(med ? Notification.CATEGORY_ALARM : Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE)
+    Notification.Builder b = new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setColor(0xFF176B4B).setAutoCancel(true).setContentIntent(openApp(c, visit(k) ? "kor" : med ? "meds" : o.optInt("min") > 0 ? "steps" : "")).setCategory(med ? Notification.CATEGORY_ALARM : Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE)
         .setPublicVersion(new Notification.Builder(c, id).setSmallIcon(R.drawable.ic_note).setContentTitle(o.optString("title")).build())
         .setContentTitle(o.optString("title")).setContentText(o.optString("text")).setStyle(new Notification.BigTextStyle().bigText(o.optString("text"))).setShowWhen(true);
     if (!k.isEmpty()) { Icon ic = Icon.createWithResource(c, R.drawable.ic_note); b.addAction(new Notification.Action.Builder(ic, o.optString("ok"), act(c, DONE, k, day)).build()).addAction(new Notification.Action.Builder(ic, o.optString("later"), act(c, LATER, k, day)).build()); }
-    if (med) nm.notify(k.isEmpty() ? "test" : k, 1, b.build()); else nm.notify(1000 + o.optInt("id"), b.build());
+    if (med) nm.notify(k.isEmpty() ? "test" : k, 1, b.build()); else nm.notify(o.optInt("min") > 0 ? 1020 : 1000 + o.optInt("id"), b.build()); // «юринг» хабарлари йиғилиб қолмайди, янгиси эскисини алмаштиради
   }
 }

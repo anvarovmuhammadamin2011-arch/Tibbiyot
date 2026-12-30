@@ -219,3 +219,12 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - AI skaneri, retsept va likopcha sahifalarida haqiqiy fotolar har 3,5 soniyada almashadi. Harakat o'chirilgan bo'lsa, silliq o'tishsiz almashadi.
 - 77 rasmdan 70 tasi 960×640 da (28 tasi 2.9 da, 42 tasi 2.9.1 da); Flickr'dan olingan 7 tasi (chalop, moshxo'rda va b.) hali 480×320 (manba va mualliflar: `shared/menu/photos.json`).
 - Sinalmagan: haqiqiy telefonda yopiq holat, ishlab chiqaruvchi sozlama oynalari.
+
+## 2026-12-30: APK 2.10, telefondagi singan rasmlar, toza kamera, poliklinika ko'rigi
+
+- **Xato (2.4–2.9.1 APK'larida):** telefonda rasmlar ochilmagan. aapt2 Windows'da ichki papkani `assets/img\osh.webp` deb yozgan, Android esa `assets/img/osh.webp` ni qidiradi. Brauzer sinovlari buni ko'rsatmagan, chunki ular APK ichini emas, papkani o'qiydi. Endi rasmlar `jar` bilan qo'shiladi va `android/build.mjs` APK ichidagi yo'llarni tekshirib, xato bo'lsa to'xtaydi.
+- AI skaneri: kamera yonganda namuna taom rasmi yashirinadi.
+- **Poliklinika ko'rigi** (`kor`, `koradd`): shifokor yoki tahlil, sana, vaqt, izoh, takror (faqat shifokor aytgan bo'lsa). Eslatma bir kun oldin 18:00 da va ko'rik kuni 2 soat oldin, dori xabari bilan bir yo'ldan o'tadi (yopiq va offline holat). «Кўрикка бордим» tarixga yozadi va keyingi sanani qo'yadi. Eski «Шифокор қабули» oynasi shu sahifaga ko'chdi.
+- Ko'rikka 36 soatdan ko'p qolsa, doimiy bildirishnoma turmaydi, budilnik esa qo'yilgan bo'ladi.
+- **Kechqurun yurish:** 5 000 qadam (yoki shaxsiy maqsad kamroq bo'lsa, o'sha) yurilmagan bo'lsa, 18:00 dan 21:00 gacha har soatda «yuring» xabari. Homiladorlik, stenokardiya belgisi yoki shoshilinch holatda yuborilmaydi. Vaqti va yoqilishi «Эслатмалар» sahifasida.
+- Sinovlar: rejalar, suhbat, mantiq, sayt, 3 tildagi ekranlar, eslatma jadvali JVM'da. Haqiqiy telefonda sinalmagan.

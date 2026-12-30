@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
   /* браузердан қайтиш: uz.soglom.hayot://google?t=чипта */
   static volatile MainActivity live; private volatile String goTo = ""; private boolean noteSet;
   private void google(Intent i) {
-    if (i != null && "meds".equals(i.getStringExtra("go"))) { goTo = "meds"; i.removeExtra("go"); }
+    String g = i == null ? null : i.getStringExtra("go"); if ("meds".equals(g) || "kor".equals(g) || "steps".equals(g)) { goTo = g; i.removeExtra("go"); }
     Uri u = i == null ? null : i.getData(); if (u == null || !"uz.soglom.hayot".equals(u.getScheme()) || !"google".equals(u.getHost())) return;
     i.setData(null); String t = String.valueOf(u.getQueryParameter("t")); io.execute(() -> js("onGoogle", GAuth.finish(this, t)));
   }
