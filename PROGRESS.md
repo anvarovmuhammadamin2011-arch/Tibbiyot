@@ -186,3 +186,10 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - «Glyukoza» o'rniga «Qand», «Qon bosimi» o'rniga «Bosim» (Salomatlik sahifasida). Yo'riqnoma 7 qadam emas, 4 qadam. Ro'yxatdan o'tishda viloyat va mahalla so'ralmaydi (hech qayerda ishlatilmas edi).
 - Tungi rejim tugmasi endi faqat Profilda.
 - Tekshirildi: `planTest()` 83, `chatTest()` 132, `logic()` 78, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon.
+
+## 2026-12-30: APK 2.6, dori vaqti bildirishnomasi
+- Dori uchun alohida kanal (`meds1`) va budilnik turi (`setAlarmClock`), batareya tejalganda kechikmasligi uchun. Oddiy eslatmalar avvalgidek.
+- Bildirishnomada «Ichdim» va «10 daqiqadan keyin». Hech narsa bosilmasa, 15 daqiqadan keyin yana bir marta keladi. «Ichdim» ilovadagi jurnalga yoziladi (`medSync`).
+- Telefon o'chiq bo'lgan bo'lsa, 3 soatgacha kechikkan dori yongandan keyin aytiladi, undan eskisi aytilmaydi. Har dori vaqti bir marta (`shown`).
+- Ruxsat o'chiq bo'lsa, bosh sahifa va dori sahifasi ogohlantiradi. 10 soniyalik sinov tugmasi bor. Dori nomi qulflangan ekranda ko'rinmaydi.
+- Tekshirildi: `Reminders.java` mantig'i soxta soat va soxta Android sinflari bilan kompyuterda, `planTest()` 96, `chatTest()` 132, `logic()` 78, `crawl()` uch tilda, `npm test`, APK imzosi. Tekshirilmagan: haqiqiy telefon.

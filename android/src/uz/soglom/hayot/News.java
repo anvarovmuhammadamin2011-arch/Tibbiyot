@@ -70,6 +70,7 @@ public class News extends JobService {
   }
 
   @Override public boolean onStartJob(JobParameters p) {
+    Reminders.all(this); // телефон будильникни ўчириб қўйган бўлса, қайта қўйилади
     int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY); if (h < 8 || h >= 22) return false; // тунда безовта қилмайди, эрталаб кўрсатади
     work = new Thread(() -> { String s = fetch(); if (s != null && work == Thread.currentThread()) seen(this, s, true); if (work == Thread.currentThread()) jobFinished(p, false); });
     work.start(); return true;

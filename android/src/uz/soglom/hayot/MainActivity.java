@@ -66,11 +66,13 @@ public class MainActivity extends Activity {
     web.loadUrl(HOME);
     tts = new TextToSpeech(this, st -> ttsOk = st == TextToSpeech.SUCCESS);
     if (StepService.on(this)) StepService.start(this, false);
-    if (b == null) google(getIntent());
+    live = this; if (b == null) google(getIntent());
   }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); google(i); }
   /* браузердан қайтиш: uz.soglom.hayot://google?t=чипта */
+  static volatile MainActivity live; private volatile String goTo = ""; private boolean noteSet;
   private void google(Intent i) {
+    if (i != null && "meds".equals(i.getStringExtra("go"))) { goTo = "meds"; i.removeExtra("go"); }
     Uri u = i == null ? null : i.getData(); if (u == null || !"uz.soglom.hayot".equals(u.getScheme()) || !"google".equals(u.getHost())) return;
     i.setData(null); String t = String.valueOf(u.getQueryParameter("t")); io.execute(() -> js("onGoogle", GAuth.finish(this, t)));
   }
@@ -95,7 +97,7 @@ public class MainActivity extends Activity {
   @Override protected void onResume() { super.onResume(); web.onResume(); js("onResumeApp"); }
   @Override protected void onPause() { js("onPauseApp"); super.onPause(); }
   @Override protected void onStop() { super.onStop(); if (tts != null) tts.stop(); }
-  @Override protected void onDestroy() { heart.close(); if (tts != null) tts.shutdown(); io.shutdownNow(); WebView w = web; web = null; w.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { if (live == this) live = null; heart.close(); if (tts != null) tts.shutdown(); io.shutdownNow(); WebView w = web; web = null; w.destroy(); super.onDestroy(); }
 
   /* Bluetooth ҳолати: ok, off, denied, none. ask бўлса, рухсат сўралади */
   void ble(int n, boolean ask) {
@@ -109,9 +111,10 @@ public class MainActivity extends Activity {
     boolean ok = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
     if (code == R_CAM && camera != null) { if (ok) camera.grant(camera.getResources()); else camera.deny(); camera = null; }
     if (code == R_STEP) { boolean al = StepService.allowed(this); if (al) StepService.start(this, true); js("onSteps", al); }
-    if (code == R_NOTE) js("onNotify", ok);
+    if (code == R_NOTE) { js("onNotify", ok); if (!ok && noteSet && Build.VERSION.SDK_INT >= 33 && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) noteSettings(); noteSet = false; }
     if (code == R_BLE) ble(bleN, false);
   }
+  private void noteSettings() { open(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); }
   @Override protected void onActivityResult(int code, int res, Intent d) {
     if (code == A_FILE && file != null) { file.onReceiveValue(res == RESULT_OK && d != null && d.getData() != null ? new Uri[]{d.getData()} : null); file = null; }
     if (code == A_VOICE) { ArrayList<String> l = res == RESULT_OK && d != null ? d.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null; js("onVoice", l == null || l.isEmpty() ? "" : l.get(0)); }
@@ -152,6 +155,11 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void theme(boolean dark) { getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean("dark", dark).apply(); runOnUiThread(() -> { if (web != null) look(dark); }); }
     /* эслатма */
     @JavascriptInterface public boolean reminders(String json, String channel) { try { Reminders.prefs(MainActivity.this).edit().putString("channel", channel).apply(); Reminders.set(MainActivity.this, json); return true; } catch (JSONException e) { return false; } }
+    /* дори билдиришномаси: рухсат, 10 сонияли синов, «Ичдим» босилганлар ва билдиришномадан очилган саҳифа */
+    @JavascriptInterface public boolean medOk() { return Reminders.ok(MainActivity.this); }
+    @JavascriptInterface public void noteOn() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) { noteSet = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, R_NOTE); } else noteSettings(); }); }
+    @JavascriptInterface public void medTest(String title, String text, String channel) { Reminders.test(MainActivity.this, title, text, channel); }
+    @JavascriptInterface public String medSync() { String g = goTo; goTo = ""; try { return new JSONObject().put("taken", Reminders.taken(MainActivity.this)).put("go", g).toString(); } catch (JSONException e) { return "{}"; } }
     @JavascriptInterface public boolean notifyOk() { return getSystemService(NotificationManager.class).areNotificationsEnabled(); }
     @JavascriptInterface public void askNotify() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, R_NOTE); }); }
     /* алоқа: рақам теришни ва юборишни фойдаланувчининг ўзи тасдиқлайди */

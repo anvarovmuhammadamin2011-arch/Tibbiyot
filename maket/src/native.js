@@ -29,9 +29,9 @@ function syncSteps(){if(!stepsNative())return false;const j=JSON.parse(N.steps()
       else if(d<TODAY){const h=S.hist[d]||{};if(!h.w||h.w.s!==s)S.hist[d]={...h,s:Math.max(0,s+(h.x||0)),w}}}}
   return was!==PD.on||had!==S.walk.s>0}
 window.onSteps=ok=>{syncSteps();if(ok){S.week[wd()]=S.week[wd()]||0;upd();toast('Қадам санаш ёқилди')}else noSensor(1)};
-window.onResumeApp=()=>{gU=undefined;if(!T.gOn)gCfg();roll();syncSteps();loadNews();blResume();if(SC[cur])draw(1)};
+window.onResumeApp=()=>{gU=undefined;if(!T.gOn)gCfg();roll();syncSteps();loadNews();blResume();const g=medSync();if(g)go(g);else if(SC[cur])draw(1)};
 window.onPauseApp=()=>{blPause();save()};
-window.onNotify=ok=>{if(!ok)toast('Билдиришномага рухсат берилмади')};
+window.onNotify=ok=>{if(!ok)toast('Билдиришномага рухсат берилмади');if(cur==='meds'||cur==='home')draw(1)};
 window.onNoApp=()=>toast('Бу амал учун телефонда илова топилмади');
 window.onBack=()=>{if($('#pock'))return true;if($('#ov')){closeOv();return true}if(cur==='home'||cur==='welcome')return false;if(TABS.some(t=>t[1]===cur)&&!stack.length){go('home',false);return true}A.back();return true};
 
@@ -39,10 +39,16 @@ window.onBack=()=>{if($('#pock'))return true;if($('#ov')){closeOv();return true}
 const REMX=['Бир стакан сув ичинг','Енгил машқ вақти келди','Уйқуга тайёрланиш вақти',,,'Бугун қанча едингиз ва қанча сарфладингиз? Очиб кўринг'], REMI=[0,1,2,5];
 let remKey='';
 function pushRem(){if(!APP||!S.onboard)return;const l=REMI.map(i=>[S.rem[i],i]).map(([r,i])=>r[2]&&{id:i,t:r[1],title:lng(r[0]),text:lng(REMX[i])}).filter(Boolean);
-  if(S.rem[3][2])S.meds.forEach((m,i)=>{if(!m.days||TODAY<=medEnd(m))m.ts.forEach((t,j)=>l.push({id:100+i*10+j,t,from:m.from,to:medEnd(m),title:lng('Дори вақти'),text:m.n+(m.note?' • '+m.note:'')}))});
+  if(S.rem[3][2])S.meds.forEach((m,i)=>{if(!m.days||TODAY<=medEnd(m))m.ts.forEach((t,j)=>l.push({id:100+i*10+j,t,from:m.from,to:medEnd(m),title:lng('Дори ичиш вақти'),text:t+' • '+m.n+(m.note?' • '+m.note:''),k:medKey(m,t),done:m.log[TODAY]?.includes(j)?TODAY:'',ok:lng('Ичдим'),later:lng('10 дақиқадан кейин'),ch:lng('Дори эслатмалари')}))});
   const j=JSON.stringify(l);if(j!==remKey){remKey=j;N.reminders(j,lng('Эслатмалар'))}}
 /* янгилик билдиришномаси: телефон тахминан ҳар 2 соатда ўзи текширади */
 let newsKey='';function pushNews(){if(!APP||!S.onboard)return;const k=S.news+S.lang;if(k!==newsKey){newsKey=k;N.newsJob(!!S.news,S.lang,lng('Янгиликлар'))}}
+/* билдиришномада «Ичдим» босилган бўлса, шу ерда қайд этилади; билдиришномадан кирилса, дорилар очилади */
+const medKey=(m,t)=>`${m.from}|${t}|${m.n}`, medBad=()=>APP&&N.medOk()===false;
+function medSync(){if(!APP)return'';let r;try{r=JSON.parse(N.medSync())}catch{return''}
+  (r.taken||[]).forEach(({d,k})=>S.meds.forEach(m=>m.ts.forEach((t,j)=>{if(medKey(m,t)!==k||!medOn(m,d))return;const l=m.log[d]||(m.log[d]=[]);if(!l.includes(j))l.push(j)})));
+  save();return r.go==='meds'&&S.onboard?'meds':''}
+window.onMed=()=>{medSync();if(SC[cur])draw(1)};
 const askNotify=()=>{if(APP&&!N.notifyOk())N.askNotify()};
 
 /* ---- камера ---- */

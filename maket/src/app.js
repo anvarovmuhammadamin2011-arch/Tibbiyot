@@ -170,4 +170,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOv();$('#app')
 addEventListener('resize',look);addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur)go(h)});
 syncSteps();if(stepsNative())setInterval(()=>{if(document.hidden)return;const c=syncSteps();if(c)draw(1);else paint()},2000);
 gBack();
-{const h=APP?'':location.hash.slice(1);cur=ALL.includes(h)?h:S.onboard?'home':'welcome';draw();loadNews();blAuto();gCfg();tourFirst()}
+{const h=APP?medSync():location.hash.slice(1);cur=ALL.includes(h)?h:S.onboard?'home':'welcome';if(APP&&h)stack=['home'];draw();loadNews();blAuto();gCfg();tourFirst()}

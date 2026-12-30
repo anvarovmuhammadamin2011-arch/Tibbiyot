@@ -15,6 +15,9 @@ final class When {
     if (k.getTimeInMillis() <= now) k.add(Calendar.DATE, 1);
     return b > 0 && k.getTimeInMillis() > b ? -1 : k.getTimeInMillis();
   }
+  /** Охирги ўтган вақт, window'дан эски бўлмаса. Бўлмаса -1 */
+  static long due(long now, String t, String from, String to, TimeZone z, long window) { long d = next(now - window - 1, t, from, to, z); return d > now ? -1 : d; }
+  static String day(long at, TimeZone z) { Calendar k = Calendar.getInstance(z); k.setTimeInMillis(at); return String.format(Locale.US, "%04d-%02d-%02d", k.get(Calendar.YEAR), k.get(Calendar.MONTH) + 1, k.get(Calendar.DATE)); }
   private static long day(String d, int h, int m, TimeZone z) {
     if (d == null || d.isEmpty()) return 0;
     String[] p = d.split("-"); Calendar k = Calendar.getInstance(z); k.clear(); k.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]), h, m, 0); return k.getTimeInMillis();
