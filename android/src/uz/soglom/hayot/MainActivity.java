@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
   void open(Intent i) { runOnUiThread(() -> { try { startActivity(i); } catch (ActivityNotFoundException e) { js("onNoApp"); } }); }
 
   @Override public void onBackPressed() { web.evaluateJavascript("window.onBack?onBack():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); js("onResumeApp"); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); Reminders.all(this); js("onResumeApp"); }
   @Override protected void onPause() { js("onPauseApp"); super.onPause(); }
   @Override protected void onStop() { super.onStop(); if (tts != null) tts.stop(); }
   @Override protected void onDestroy() { if (live == this) live = null; heart.close(); if (tts != null) tts.shutdown(); io.shutdownNow(); WebView w = web; web = null; w.destroy(); super.onDestroy(); }
@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
     boolean ok = g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED;
     if (code == R_CAM && camera != null) { if (ok) camera.grant(camera.getResources()); else camera.deny(); camera = null; }
     if (code == R_STEP) { boolean al = StepService.allowed(this); if (al) StepService.start(this, true); js("onSteps", al); }
-    if (code == R_NOTE) { js("onNotify", ok); if (!ok && noteSet && Build.VERSION.SDK_INT >= 33 && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) noteSettings(); noteSet = false; }
+    if (code == R_NOTE) { if (ok) Reminders.all(this); js("onNotify", ok); if (!ok && noteSet && Build.VERSION.SDK_INT >= 33 && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) noteSettings(); noteSet = false; }
     if (code == R_BLE) ble(bleN, false);
   }
   private void noteSettings() { open(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); }
@@ -161,6 +161,13 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String medInfo() { try { return Reminders.info(MainActivity.this).toString(); } catch (JSONException | RuntimeException e) { return "{}"; } }
     /* батарея чеклови битта босишда олинади; ойна бўлмаса, созламалар рўйхати очилади */
     @JavascriptInterface public void batteryOff() { runOnUiThread(() -> { try { startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", getPackageName(), null))); } catch (RuntimeException e) { battery(); } }); }
+    /* ҳар ишлаб чиқарувчининг ўз «автоишга тушириш» ойнаси бор; топилмаса, илова созламаси очилади */
+    @JavascriptInterface public void autoStart() { runOnUiThread(() -> {
+      String[][] l = {{"com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"}, {"com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"}, {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+        {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"}, {"com.hihonor.systemmanager", "com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity"}, {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"}, {"com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity"},
+        {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"}, {"com.transsion.phonemaster", "com.cyin.himgr.autostart.AutoStartActivity"}};
+      for (String[] x : l) try { startActivity(new Intent().setComponent(new ComponentName(x[0], x[1]))); return; } catch (RuntimeException e) { /* бу телефонда йўқ */ }
+      appSettings(); }); }
     @JavascriptInterface public void soundSettings() { open(new Intent(Settings.ACTION_SOUND_SETTINGS)); }
     @JavascriptInterface public void noteOn() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) { noteSet = true; requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, R_NOTE); } else noteSettings(); }); }
     @JavascriptInterface public void medTest(String title, String text, String channel) { Reminders.test(MainActivity.this, title, text, channel); }

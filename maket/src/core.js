@@ -157,7 +157,6 @@ function chart(ser,lo,hi,days,W=322,H=150,dec=1){
 }
 const daily=(t,n,k='v')=>{const o={};within(t,n).forEach(m=>o[m.d]=m.bl?Math.round(m.bl.s/m.bl.n):m[k]);return Object.entries(o)};
 function gChart(n,W,H){const p=daily('glucose',n);if(!p.length)return'<p class="sub" style="margin:0">Ҳали ўлчов йўқ</p>';const v=p.map(x=>x[1]);let a=Math.floor(Math.min(...v)),b=Math.ceil(Math.max(...v));if(a===b)b++;return chart([{c:'var(--p)',p}],a,b,n,W,H)}
-const PLATE=s=>{let r=7,g='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*66;g+=`<rect x="${90+Math.cos(a)*d-5}" y="${90+Math.sin(a)*d-2}" width="10" height="4.500" rx="2" fill="${i%11==0?'#9a5b34':i%3?'#C9A35B':'#E0963F'}" transform="rotate(${rnd()*180} ${90+Math.cos(a)*d} ${90+Math.sin(a)*d})"/>`}return`<svg width="${s}" height="${s}" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="88" fill="#fff"/><circle cx="90" cy="90" r="76" fill="#EBD9AE"/>${g}</svg>`};
 
 /* ---- кирилл → лотин: экрандаги матн узлари алмаштирилади ---- */
 const LM={'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ч':'ch','ш':'sh','щ':'sh','ъ':'’','ь':'','э':'e','ю':'yu','я':'ya','ё':'yo','ў':'o‘','қ':'q','ғ':'g‘','ҳ':'h','ы':'i','ц':'ts'};

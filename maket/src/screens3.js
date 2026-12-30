@@ -46,13 +46,33 @@ const vrow=v=>`<button class="row vrow" data-act="video" data-arg="${v.id}"><spa
 document.addEventListener('error',e=>{if(e.target.matches?.('.yt img'))e.target.remove()},true);
 /* машқ видеолари: ўзбекчаси олдинда, қолгани кўп кўрилгани бўйича */
 const gymVids=k=>videos().filter(v=>v.s==='gym'&&(v.g||'morn')===k).sort((a,b)=>(b.l==='uz')-(a.l==='uz')||(b.n||0)-(a.n||0));
+/* видео бутун экранни эгаллайди. iPhone'да плеернинг ўзи тўлиқ экранга ўтади. Қора ойна ёпилса, видео ҳам тўхтайди */
+const vidClose=()=>{const d=$('#vfs');if(!d)return false;d.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});return true};
+function vidFull(id,t){vidClose();const d=document.createElement('div');d.id='vfs';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t);
+ d.innerHTML=`<button data-act="vidClose" aria-label="${lng('Ёпиш')}">${ic('x',28)}</button><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=${/iPhone/.test(navigator.userAgent)?0:1}&autoplay=1&fs=0" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ document.body.append(d);d.querySelector('button').focus({preventScroll:true});let f=0;d.onfullscreenchange=()=>{if(document.fullscreenElement)f=1;else if(f)vidClose()};
+ Promise.resolve(d.requestFullscreen?.({navigationUI:'hide'})).then(()=>document.fullscreenElement&&screen.orientation?.lock?.('landscape')).catch(()=>{})}
 const YTI=()=>info('Видео YouTube’дан','Интернет керак. YouTube кўришларни ўз қоидаси бўйича ҳисобга олади ва реклама кўрсатиши мумкин.','','globe');
 /* юрак оғриғи ёки ҳомиладорликда машқ видеоси ўз-ўзидан таклиф қилинмайди */
 const angina=()=>!!S.dz?.sy?.includes('angina')&&dt(TODAY)-dt(S.dz.d)<30*DAY;
 const noEx=()=>S.profile.preg||angina()||planState().k==='sos';
-def('videos','Видеолар','activity','activity',()=>{const s=T.vs||'gym',l=videos().filter(v=>v.s===s),K=DIS.kinds,hide=noEx()&&(s==='care'||s==='weight'||s==='gym');
- return`<div class="chips wh" style="flex-wrap:wrap">${VIDEOS.sections.map(x=>`<button class="${s===x.id?'on':''}" aria-pressed="${s===x.id}" data-act="vsec" data-arg="${x.id}">${tr(x.t)}</button>`).join('')}</div>
- ${hide?info('Аввал шифокор','Ҳолатингизда машқни фақат шифокор рухсатидан кейин бошланг.','r','alert'):s==='gym'?info('Ўз суръатингизда бажаринг','Оғриқ, нафас қисиши ёки бош айланиши бўлса, дарҳол тўхтанг.','','shield')+Object.keys(VIDEOS.kinds).map(k=>{const m=gymVids(k);return m.length?sec(tr(VIDEOS.kinds[k]))+m.map(vrow).join(''):''}).join(''):s==='care'?info('Машқ даволашни алмаштирмайди','Аввал шифокордан сўранг. Оғриқ, нафас қисиши ёки бош айланиши бўлса, дарҳол тўхтанг.','w','alert')+Object.keys(K).map(k=>{const m=l.filter(v=>(v.k||'light')===k);return m.length?sec(tr(K[k]))+m.map(vrow).join(''):''}).join(''):l.map(vrow).join('')}
+/* профилдаги маълумотга қараб саралаш: ёш, ТВИ, охирги ўлчовлар, шифокор буюрган стол. Чегаралар medical_rules'дан */
+function vidMe(){const p=S.profile,age=YR()-p.year,E=evals(),bad=k=>E.some(x=>x.k===k&&(x.e.status==='red'||x.e.status==='yellow')),no=noEx(),L=S.lang==='ru'?'ru':'uz',used=new Set(),sec=[],why=[];
+ const add=(t,f,n)=>{const v=videos().filter(x=>f(x)&&!used.has(x.id)&&!(no&&['gym','care','weight'].includes(x.s))).sort((a,b)=>(b.l===L)-(a.l===L)||(b.n||0)-(a.n||0)).slice(0,n);v.forEach(x=>used.add(x.id));if(v.length)sec.push({t,v})},g=k=>x=>x.s==='gym'&&x.g===k,is=k=>x=>x.for?.includes(k);
+ if(p.year)why.push(`${age} ёш`);if(p.h&&p.w&&!p.preg)why.push(`ТВИ ${String(Math.round(bmiVal(p.h,p.w)*10)/10).replace('.',',')}`);
+ if(bad('glucose')||S.diet?.n===9){why.push('қанд назорати');add('Қандли диабет',is('glucose'),3)}
+ if(bad('bp')){why.push('босим назорати');add('Қон босими',is('bp'),3)}
+ if(!p.preg&&(bad('weight')||S.diet?.n===8)){why.push('вазн назорати');add('Вазнни камайтириш',is('weight'),3)}
+ if(age>=50)add('Ёшингизга мос машқлар',g('chair'),3);
+ add('Эрталабки бадантарбия',g('morn'),2);add('Уйда юриш',g('walk'),age>=50?2:3);add('Бўйин ва елка',g('neck'),1);add('Чўзилиш',g('stretch'),1);
+ if(age<50&&!bad('bp'))add('Сакрашсиз кардио',g('cardio'),1);
+ if(no){add('Тўғри овқатланиш',x=>x.s==='food',3);add('Соғлом турмуш',x=>x.s==='life',3)}
+ return{sec,why,no,full:!!(p.year&&p.h&&p.w)}}
+const VSAFE=()=>info('Ўз суръатингизда бажаринг','Оғриқ, нафас қисиши ёки бош айланиши бўлса, дарҳол тўхтанг.','','shield');
+const vidMine=()=>{const m=vidMe();return`${m.full?info('Сизга мослаб сараланди',m.why.join(' • '),'','user'):info('Профилни тўлдиринг','Ёш, бўй ва вазн киритилса, видеолар ўзи сараланади.','w','user')+btn('Маълумотни киритиш',{go:S.profile.year?'bodysetup':'setup'})}${m.no?info('Аввал шифокор','Ҳолатингизда машқни фақат шифокор рухсатидан кейин бошланг.','r','alert'):VSAFE()}${m.sec.map(s=>sec(s.t)+s.v.map(vrow).join('')).join('')}${btn('Ҳамма видеолар',{k:'f',i:'play',act:'vsec',arg:'gym'})}${YTI()}<p style="font-size:14.5px;color:var(--mut)">Видеолар очиқ манбадан танланган, мазмуни шифокор текширувидан ўтмаган.</p>`};
+def('videos','Видеолар','activity','activity',()=>{if(!T.vs)return vidMine();const s=T.vs,l=videos().filter(v=>v.s===s),K=DIS.kinds,hide=noEx()&&(s==='care'||s==='weight'||s==='gym');
+ return`<div class="chips wh" style="flex-wrap:wrap"><button data-act="vsec" data-arg="">Сиз учун</button>${VIDEOS.sections.map(x=>`<button class="${s===x.id?'on':''}" aria-pressed="${s===x.id}" data-act="vsec" data-arg="${x.id}">${tr(x.t)}</button>`).join('')}</div>
+ ${hide?info('Аввал шифокор','Ҳолатингизда машқни фақат шифокор рухсатидан кейин бошланг.','r','alert'):s==='gym'?VSAFE()+Object.keys(VIDEOS.kinds).map(k=>{const m=gymVids(k);return m.length?sec(tr(VIDEOS.kinds[k]))+m.map(vrow).join(''):''}).join(''):s==='care'?info('Машқ даволашни алмаштирмайди','Аввал шифокордан сўранг. Оғриқ, нафас қисиши ёки бош айланиши бўлса, дарҳол тўхтанг.','w','alert')+Object.keys(K).map(k=>{const m=l.filter(v=>(v.k||'light')===k);return m.length?sec(tr(K[k]))+m.map(vrow).join(''):''}).join(''):l.map(vrow).join('')}
  ${YTI()}<p style="font-size:14.5px;color:var(--mut)">Видеолар очиқ манбадан танланган, мазмуни шифокор текширувидан ўтмаган.</p>`},{s:'Соғлом ҳаёт бўйича дарслар'});
 
 /* ---- қизил ва сариқ учун 7 кунлик режа. Чегаралар medical_rules'дан, бу ерда янгиси йўқ ---- */
@@ -164,9 +184,9 @@ const guessRow=()=>{const g=slGuess();if(!g)return'';const[h,m]=sleepDur(...g);r
 const A3={
  ver(){const v=newVer();if(v)sheet(`Янги версия: ${v.name}`,`<p class="notr" style="white-space:pre-line;font-size:17.5px;line-height:1.45">${esc(tx(v.b))}</p><p style="font-size:15.5px;color:var(--mut)">Файл браузерда юкланади. Ҳозирги иловани ўчирманг, устига ўрнатинг: маълумотингиз сақланади.</p>${btn('Юклаб олиш',{act:'verGo'})}`)},verGo(){const v=newVer();if(v)N.site(v.url);closeOv()},
  news(id){const x=NEWS.items.find(x=>x.id===id);if(x)sheet(esc(tx(x.t)),`<div><span class="chip ${x.type==='warn'?'red':x.type==='weather'?'yellow':''}">${NT[x.type][2]}</span></div><p class="notr" style="white-space:pre-line;font-size:17.5px;line-height:1.45">${esc(tx(x.b))}</p>${btn('Тушундим',{act:'close'})}`)},
- vsec(k){T.vs=k;upd()},gymAll(){T.vs='gym';go('videos')},
+ vsec(k){T.vs=k;draw()},gymAll(){T.vs='gym';go('videos')},
  video(id){const v=videos().find(x=>x.id===id);if(!v||!YT.test(id))return;const t=tx(v.t);if(APP)return N.video(id,t,lng('YouTube’да очиш'),lng('Ёпиш'));
-  sheet(esc(t),`<div style="aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${esc(t)}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="btn s" style="text-decoration:none" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube’да очиш</a>`)},
+  vidFull(id,t)},vidClose(){vidClose()},
  planAsk(){if(planState().k!=='plan')return upd();sheet('Ҳозир шулардан бири борми?',`<ul style="margin:0;padding-left:20px;display:grid;gap:7px;font-size:17px">${DIS.red.map(x=>`<li>${tr(x.t)}</li>`).join('')}</ul>${btns(btn('Йўқ, режани бошлаш',{act:'planGo'}),btn('Ҳа, бор',{k:'d',i:'phone',go:'emergency'}))}`)},
  planGo(){if(planState().k!=='plan')return go('plan');S.rp={start:TODAY,base:planBase(),done:{},log:{},doc:0};closeOv();cur==='plan'?draw():go('plan');toast('Режа бошланди')},
  planStop(){const o=S.rp;S.rp=null;upd();toast('Режа ёпилди',()=>{S.rp=o})},

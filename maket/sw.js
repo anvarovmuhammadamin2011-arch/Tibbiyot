@@ -27,3 +27,16 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request).then(m => m || caches.match('/index.html')))
   );
 });
+
+// Дори билдиришномаси босилганда: «Ичдим» ёки «кейин» очиқ саҳифага айтилади, бўлмаса дорилар саҳифаси очилади.
+self.addEventListener('notificationclick', e => {
+  const d = e.notification.data || {};
+  e.notification.close();
+  if (!d.med) return;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+    const c = l.find(x => !/\/(admin|buyurtma)/.test(x.url));
+    if (!c) return self.clients.openWindow('/#meds');
+    c.postMessage({ med: 1, k: d.k, a: e.action });
+    return e.action ? undefined : c.focus();
+  }));
+});

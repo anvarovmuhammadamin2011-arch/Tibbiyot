@@ -41,19 +41,38 @@ window.onBack=()=>{if($('#pock'))return true;if($('#ov')){closeOv();return true}
 const REMX=['Бир стакан сув ичинг','Енгил машқ вақти келди','Уйқуга тайёрланиш вақти',,,'Бугун қанча едингиз ва қанча сарфладингиз? Очиб кўринг'], REMI=[0,1,2,5];
 let remKey='';
 function pushRem(){if(!APP||!S.onboard)return;const l=REMI.map(i=>[S.rem[i],i]).map(([r,i])=>r[2]&&{id:i,t:r[1],title:lng(r[0]),text:lng(REMX[i])}).filter(Boolean);
-  if(S.rem[3][2])S.meds.forEach((m,i)=>{if(!m.days||TODAY<=medEnd(m))m.ts.forEach((t,j)=>l.push({id:100+i*10+j,t,from:m.from,to:medEnd(m),title:lng('Дори ичиш вақти'),text:t+' • '+m.n+(m.note?' • '+m.note:''),k:medKey(m,t),done:m.log[TODAY]?.includes(j)?TODAY:'',ok:lng('Ичдим'),later:lng('10 дақиқадан кейин'),ch:lng('Дори эслатмалари')}))});
+  if(S.rem[3][2])S.meds.forEach((m,i)=>{if(!m.days||TODAY<=medEnd(m))m.ts.forEach((t,j)=>l.push({id:100+i*10+j,t,from:m.from,to:medEnd(m),title:lng('Дори ичиш вақти'),text:t+' • '+m.n+(m.note?' • '+m.note:''),k:medKey(m,t),done:m.log[TODAY]?.includes(j)?TODAY:'',ok:lng('Ичдим'),later:lng('10 дақиқадан кейин'),ch:lng('Дори эслатмалари'),wt:lng('Дори эслатмаси ёқилган'),wn:lng('Кейингиси')}))});
   const j=JSON.stringify(l);if(j!==remKey){remKey=j;N.reminders(j,lng('Эслатмалар'))}}
 /* янгилик билдиришномаси: телефон тахминан ҳар 2 соатда ўзи текширади */
 let newsKey='';function pushNews(){if(!APP||!S.onboard)return;const k=S.news+S.lang;if(k!==newsKey){newsKey=k;N.newsJob(!!S.news,S.lang,lng('Янгиликлар'))}}
 /* билдиришномада «Ичдим» босилган бўлса, шу ерда қайд этилади; билдиришномадан кирилса, дорилар очилади */
-const medKey=(m,t)=>`${m.from}|${t}|${m.n}`, medBad=()=>APP&&N.medOk()===false;
+const medKey=(m,t)=>`${m.from}|${t}|${m.n}`, WN=!APP&&'Notification'in window, medBad=()=>APP?N.medOk()===false:WN&&Notification.permission!=='granted';
 /* телефон созламалари: {next, ok, exact, bat, bg, vol}; браузерда ва эски APK'да бўш */
 const medInfo=()=>{if(!APP)return{};try{return JSON.parse(N.medInfo())||{}}catch{return{}}};
 function medSync(){if(!APP)return'';let r;try{r=JSON.parse(N.medSync())}catch{return''}
   (r.taken||[]).forEach(({d,k})=>S.meds.forEach(m=>m.ts.forEach((t,j)=>{if(medKey(m,t)!==k||!medOn(m,d))return;const l=m.log[d]||(m.log[d]=[]);if(!l.includes(j))l.push(j)})));
   save();return r.go==='meds'&&S.onboard?'meds':''}
 window.onMed=()=>{medSync();if(SC[cur])draw(1)};
-const askNotify=()=>{if(APP&&!N.notifyOk())N.askNotify()};
+const askNotify=()=>{if(APP){if(!N.notifyOk())N.askNotify()}else if(WN&&Notification.permission==='default')Promise.resolve(Notification.requestPermission()).then(p=>onNotify(p==='granted')).catch(()=>{})};
+
+/* ---- дори вақти, браузерда: сайт очиқ турганда (бошқа ойнада бўлса ҳам) текширилади. APK'да бу ишни Reminders.java қилади ---- */
+const mtRead=()=>{try{return JSON.parse(localStorage.getItem('soglom_med'))||{}}catch{return{}}};
+const mtSet=(k,v)=>{const m=mtRead();for(const x in m)if(x.slice(0,10)<TODAY)delete m[x];m[k]=v;try{localStorage.setItem('soglom_med',JSON.stringify(m))}catch{}};
+/* вақти келган, ичилмаган ва ҳали айтилмаган дорилар. Қиймат: кейинги эслатиш вақти, 0 — бошқа айтилмайди */
+function medDue(){if(!S.onboard||!S.rem[3][2])return[];const n=Date.now(),d=new Date(),c=d.getHours()*60+d.getMinutes(),m=mtRead();
+  return doses().filter(x=>{const[h,i]=x.t.split(':'),a=c-(h*60+ +i),e=m[TODAY+'|'+medKey(x.m,x.t)];return!x.ok&&!(S.demo&&x.m.note==='Намуна эслатма')&&a>=0&&a<180&&(e===undefined||e>0&&e<=n)})}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7,1.6,1.95,2.3].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,c.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.28);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.3)});setTimeout(()=>c.close(),3500)}catch{}}
+async function webNote(title,body,k=''){if(!WN||Notification.permission!=='granted')return;const o={body,tag:k||'med-test',icon:'/icon.svg',requireInteraction:true,renotify:true,data:{med:1,k}};
+  try{const r=await navigator.serviceWorker?.getRegistration();if(r?.active)return await r.showNotification(title,{...o,actions:k?[{action:'done',title:lng('Ичдим')},{action:'later',title:lng('10 дақиқадан кейин')}]:[]})}catch{}
+  try{const n=new Notification(title,o);n.onclick=()=>{window.focus();n.close();go('meds')}}catch{}}
+function medTick(){if(APP)return;const l=medDue();if(!l.length)return;vidClose();const m=mtRead();
+  l.forEach(x=>{const k=medKey(x.m,x.t),i=TODAY+'|'+k;mtSet(i,m[i]===undefined?Date.now()+9e5:0);webNote(lng('Дори ичиш вақти'),`${x.t} • ${x.m.n}${x.m.note?' • '+x.m.note:''}`,k)});beep();
+  sheet('Дори ичиш вақти',l.map(x=>`<div class="card"><b class="notr" style="font-size:20px;overflow-wrap:anywhere">${x.t} • ${esc(x.m.n)}</b>${x.m.note?`<p class="notr">${esc(x.m.note)}</p>`:''}${btns(btn('Ичдим',{i:'check',act:'medTook',arg:`${x.i}|${x.j}`}),btn('10 дақиқадан кейин',{k:'s',act:'medLater',arg:`${x.i}|${x.j}`}))}</div>`).join(''))}
+const medAt=a=>{const[i,j]=a.split('|').map(Number),m=S.meds[i];return m&&m.ts[j]?{m,j,k:medKey(m,m.ts[j])}:null};
+function medTook(a){const x=medAt(a);if(!x)return;const l=x.m.log[TODAY]||(x.m.log[TODAY]=[]);if(!l.includes(x.j))l.push(x.j);closeOv();upd();toast('Қайд сақланди');medTick()}
+function medLater(a){const x=medAt(a);if(!x)return;mtSet(TODAY+'|'+x.k,Date.now()+6e5);closeOv();toast('10 дақиқадан кейин эслатамиз')}
+if(!APP){setInterval(medTick,15000);document.addEventListener('visibilitychange',()=>document.hidden||medTick());
+  navigator.serviceWorker?.addEventListener('message',({data:e})=>{if(!e?.med)return;let a='';S.meds.forEach((m,i)=>m.ts.forEach((t,j)=>{if(medKey(m,t)===e.k)a=i+'|'+j}));if(a&&e.a==='done')medTook(a);else if(a&&e.a==='later')medLater(a);else go('meds')})}
 
 /* ---- камера ---- */
 let cam=null;

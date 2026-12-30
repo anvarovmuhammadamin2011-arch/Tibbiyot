@@ -201,3 +201,21 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - Chizmalar o'rniga erkin litsenziyali haqiqiy rasmlar; mualliflar «Rasmlar» sahifasida. Bug'da sabzi va duxovkada karam uchun tayyor taom rasmi topilmadi, mahsulotning o'zi turibdi.
 - Tekshirilgan: brauzerda 114 + 137 + 78 ta sinov, 3 tilda 577 tadan ekran, `npm test` 24, eslatma jadvali JVM'da.
 - Tekshirilmagan: haqiqiy telefonda dori xabari; haqiqiy Gemini ovozi (server yangilangandan keyin).
+
+## 2026-12-30: APK 2.8, saytda dori xabari, video ilova ichida, avtomatik saralash
+- Sayt (brauzer) dori vaqtini endi o'zi tekshiradi: sayt ochiq bo'lsa oyna, tovush va brauzer bildirishnomasi chiqadi. Sayt yopiq bo'lsa kelmaydi (server va jadval kerak bo'lardi); yopiq holatda faqat APK ishlaydi.
+- APK: bildirishnomaga ruxsat berilmagan paytda dori «aytildi» deb belgilanib qolardi; endi ruxsat berilgach darhol keladi.
+- Video ilova ichida darhol boshlanadi, «YouTube'da ochish» tugmasi olib tashlandi; ostida keyingi videolar. Pleyerning o'zidagi YouTube havolasi qoldi, APK'da avval so'raladi.
+- Videolar yosh, TVI, oxirgi o'lchovlar va shifokor buyurgan stol bo'yicha o'zi saralanadi (`vidMe`).
+- Skanerdagi va «Likopcha qoidasi»dagi chizma o'rnida haqiqiy foto.
+- Sinovlar: 124 + 137 + 78, sayt uchun 15 ta (`android/test/web.js`), 3 tilda 573 tadan ekran, eslatma jadvali JVM'da. Haqiqiy brauzer bildirishnomasi va telefon sinalmagan.
+
+## 2026-12-30: APK 2.9, ilova yopiq va offline bo'lganda ham dori xabari, to'liq ekranli video, almashadigan rasmlar
+
+- **Dori soqchisi** (`MedService`): kursda dori bo'lsa, doimiy kichik bildirishnoma bilan turadi («Дори эслатмаси ёқилган • Кейингиси: 20:00», dori nomi ko'rsatilmaydi). Xabarni budilnik chiqaradi, soqchi har daqiqada o'tib ketmaganini tekshiradi. Ilova ro'yxatdan surib tashlansa, 3 soniyadan keyin qayta uyg'onadi. Zaxira: `MedJob`, taxminan har 15 daqiqada budilniklarni qayta qo'yadi. Hammasi telefon ichida, internet kerak emas.
+- Dorilar sahifasida telefon markasiga mos ko'rsatma va sozlamani ochadigan tugma (Samsung, Xiaomi, Huawei/Honor, Oppo/Vivo/Tecno). Xabar 12 daqiqadan ko'p kechiksa, ilova buni aytadi.
+- Cheklov: sozlamalardan «Majburiy to'xtatish» bosilsa, Android ilova qayta ochilguncha hech qanday xabarni o'tkazmaydi. Yopiq saytga xabar kelmaydi, bu faqat APK'da ishlaydi.
+- Video butun ekranda ochiladi: APK'da yotiq holatda, saytda butun oyna.
+- AI skaneri, retsept va likopcha sahifalarida haqiqiy fotolar har 3,5 soniyada almashadi. Harakat o'chirilgan bo'lsa, silliq o'tishsiz almashadi.
+- 28 ta rasm (skanerdagi 5 taom, mevalar, ayrim taomlar) 960×640 da; qolgan 49 tasi, jumladan retsept rasmlari, hali 480×320 (manba va mualliflar: `shared/menu/photos.json`).
+- Sinalmagan: haqiqiy telefonda yopiq holat, ishlab chiqaruvchi sozlama oynalari.
