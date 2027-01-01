@@ -208,4 +208,5 @@ button.mic{display:grid;margin:0 auto;width:auto}
 
 .cam:has(.sld){padding:0}.cam .cph:has(.sld){display:block;min-height:0}.cam .sld{aspect-ratio:4/3}.cam:has(.sld):before{z-index:1}.cam:has(.sld) .cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 12px 30px;background:linear-gradient(transparent,#000b);text-shadow:0 1px 3px #000}
 #vfs{position:fixed;inset:0;z-index:999;background:#000;display:flex;flex-direction:column}#vfs button{flex:none;width:56px;height:52px;display:grid;place-items:center;color:#fff;background:none;border:0}#vfs iframe{flex:1;width:100%;min-height:0;border:0}@media(orientation:landscape){#vfs{flex-direction:row}}
+.pls{display:grid;gap:12px;padding:16px 14px}.plh{display:flex;gap:12px;align-items:center}.plh b{font-size:19px;display:block}.plh small{color:var(--mut);font-size:16px}.plg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.plg span{text-align:center;font-size:16px;line-height:1.25;overflow-wrap:break-word}.plg .pic{aspect-ratio:1;border-radius:14px;margin-bottom:6px}
 .sls image{opacity:0;transition:opacity .9s}.sls .on{opacity:1}.calm .sls image{transition:none}

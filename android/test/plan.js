@@ -79,6 +79,9 @@ window.planTest = async () => {
   /* AI овози */
   { const W = btoa('RIFF' + '\0'.repeat(1200)), P = btoa('\0'.repeat(1200)); eq('WAV', String.fromCharCode(...vAudio(JSON.stringify({ steps: [{ content: [{ type: 'audio', data: W }] }] })).slice(0, 4)), 'RIFF'); const v = vAudio(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16', data: P } }] } }] })); eq('PCM’га сарлавҳа', [String.fromCharCode(...v.slice(0, 4)), v.length], ['RIFF', 1244]); eq('товуш йўқ', [vAudio('{}'), vAudio('x')], [null, null]);
     eq('аралаш ҳарф тузатилади', [unmix('қisқа сайр'), unmix('Google ҳисоб'), unmix('шaҳар')], ['қисқа сайр', 'Google ҳисоб', 'шаҳар']); }
+  /* ликопча: ҳар бўлакнинг расмлари бор */
+  { const P = PLATE(), ks = P.flatMap(x => x.slice(8).map(y => y[0])); eq('ликопча расмлари бор', ks.filter(k => !PICS[k]), []); go('plate'); eq('доира ва рўйхат', [$$('#body .sls image').length, $$('#body .plg img').length], [ks.length, ks.length]); ok('оқсил камида 7 та', P[1].length - 8 >= 7);
+    eq('расмлар очилади', (await Promise.all(ks.map(k => fetch('img/' + k + '.webp').then(r => r.ok ? '' : k)))).filter(Boolean), []); }
   /* йўриқнома ва кўриниш */
   S.guide = 0; go('home', false); tourFirst(); await w(120); ok('йўриқнома ўзи чиқди', $('#tour')); eq('бир марта', S.guide, 1); let k = 1; while ($('#tour [data-act=tourGo]') && k < 20) { $('#tour [data-act=tourGo]').click(); k++; } eq('4 қадам', [k - 1, !!$('#tour')], [4, false]); tourFirst(); await w(120); eq('қайта чиқмайди', !!$('#tour'), false); A.tour(); await w(120); ok('қўлда очилади', $('#tour')); go('food'); eq('саҳифа алмашса ёпилади', !!$('#tour'), false);
   S.theme = 'light'; draw(); __log.length = 0; A.theme(); eq('тунги', [document.body.classList.contains('dark'), S.theme, __log.some(x => x[0] === 'theme' && x[1] === true)], [true, 'dark', true]); A.theme(); eq('ёруғ', document.body.classList.contains('dark'), false);
