@@ -232,6 +232,7 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 ## 2027-01-01: APK 2.11 va 2.12, sabzavot rasmlari, dori bosh sahifada, tayyor sog'lom ovqat bo'limi
 
 - 2.12: AI skaneridan namuna taom rasmi butunlay olib tashlandi, kamera yoqilguncha faqat kamera belgisi turadi.
+- 2.13: skaner ramkasida taom rasmlari aylanadi, «Камерани ёқиш» bosilganda yo'qoladi. APK'da ham kamera endi shu tugma bilan yoqiladi.
 - 20 sabzavotning har birida o'z fotosi bor (9 tasi yangi, Wikimedia Commons): sabzavotlar, mavsumiy mahsulotlar va «Уйда нима бор?» sahifalarida.
 - **Dori bosh sahifada:** AI tugmasidan keyin birinchi turadi. Vaqti kelgan dori «Ичдим» tugmasi bilan shu yerda belgilanadi, keyingisi vaqti bilan ko'rinadi. Dori kiritilmagan bo'lsa, qo'shish taklif qilinadi.
 - **Tayyor sog'lom ovqat** (`pp`): hamkor oshxonalar ro'yxati. Admin sahifasidagi «Oshxonalar» bo'limidan qo'shiladi (nomi, matni, hududi, telefon, Telegram). Buyurtma va to'lov oshxona bilan bevosita, ilova foydalanuvchi ma'lumotini bermaydi. Hozir ro'yxat bo'sh, shartnoma yo'q. Admin saqlashi uchun Vercel Blob va `ADMIN_PASSWORD` kerak.
