@@ -2,9 +2,10 @@
 import { createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 
 export const TYPES = ['news', 'weather', 'advice', 'warn', 'veg'], SECTIONS = ['gym', 'life', 'food', 'weight', 'care'];
-export const EMPTY = { items: [], videos: [], off: [], texts: {}, app: null };
+export const EMPTY = { items: [], videos: [], off: [], shops: [], texts: {}, app: null };
 /* maket/src/texts.js'даги билан бир хил (синов солиштиради) */
 export const APKURL = /^https:\/\/(github\.com\/anvarovmuhammadamin2011-arch\/Tibbiyot\/releases\/(?!.*\.\.)[\w.\/-]{1,150}|tibbiyot-eta\.vercel\.app\/[\w-][\w.-]{0,80}\.apk)$/;
+export const TEL = /^\+998\d{9}$/, TG = /^[A-Za-z]\w{4,31}$/;
 const MAXBYTES = 800_000; // телефон 1 МБ дан катта жавобни олмайди
 const COOKIE = '__Host-admin', LIFE = 8 * 3600, MINPASS = 12;
 
@@ -48,6 +49,11 @@ export function validate(j) {
     if (!okDate(r.from) || !okDate(r.to)) bad(w, 'санаси нотўғри'); else if (r.from && r.to && r.to < r.from) bad(w, 'тугаш санаси бошланишдан олдин'); return r; });
   ids.clear();
   const videos = j.videos.map((x, i) => { const w = `${i + 1}-видео`, min = +x?.min || 0; return { id: one(w, x?.id, /^[\w-]{11}$/), s: SECTIONS.includes(x?.s) ? x.s : bad(w, 'бўлими нотўғри'), l: ['ru', 'en'].includes(x?.l) ? x.l : 'uz', min: min >= 0 && min <= 600 ? Math.round(min) : bad(w, 'давомийлиги нотўғри'), by: typeof x?.by === 'string' ? x.by.trim().slice(0, 60) : '', t: text(w + ' номи', x?.t, 120, true), pub: x?.pub === true }; });
+  ids.clear();
+  if (j.shops !== undefined && (!Array.isArray(j.shops) || j.shops.length > 50)) return { err: ['Ошхоналар 50 тадан ошмасин'] };
+  const shops = (j.shops || []).map((x, i) => { const w = `${i + 1}-ошхона`, tel = x?.tel || '', tg = x?.tg || '';
+    if (!tel && !tg) bad(w, 'телефон ёки Telegram керак'); if (tel && !(typeof tel === 'string' && TEL.test(tel))) bad(w, 'телефони +998 билан 9 рақам бўлсин'); if (tg && !(typeof tg === 'string' && TG.test(tg))) bad(w, 'Telegram номи нотўғри');
+    return { id: one(w, x?.id, /^[\w-]{1,40}$/), t: text(w + ' номи', x?.t, 80, true), b: text(w + ' матни', x?.b, 400), area: text(w + ' ҳудуди', x?.area, 120), tel, tg, pub: x?.pub === true }; });
   const off = [...new Set(j.off)]; if (off.some(x => typeof x !== 'string' || !/^[\w-]{11}$/.test(x))) bad('Яширилган видео', 'белгиси нотўғри');
   const texts = {}, tk = Object.entries(j.texts && typeof j.texts === 'object' && !Array.isArray(j.texts) ? j.texts : {});
   if (tk.length > 150) return { err: ['Матнлар 150 тадан ошмасин'] };
@@ -64,12 +70,12 @@ export function validate(j) {
   let app = null;
   if (j.app) { const a = j.app; app = { name: typeof a.name === 'string' && /^\d{1,3}(\.\d{1,3}){1,2}$/.test(a.name) ? a.name : bad('Версия', 'рақами нотўғри'), url: typeof a.url === 'string' && APKURL.test(a.url) ? a.url : bad('Версия', 'ҳаволаси GitHub Releases ёки сайтимиздаги .apk бўлиши керак'), b: text('Версия матни', a.b, 600, true), pub: a.pub === true }; }
   if (err.length) return { err: err.slice(0, 5) };
-  const data = { items, videos, off, texts, app };
+  const data = { items, videos, off, shops, texts, app };
   return Buffer.byteLength(JSON.stringify(data)) > MAXBYTES ? { err: ['Маълумот жуда кўп, эски ёзувларни ўчиринг'] } : { data };
 }
 /* ҳаммага фақат чоп этилгани; муддати ўтгани берилмайди. Келажакдагиси берилади: телефон кунини ўзи кутади */
 export const today = (now = Date.now()) => new Date(now + 5 * 3600e3).toISOString().slice(0, 10);
-export const publicView = (d, day = today()) => ({ items: d.items.filter(x => x.pub && (!x.to || x.to >= day)).map(({ pub, ...x }) => x), videos: d.videos.filter(x => x.pub).map(({ pub, ...x }) => x), off: d.off,
+export const publicView = (d, day = today()) => ({ items: d.items.filter(x => x.pub && (!x.to || x.to >= day)).map(({ pub, ...x }) => x), videos: d.videos.filter(x => x.pub).map(({ pub, ...x }) => x), off: d.off, shops: (d.shops || []).filter(x => x.pub).map(({ pub, ...x }) => x),
   texts: Object.fromEntries(Object.entries(d.texts).filter(([, x]) => x.pub).map(([k, x]) => [k, { v: x.v, doc: x.doc && { name: x.doc.name, date: x.doc.date } }])), app: d.app?.pub ? { name: d.app.name, url: d.app.url, b: d.app.b } : null });
 
 /* ---- сақлаш: иккита ёпиқ JSON файл (маълумот ва тарих). Синовда алмаштирилади ---- */

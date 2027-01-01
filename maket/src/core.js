@@ -133,7 +133,7 @@ const LIVE={steps:()=>num(S.steps),kcal:()=>'~'+num(burn(S.steps,exSec(TODAY),S.
 const lv=(k,c='')=>`<b class="notr ${c}" data-live="${k}">${LIVE[k]()}</b>`;
 const src=()=>S.walk.s?'Қадам • телефон сенсори':S.man?'Қадам • қўлда киритилган':S.demo?'Қадамлар • намуна':'Ҳали қадам саналмаган';
 const stars=p=>{const n=p?Math.max(1,Math.round(p/20)):0;return`<span class="stars" role="img" aria-label="${n} / 5">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`};
-const row=o=>`<button class="row"${act(o)}${o.pressed!=null?` aria-pressed="${!!o.pressed}"`:''}>${o.i?`<span class="ib ${o.tone||''}">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b>${o.s!=null?`<small>${o.s}</small>`:''}${o.x||''}</span>${o.ok?ic('check',21,'ok'):ic('next',21)}</button>`;
+const row=o=>`<button class="row"${act(o)}${o.pressed!=null?` aria-pressed="${!!o.pressed}"`:''}>${o.p&&PICS[o.p]?pic(o.p,'th'):o.i?`<span class="ib ${o.tone||''}">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b>${o.s!=null?`<small>${o.s}</small>`:''}${o.x||''}</span>${o.ok?ic('check',21,'ok'):ic('next',21)}</button>`;
 const tgl=o=>`<button class="row" role="switch" aria-checked="${!!o.on}"${act(o)}>${o.i?`<span class="ib">${ic(o.i,24)}</span>`:''}<span class="tx"><b>${o.t}</b><small>${o.s||''}</small></span><span class="tgl"></span></button>`;
 const btn=(t,o={})=>`<button class="btn ${o.k||'p'} ${o.c||''}"${act(o)}${o.dis?' disabled':''}>${o.i?ic(o.i,21):''}${t}</button>`;
 const btns=(...b)=>`<div class="btns">${b.join('')}</div>`;

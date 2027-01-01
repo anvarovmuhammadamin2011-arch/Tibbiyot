@@ -82,3 +82,9 @@ test('тарих: ҳар сақлашда олдинги ҳолат, 20 тага
   const s = store.now, d0 = mem.data; store.now = { read: s.read, write: async (f, ...a) => { if (f === HIST) throw new Error('x'); return s.write(f, ...a); } }; assert.equal((await put({ ...EMPTY, items: [item()] }, 'y')).status, 503); assert.equal(mem.data, d0, 'тарих ёзилмаса, асосий ҳам ўзгармайди'); store.now = s;
   mem = { data: { items: [], videos: [], off: [] }, etag: 'o' }; const o = await (await content.GET(rq('/api/content'))).json(); assert.deepEqual(o, { ...EMPTY }, 'эски шаклдаги файл ўқилади');
 });
+test('ҳамкор ошхоналар', () => {
+  const s = o => ({ id: 'a1', t: { cy: 'Ошхона' }, b: {}, area: {}, tel: '+998901234567', tg: '', pub: true, ...o }), v = (...l) => validate({ ...EMPTY, shops: l });
+  const d = v(s(), s({ id: 'a2', tel: '', tg: 'sinov_osh', pub: false })).data; assert.equal(d.shops.length, 2); assert.deepEqual(publicView(d).shops.map(x => [x.id, 'pub' in x]), [['a1', false]]);
+  for (const o of [{ tel: '', tg: '' }, { tel: '103' }, { tel: 5 }, { tg: 'https://yomon.test' }, { t: {} }, { t: { cy: 'x'.repeat(81) } }]) assert.ok(v(s(o)).err, JSON.stringify(o)); assert.ok(v(s(), s()).err);
+  const { shops, ...old } = EMPTY; assert.deepEqual(validate(old).data.shops, []); assert.deepEqual(publicView(old).shops, []); assert.ok(validate({ ...EMPTY, shops: {} }).err);
+});

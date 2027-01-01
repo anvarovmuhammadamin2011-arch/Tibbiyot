@@ -13,6 +13,8 @@ const okPair=(p,n)=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='strin
 function okText(key,v){const s=SPEC[key.split(':')[0]];return!!s&&!!v&&key!=='dis:stroke'&&s.every(([f,,n,l])=>l?Array.isArray(v[f])&&v[f].length>0&&v[f].length<=12&&v[f].every(p=>okPair(p,n)):okPair(v[f],n))&&(key!=='plan'||v.walk_t.every(x=>!x||x.includes('{n}')))}
 /* 1.10 > 1.9: нуқта билан бўлиб, сон қилиб солиштирилади */
 const VER=/^\d{1,3}(\.\d{1,3}){1,2}$/, newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
+/* ҳамкор ошхона рақами ва Telegram номи: илова бошқа ҳеч қандай ҳаволани очмайди */
+const TEL=/^\+998\d{9}$/, TG=/^[A-Za-z]\w{4,31}$/;
 /* APK фақат шу икки жойдан: пароль ўғирланса ҳам, бегона дастурга ҳавола қўйиб бўлмасин */
 const APKURL=/^https:\/\/(github\.com\/anvarovmuhammadamin2011-arch\/Tibbiyot\/releases\/(?!.*\.\.)[\w.\/-]{1,150}|tibbiyot-eta\.vercel\.app\/[\w-][\w.-]{0,80}\.apk)$/;
 
@@ -38,7 +40,7 @@ const TPL=[['Qish',[
 /* ҳозирги фасл биринчи чиқади */
 const season=()=>[0,0,1,1,1,2,2,2,3,3,3,0][+day().slice(5,7)-1], seasons=()=>TPL.map((_,i)=>TPL[(season()+i)%4]);
 const $=s=>document.querySelector(s), M=$('#m');
-let D={items:[],videos:[],off:[]}, etag='', tab='items', dirty=false;
+let D={items:[],videos:[],off:[],shops:[]}, etag='', tab='items', dirty=false;
 const el=(t,p={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(p))k==='on'?Object.entries(v).forEach(([n,f])=>e.addEventListener(n,f)):k in e&&k!=='list'?e[k]=v:e.setAttribute(k,v);e.append(...c.flat().filter(x=>x!=null&&x!==false));return e};
 const btn=(t,f,c='',p={})=>el('button',{type:'button',className:c,textContent:t,on:{click:f},...p});
 const fld=(t,e)=>el('label',{},t,e), show=(...c)=>{M.replaceChildren(...c.flat().filter(Boolean));scrollTo(0,0)};
@@ -54,10 +56,10 @@ async function save(next,ok,note=''){const r=await call(API,'PUT',{data:next,eta
 const put=(k,x,old)=>({...D,[k]:old?D[k].map(y=>y.id===old?x:y):[x,...D[k]]}), del=(k,id)=>({...D,[k]:D[k].filter(x=>x.id!==id)});
 
 /* ---- рўйхат ---- */
-const tabs=()=>el('div',{className:'btns',role:'group','aria-label':'Bo‘limlar'},[['items','Yangiliklar'],['videos','Videolar'],['texts','Matnlar'],['app','Yangi versiya'],['hist','Tarix']].map(([k,t])=>btn(t,()=>{tab=k;list()},'s',{'aria-pressed':String(tab===k)})));
+const tabs=()=>el('div',{className:'btns',role:'group','aria-label':'Bo‘limlar'},[['items','Yangiliklar'],['videos','Videolar'],['shops','Oshxonalar'],['texts','Matnlar'],['app','Yangi versiya'],['hist','Tarix']].map(([k,t])=>btn(t,()=>{tab=k;list()},'s',{'aria-pressed':String(tab===k)})));
 const state=x=>!x.pub?['Qoralama','tag o']:x.to&&x.to<day()?['Muddati tugagan','tag o']:x.from&&x.from>day()?[dd(x.from)+' dan chiqadi','tag w']:['Ilovada ko‘rinyapti','tag'];
 const tag=([t,c])=>el('span',{className:c,textContent:t}), name=x=>x.t.cy?lat(x.t.cy):x.t.ru;
-function list(){dirty=false;if(tab==='texts')return texts();if(tab==='app')return verForm();if(tab==='hist')return history();if(tab==='items')return show(tabs(),el('div',{className:'card'},el('h2',{textContent:'Yangi yozuv'}),el('div',{className:'btns'},btn('Bo‘sh yozuv',()=>item())),el('p',{className:'mut',textContent:'Mavsumiy tayyor matnlar. Bosing, tekshiring, «Chop etish»ni belgilab saqlang: telefonlarga 2 soatgacha bildirishnoma boradi (22:00–08:00 da yuborilmaydi).'}),seasons().map(([n,l],i)=>el('div',{},el('h3',{textContent:n+(i?'':' (hozir)')}),el('div',{className:'btns'},l.map(t=>btn(t[0],()=>item({type:t[1],t:{cy:t[3],ru:t[4]},b:{cy:t[5],ru:t[6]},from:day(),to:day(t[2]-1),pub:false,src:t[7]}),i?'s':'')))))),
+function list(){dirty=false;if(tab==='texts')return texts();if(tab==='app')return verForm();if(tab==='hist')return history();if(tab==='shops')return shopList();if(tab==='items')return show(tabs(),el('div',{className:'card'},el('h2',{textContent:'Yangi yozuv'}),el('div',{className:'btns'},btn('Bo‘sh yozuv',()=>item())),el('p',{className:'mut',textContent:'Mavsumiy tayyor matnlar. Bosing, tekshiring, «Chop etish»ni belgilab saqlang: telefonlarga 2 soatgacha bildirishnoma boradi (22:00–08:00 da yuborilmaydi).'}),seasons().map(([n,l],i)=>el('div',{},el('h3',{textContent:n+(i?'':' (hozir)')}),el('div',{className:'btns'},l.map(t=>btn(t[0],()=>item({type:t[1],t:{cy:t[3],ru:t[4]},b:{cy:t[5],ru:t[6]},from:day(),to:day(t[2]-1),pub:false,src:t[7]}),i?'s':'')))))),
   D.items.length?D.items.map(x=>el('div',{className:'it'},el('div',{},tag(state(x)),' ',el('span',{className:'mut',textContent:TYPES[x.type]+(x.to?` • ${dd(x.to)} gacha`:'')}),el('b',{textContent:name(x)})),btn('Tahrirlash',()=>item(x,x.id),'s'))):el('p',{className:'mut',textContent:'Hali yozuv yo‘q.'}));
  const cust=new Set(D.videos.map(v=>v.id));
  show(tabs(),el('div',{className:'card'},el('h2',{textContent:'YouTube videosi qo‘shish'}),el('p',{className:'mut',textContent:'«Kasallikdan butunlay davolaydi» degan videolarni qo‘ymang. Avval videoni oxirigacha ko‘rib chiqing.'}),el('div',{className:'btns'},btn('Video qo‘shish',()=>video()))),
@@ -83,6 +85,15 @@ function video(x={id:'',s:'life',l:'uz',min:'',by:'',t:{},pub:false},old){
  form(el('h1',{textContent:old?'Videoni tahrirlash':'Yangi video'}),fld('YouTube havolasi',u),pv,fld('Nomi, kirillcha',tc),fld('Nomi, ruscha',tr),el('div',{className:'two'},fld('Bo‘lim',s),fld('Video tili',l),fld('Necha daqiqa',mn),fld('Kanal nomi',by)),el('label',{className:'chk'},p,'Chop etish (belgilanmasa, qoralama bo‘lib turadi)'),
   foot('videos',old,()=>{const id=ytId(u.value),c=tc.value.trim(),r=tr.value.trim();if(!id)return msg('YouTube havolasi noto‘g‘ri'),u.focus();if(!c&&!r)return msg('Video nomini yozing'),tc.focus();if(id!==old&&D.videos.some(v=>v.id===id))return msg('Bu video allaqachon qo‘shilgan'),u.focus();
    return{id,s:s.value,l:l.value,min:Math.min(600,parseInt(mn.value)||0),by:by.value.trim(),t:{cy:c,la:lat(c),ru:r},pub:p.checked}},'Saqlandi.'));
+}
+/* ---- ҳамкор ошхоналар ---- */
+function shopList(){const L=D.shops||[];show(tabs(),el('div',{className:'card'},el('h2',{textContent:'Tayyor sog‘lom ovqat'}),el('p',{className:'mut',textContent:'Shartnoma tuzgan oshxonani shu yerga qo‘shing. Ilovada «Ovqat» bo‘limida chiqadi. Buyurtma va to‘lov oshxona bilan bevosita, ilova orqali o‘tmaydi.'}),el('div',{className:'btns'},btn('Oshxona qo‘shish',()=>shopForm()))),
+ L.length?L.map(x=>el('div',{className:'it'},el('div',{},tag(x.pub?['Ilovada ko‘rinyapti','tag']:['Qoralama','tag o']),el('b',{textContent:name(x)}),el('span',{className:'mut',textContent:[x.tel,x.tg&&'@'+x.tg].filter(Boolean).join(' • ')})),btn('Tahrirlash',()=>shopForm(x,x.id),'s'))):el('p',{className:'mut',textContent:'Hali oshxona yo‘q.'}))}
+function shopForm(x={t:{},b:{},area:{},tel:'',tg:'',pub:false},old){const F={t:80,b:400,area:120},L={t:'Nomi',b:'Nimalar tayyorlaydi, narxi',area:'Qayerga yetkazadi'},E={},tel=inp(x.tel,{type:'tel',placeholder:'+998901234567',maxLength:20}),tg=inp(x.tg,{placeholder:'oshxona_nomi',maxLength:60}),p=el('input',{type:'checkbox',checked:x.pub});
+ for(const k in F)E[k]=['cy','ru'].map(l=>inp(x[k]?.[l],{maxLength:F[k],...(k==='b'?{rows:4}:{})}));
+ form(el('h1',{textContent:old?'Oshxonani tahrirlash':'Yangi oshxona'}),Object.keys(F).map(k=>[fld(L[k]+', kirillcha',E[k][0]),fld(L[k]+', ruscha',E[k][1])]).flat(),el('div',{className:'two'},fld('Telefon',tel),fld('Telegram nomi',tg)),el('p',{className:'mut',textContent:'«Davolaydi», «qandni tushiradi» kabi va’dalarni yozmang.'}),el('label',{className:'chk'},p,'Chop etish (belgilanmasa, qoralama bo‘lib turadi)'),
+  foot('shops',old,()=>{const d=tel.value.replace(/\D/g,''),T=d?'+'+(d.length===9?'998'+d:d):'',G=tg.value.trim().replace(/^(https?:\/\/)?t\.me\//,'').replace(/^@/,''),o=k=>{const[c,r]=E[k].map(e=>e.value.trim());return{cy:c,la:lat(c),ru:r}},t=o('t');if(!t.cy&&!t.ru)return msg('Oshxona nomini yozing'),E.t[0].focus();if(!T&&!G)return msg('Telefon yoki Telegram kiriting'),tel.focus();if(T&&!TEL.test(T))return msg('Telefon: +998 va 9 raqam'),tel.focus();if(G&&!TG.test(G))return msg('Telegram nomi noto‘g‘ri'),tg.focus();
+   return{id:old||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,b:o('b'),area:o('area'),tel:T,tg:G,pub:p.checked}},'Saqlandi.'));
 }
 /* ---- илова матнлари ---- */
 const KINDS=[['dis','Kasalliklar'],['plan','Kunlik reja'],['veg','Sabzavotlar'],['rec','Retseptlar']];let kind='dis';

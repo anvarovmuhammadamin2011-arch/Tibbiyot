@@ -7,5 +7,7 @@ const okPair=(p,n)=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='strin
 function okText(key,v){const s=SPEC[key.split(':')[0]];return!!s&&!!v&&key!=='dis:stroke'&&s.every(([f,,n,l])=>l?Array.isArray(v[f])&&v[f].length>0&&v[f].length<=12&&v[f].every(p=>okPair(p,n)):okPair(v[f],n))&&(key!=='plan'||v.walk_t.every(x=>!x||x.includes('{n}')))}
 /* 1.10 > 1.9: нуқта билан бўлиб, сон қилиб солиштирилади */
 const VER=/^\d{1,3}(\.\d{1,3}){1,2}$/, newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
+/* ҳамкор ошхона рақами ва Telegram номи: илова бошқа ҳеч қандай ҳаволани очмайди */
+const TEL=/^\+998\d{9}$/, TG=/^[A-Za-z]\w{4,31}$/;
 /* APK фақат шу икки жойдан: пароль ўғирланса ҳам, бегона дастурга ҳавола қўйиб бўлмасин */
 const APKURL=/^https:\/\/(github\.com\/anvarovmuhammadamin2011-arch\/Tibbiyot\/releases\/(?!.*\.\.)[\w.\/-]{1,150}|tibbiyot-eta\.vercel\.app\/[\w-][\w.-]{0,80}\.apk)$/;
