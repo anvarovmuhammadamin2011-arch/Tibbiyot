@@ -11,6 +11,7 @@ window.bleTest = async () => {
   __log.length = 0; blAuto(); await w(5); eq('соат танланмаган: Bluetooth ишлатилмайди', n('bleReady'), 0);
   go('ble'); A.blFind(); await w(10); eq('қидирув', [BL.step, BL.devs.size, __log.find(x => x[0] === 'bleReady')[2]], ['scan', 2, true]); eq('номдаги HTML матн', !$('#body .row b b') && txt().includes('<b>Mi</b>'), true);
   A.blDev('AA:BB:CC:DD:EE:01'); await w(10); eq('сигнал кутилади', BL.step, 'wait'); hr(0); hr(300); hr('x'); eq('бузуқ қиймат ўтмайди', BL.step, 'wait'); hr(74); eq('мос соат', [BL.step, txt().includes('74'), S.metrics.length], ['yes', true, 0]);
+  { const s0 = BL.step; onBle(BL.n, 'wait', 'fit', '', false); eq('FitPro: ўлчашни илова бошлайди', [BL.fit, txt().includes('Ўлчашни илова ўзи бошлайди')], [true, true]); onBle(BL.n, 'profile', 'BLE GATT\nFitPro: cd 15/0e 20', '', false); hr(74); eq('FitPro пульси', [BL.step, BL.sv.includes('15/0e')], ['yes', true]); }
   hr(75); eq('жонли рақам', $('[data-live=bpm]').textContent, '75');
   A.blJoin(); await w(10); eq('уланди, рухсат қайта сўралмайди', [S.ble, BL.step, __log.filter(x => x[0] === 'bleReady').at(-1)[2]], [{ id: 'AA:BB:CC:DD:EE:01', n: 'Laxasfit' }, 'wait', false]);
   const M = () => of('hr').filter(m => m.bl); hr(70); hr(80); hr(90); eq('биринчиси дарров', [BL.step, BL.bpm, M().length, M()[0].v], ['live', 90, 1, 70]);

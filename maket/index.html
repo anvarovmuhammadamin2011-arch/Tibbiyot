@@ -654,7 +654,7 @@ Bluetooth рухсати берилмади. Телефон созламалар
 Соат иловасини ёпинг, соатни телефонга яқинлаштиринг ва қайта уриниб кўринг. = Закройте приложение часов, поднесите часы ближе к телефону и попробуйте снова.
 Алоқа узилди = Связь прервалась
 Соатни телефонга яқинлаштиринг ва қайта уриниб кўринг. = Поднесите часы ближе к телефону и попробуйте снова.
-Илова соатга уланиб, стандарт пульс хизматини қидиради. Модель муҳим эмас: шу хизмати бор ҳар қандай соат ёки кўкрак датчиги мос келади. = Приложение подключается к часам и ищет стандартную службу пульса. Модель не важна: подойдут любые часы или нагрудный датчик с этой службой.
+Илова соатга уланиб, стандарт пульс хизматини ёки FitPro каналини қидиради. Шулардан бири бор соат, билагузук ёки кўкрак датчиги мос келади. = Приложение подключается к часам и ищет стандартную службу пульса или канал FitPro. Подойдут часы, браслет или нагрудный датчик, где есть одно из двух.
 Рухсатлар = Разрешения
 Bluetooth орқали улаш = Подключение по Bluetooth
 Bluetooth фақат соатни топиш ва пульсни ўқиш учун ишлатилади. Android 11 ва ундан эски телефонда тизим жойлашув рухсатини ҳам сўрайди, илова жойлашувни ўқимайди. = Bluetooth используется только для поиска часов и чтения пульса. На Android 11 и старше система запрашивает ещё и доступ к местоположению, приложение его не читает.
@@ -2346,6 +2346,11 @@ Telegram орқали ёзиш = Написать в Telegram
 Қўнғир гуруч = Бурый рис
 Булғур = Булгур
 Ҳамма сабзавотлар = Все овощи
+FitPro2 • Пульсни текшириш = FitPro2 • Проверить пульс
+Билагузукни тақинг. FitPro2 очиқ бўлса, уни ёпинг. Қидирувдан ўз билагузугингизни танланг. Ҳозирча фақат пульс ўқилади. Қадам ва уйқу ўқилмайди. = Наденьте браслет. Закройте FitPro2 и выберите свой браслет в поиске. Пока читается только пульс. Шаги и сон не читаются.
+Ҳисоботда хизмат кодлари бор. Пульс ва қурилма манзили киритилмайди. = Отчёт содержит коды служб без пульса и адреса устройства.
+Билагузук топилди = Браслет найден
+Билагингизга тақинг ва 1–2 дақиқа қимирламай туринг. Ўлчашни илова ўзи бошлайди. = Наденьте браслет и не двигайтесь 1–2 минуты. Измерение приложение запустит само.
 `.trim().split('\n').map(l=>{const i=l.indexOf(' = ');return[l.slice(0,i),l.slice(i+3)]}));
 
 /* Қадам санагич: акселерометр сигналидан қадам ажратади. Браузерга боғлиқ эмас, node'да синалади (pedo.test.mjs).
@@ -2739,8 +2744,8 @@ function applyLang(root){const one=(o,k,get,set)=>{const st=o._l||(o._l={}),v=ge
 /* ---- соатдан пульс (Bluetooth Heart Rate). Фақат APK'да: уланиш Heart.java'да, ҳолат ва сақлаш шу ерда.
    Фақат илова очиқ турганда ўқилади. Соат манзили билан танилади, номи билан эмас: ёндаги бир хил бегона соат ёзилмасин. */
 const hasBle=()=>APP&&!!N.bleOk&&N.bleOk();
-const BL={n:0,mode:'',step:'off',bpm:null,devs:new Map(),dev:null,sv:'',buf:{},fails:0,scanned:false,hunt:false,ts:[]};
-const BT={scan:15e3,open:25e3,hunt:15e3,wait:6e4,stale:15e3,save:3e4,retry:3e4};
+const BL={n:0,mode:'',step:'off',bpm:null,devs:new Map(),dev:null,sv:'',fit:false,buf:{},fails:0,scanned:false,hunt:false,ts:[]};
+const BT={scan:15e3,open:25e3,hunt:15e3,wait:1e5,stale:15e3,save:3e4,retry:3e4};
 const blLater=(ms,f)=>{const n=BL.n;BL.ts.push(setTimeout(()=>{if(n===BL.n)f()},ms))};
 function blSet(s){BL.step=s;if(cur==='ble'||cur==='hr'||cur==='health')draw(1)}
 /* кун хулосаси: a энг кам, b энг кўп, s йиғинди, n сони, l охиргиси */
@@ -2765,7 +2770,7 @@ function blLive(v){blAdd(v);BL.fails=0;const f=BL.step!=='live';BL.bpm=v;clearTi
 
 /* текширув */
 function blCheck(){blStop();BL.mode='check';BL.devs.clear();BL.dev=null;BL.sv='';BL.scanned=false;blSet('ask');N.bleReady(BL.n,true)}
-function blPick(id){const d=BL.devs.get(id);if(!d)return;blStop();BL.dev=d;blSet('connect');blLater(BT.open,()=>blEnd('fail'));N.bleOpen(BL.n,id)}
+function blPick(id){const d=BL.devs.get(id);if(!d)return;blStop();BL.sv='';BL.dev=d;blSet('connect');blLater(BT.open,()=>blEnd('fail'));N.bleOpen(BL.n,id)}
 const blEnd=s=>{blStop();blSet(s)};
 function blLeave(){if(BL.mode!=='check')return;blStop();BL.mode='';BL.step='off';blAuto()}
 function blPause(){if(BL.mode==='link'){blStop();BL.step='off'}else if(BL.mode==='check'&&!['ask','off'].includes(BL.step)){blStop();BL.step='idle'}else blFlush()}
@@ -2774,8 +2779,9 @@ function blResume(){if(BL.mode==='check'){if(BL.step==='off')blCheck()}else blAu
 window.onBle=(n,e,a,b,c)=>{if(n!==BL.n)return;const chk=BL.mode==='check';
   if(e==='ready'){if(!chk)return a==='ok'?blGo():blAway('blocked');if(a!=='ok')return blEnd(a);blSet('scan');blLater(BT.scan,()=>{blStop();BL.scanned=true;blSet('idle')});return N.bleScan(BL.n)}
   if(e==='dev'){if(chk){if(!BL.devs.has(a)){BL.devs.set(a,{id:a,n:b,c});blSet(BL.step)}}else if(BL.hunt&&a===S.ble?.id){blStop();blGo()}return}
+  if(e==='profile'){if(chk)BL.sv=a;return}
   if(e==='no'){if(!chk)return blAway('away');BL.sv=a;return blEnd('no')}
-  if(e==='wait'){BL.ts.forEach(clearTimeout);BL.ts=[];blSet('wait');if(chk)blLater(BT.wait,()=>blEnd('silent'));return}
+  if(e==='wait'){BL.fit=a==='fit';BL.ts.forEach(clearTimeout);BL.ts=[];blSet('wait');if(chk)blLater(BT.wait,()=>blEnd('silent'));return}
   if(e==='hr'){const v=+a;if(!Number.isInteger(v)||v<30||v>250)return;if(!chk)return blLive(v);BL.ts.forEach(clearTimeout);BL.ts=[];BL.bpm=v;return BL.step==='yes'?paint():blSet('yes')}
   if(e==='end'){if(chk)return blEnd(['yes','wait'].includes(BL.step)?'lost':'fail');['wait','live'].includes(BL.step)?blAway('away'):blMiss()}};
 
@@ -2881,7 +2887,7 @@ def('health','Саломатлик','health',null,()=>{const g=last('glucose'),b
  const bs=evalBmi(S.profile.h,S.profile.w);
  const O=overall();return`<div class="card">${lamps(O.s)}<p class="why">${{red:'Хавф аниқланди: ',yellow:'Эътибор беринг: ',green:'Ҳамма кўрсаткич меъёрда',gray:RULES.messages.insufficient_data}[O.s]}${O.s==='red'||O.s==='yellow'?O.l.map(x=>x.n).join(', '):''}</p>${O.s==='red'||O.s==='yellow'?`<button class="lnk" data-act="why">Нима қилиш керак? →</button>`:''}</div>
  <div class="met">${m('glu','Қанд',g?mval(g):'—','ммоль/л','glucose',mstat(g).status)}${m('bp','Босим',b?mval(b):'—','мм сим. уст.','bp',mstat(b).status)}${m('scale','Вазн',w?mval(w):'—','кг','weight',mstat(w).status)}${(h=>m('pulse','Юрак уриши',h?mval(h):'—','зарба/дақ','hr',mstat(h).status))(last('hr'))}</div>
- ${btn('Ўлчов қўшиш',{i:'plus',go:'measure'})}
+ ${watchRow()}${btn('Ўлчов қўшиш',{i:'plus',go:'measure'})}
  ${row({i:'cal',t:'Кунлик режа',s:{sos:'Аввал ёрдам керак',plan:S.rp?'Давом этяпти':'Натижангизга мос 7 кун',preg:'Шифокор тузади',low:'Шифокорга кўрининг',none:'Аввал ўлчанг',ok:'Ҳозир керак эмас'}[planState().k],go:'plan'})}${row({i:'search',t:'Касалликлар',s:'Белгилари ва нима қилиш керак',go:'diseases'})}
  ${more('health',row({i:'heart',t:'Аломатлар сўрови',s:'Аппаратсиз саволнома',go:'symptoms'})+row({i:'scale',t:'Вазним меъёрдами?',s:S.profile.h&&S.profile.w?`${STN[bs.status]} · ТВИ ${bmiVal(S.profile.h,S.profile.w).toFixed(1)}`:'Бўй ва вазн керак',go:'bmi'})+row({i:'edit',t:'Шифокорга саволлар',s:'Қабулга тайёрланинг',go:'docsheet'})+row({i:'doc',t:'Саломатлик тарихи',s:'Таҳлиллар ва ҳужжатлар',go:'passport'})+row({i:'shield',t:'Тиббий огоҳлантириш',s:'Илова шифокор ўрнини босмайди',go:'healthdisclaimer'}))}`},{r:['doc','report','Ҳисобот']});
 def('measure','Янги кўрсаткич','health','health',()=>[['glu','Глюкоза','Глюкометр натижаси','glucoseentry'],['bp','Қон босими','Систолик / диастолик','bpentry'],['pulse','Юрак уриши','Соат ёки пульсометр','hrentry'],['scale','Вазн','Тана вазни (кг)','weightentry'],['scale','Бел айланаси','Сантиметрда','bmi']].map(x=>row({i:x[0],t:x[1],s:x[2],go:x[3]})).join('')+info('Эҳтиёт бўлинг','Тахминан эмас, ўлчов қурилмасидан олинган рақамни киритинг.'),{s:'Ўлчаган натижангизни киритинг.'});
@@ -2914,11 +2920,11 @@ def('weightentry','Вазнни киритиш','health','weight',()=>`${fld('В
 /* юрак уриши: соатдан қўлда киритилади, светофор баҳоси берилмайди (текширилган чегара йўқ) */
 /* соатни Bluetooth орқали улаш (фақат телефон иловаси) */
 const blSt=()=>({live:'Соатдан келяпти',connect:'Уланмоқда…',wait:'Сигнал кутилмоқда…',away:'Соат топилмади, ўзи қайта уринади',blocked:'Bluetooth ўчиқ ёки рухсат йўқ'}[BL.step]||'Уланмаган');
-const watchRow=()=>hasBle()?row({i:'watch',t:'Соатни улаш',s:S.ble?blSt():'Пульс Bluetooth орқали ўзи ёзилади',go:'ble'}):'';
+const watchRow=()=>hasBle()?row({i:'watch',t:'Соатни улаш',s:S.ble?blSt():'FitPro2 • Пульсни текшириш',go:'ble'}):'';
 const liveHr=()=>BL.bpm&&BL.mode==='link'?`<div class="card"><small style="color:var(--p);font-weight:700">Ҳозир соатдан</small><div style="font-size:34px;font-weight:700;line-height:1.2">${lv('bpm')}</div><small>зарба/дақ</small></div>`:'';
 const blBusy=t=>`<div class="card" role="status" aria-live="polite"><b>${t}</b></div>`;
 def('ble','Соатни улаш','health','hr',()=>{const again=btn('Қайта қидириш',{i:'search',act:'blFind'}),hand=btn('Юрак уришини киритиш',{i:'plus',go:'hrentry'}),
-  about=info('Қандай ишлайди?','Илова соатга уланиб, стандарт пульс хизматини қидиради. Модель муҳим эмас: шу хизмати бор ҳар қандай соат ёки кўкрак датчиги мос келади.','','watch')+info('Рухсатлар','Bluetooth фақат соатни топиш ва пульсни ўқиш учун ишлатилади. Android 11 ва ундан эски телефонда тизим жойлашув рухсатини ҳам сўрайди, илова жойлашувни ўқимайди.','','lock');
+  about=info('FitPro2','Билагузукни тақинг. FitPro2 очиқ бўлса, уни ёпинг. Қидирувдан ўз билагузугингизни танланг. Ҳозирча фақат пульс ўқилади. Қадам ва уйқу ўқилмайди.','','watch')+btn('FitPro2 • Google Play',{act:'fitProStore',k:'s'})+info('Қандай ишлайди?','Илова соатга уланиб, стандарт пульс хизматини ёки FitPro каналини қидиради. Шулардан бири бор соат, билагузук ёки кўкрак датчиги мос келади.','','watch')+info('Рухсатлар','Bluetooth фақат соатни топиш ва пульсни ўқиш учун ишлатилади. Android 11 ва ундан эски телефонда тизим жойлашув рухсатини ҳам сўрайди, илова жойлашувни ўқимайди.','','lock');
   if(!hasBle())return info('Бу ерда ишламайди','Соат фақат телефон иловасида уланади. Пульсни қўлда киритинг.','w','alert')+hand;
   if(S.ble&&BL.mode!=='check'){const m=S.metrics.filter(m=>m.bl).sort((a,b)=>a.d.localeCompare(b.d)).at(-1),t=m&&m.d===TODAY?m.bl:null;
     return`<div class="card"><b class="notr" style="font-size:18px">${esc(S.ble.n||'Heart Rate')}</b><p style="margin:4px 0;color:var(--${BL.step==='live'?'p':'mut'});font-weight:700">${blSt()}</p>${BL.bpm?`<div style="font-size:40px;font-weight:700;line-height:1.2">${lv('bpm')}</div><small>зарба/дақ</small>`:''}<p style="margin:8px 0 0">${m?`Охирги ёзув: ${m.v} зарба/дақ • ${dshort(m.d)} ${m.tm}`:'Ҳали ёзув йўқ'}</p>${t?`<small>Бугун: ${t.a}–${t.b}, ўртача ${Math.round(t.s/t.n)}</small>`:''}</div>
@@ -2926,16 +2932,16 @@ def('ble','Соатни улаш','health','hr',()=>{const again=btn('Қайта
     ${info('Қачон ёзилади?','Илова очиқ турганда. Илова ёпилса, ўқиш тўхтайди ва кейинги очилишда ўзи давом этади. Пульсга баҳо берилмайди.','','clock')}${btn('Соатни узиш',{k:'s',i:'x',act:'blOff'})}`}
   const l=[...BL.devs.values()],s=BL.mode==='check'?BL.step:'idle',list=l.length?sec('Соатингизни танланг')+l.map(d=>row({i:'watch',t:`<span class="notr">${esc(d.n||'Heart Rate')}</span>`,s:d.c?'Телефонга уланган':'Яқинда топилди',act:'blDev',arg:d.id})).join(''):'';
   return({ask:()=>blBusy('Рухсат кутилмоқда…'),scan:()=>blBusy('Қидирилмоқда…')+list,connect:()=>blBusy('Уланмоқда…'),
-    wait:()=>info('Стандарт пульс хизмати бор','Энди сигнал кутиляпти. Соатни билагингизга тақинг ва унда пульс ўлчашни ёқинг.','','pulse')+blBusy('Сигнал кутилмоқда…'),
+    wait:()=>(BL.fit?info('Билагузук топилди','Билагингизга тақинг ва 1–2 дақиқа қимирламай туринг. Ўлчашни илова ўзи бошлайди.','','pulse'):info('Стандарт пульс хизмати бор','Энди сигнал кутиляпти. Соатни билагингизга тақинг ва унда пульс ўлчашни ёқинг.','','pulse'))+blBusy('Сигнал кутилмоқда…'),
     yes:()=>`<div class="card"><small style="font-weight:700">Соатдан келяпти</small><div style="font-size:40px;font-weight:700;line-height:1.2">${lv('bpm')}</div><small>зарба/дақ</small></div>${info('Бу соат тўғри келади','Улансангиз, илова очиқ турганда пульс ўзи ёзилади. Унга баҳо берилмайди.','','check')}${btn('Шу соатни улаш',{i:'watch',act:'blJoin'})}${btn('Бошқа соат танлаш',{k:'s',act:'blFind'})}`,
     silent:()=>info('Хизмат бор, сигнал келмади','Соатни билакка тақиб, пульс ўлчашни ёқинг ва қайта уриниб кўринг.','w','alert')+again,
-    no:()=>info('Стандарт пульс хизмати топилмади','Бу қурилма пульсни бошқа иловаларга стандарт усулда таклиф қилмаяпти. Пульсни қўлда киритинг.','w','alert')+hand+(BL.sv?btn('Хизматлар рўйхатини нусхалаш',{k:'s',i:'doc',act:'blCopy'}):'')+btn('Қайта қидириш',{k:'s',i:'search',act:'blFind'}),
+    no:()=>info('Стандарт пульс хизмати топилмади','Бу қурилма пульсни бошқа иловаларга стандарт усулда таклиф қилмаяпти. Пульсни қўлда киритинг.','w','alert')+hand+btn('Қайта қидириш',{k:'s',i:'search',act:'blFind'}),
     off:()=>info('Bluetooth ўчиқ','Соатни топиш учун уни ёқинг.','w','alert')+btn('Bluetooth’ни ёқиш',{act:'blOn'})+btn('Қайта қидириш',{k:'s',i:'search',act:'blFind'}),
     denied:()=>info('Рухсат йўқ','Bluetooth рухсати берилмади. Телефон созламаларида шу илова учун «Яқин атрофдаги қурилмалар» рухсатини ёқинг.','w','alert')+again,
     none:()=>info('Бу телефонда Bluetooth йўқ','Пульсни қўлда киритинг.','w','alert')+hand,
     fail:()=>info('Уланиб бўлмади','Соат иловасини ёпинг, соатни телефонга яқинлаштиринг ва қайта уриниб кўринг.','w','alert')+again,
     lost:()=>info('Алоқа узилди','Соатни телефонга яқинлаштиринг ва қайта уриниб кўринг.','w','alert')+again,
-  }[s]||(()=>btn(BL.scanned?'Қайта қидириш':'Соатни қидириш',{i:'search',act:'blFind'})+(BL.scanned&&!l.length?info('Қурилма топилмади','Соат ёқилганини ва телефонга яқинлигини текширинг. Соат ўз иловасига уланган бўлса, иловани ёпинг ва қайта қидиринг.','w','alert'):'')+list))()+about},{s:'Пульс Bluetooth орқали'});
+  }[s]||(()=>btn(BL.scanned?'Қайта қидириш':'Соатни қидириш',{i:'search',act:'blFind'})+(BL.scanned&&!l.length?info('Қурилма топилмади','Соат ёқилганини ва телефонга яқинлигини текширинг. Соат ўз иловасига уланган бўлса, иловани ёпинг ва қайта қидиринг.','w','alert'):'')+list))()+(BL.sv&&BL.mode==='check'?info('Bluetooth','Ҳисоботда хизмат кодлари бор. Пульс ва қурилма манзили киритилмайди.','','doc')+btn('Хизматлар рўйхатини нусхалаш',{k:'s',i:'doc',act:'blCopy'}):'')+about},{s:'Пульс Bluetooth орқали'});
 def('hr','Юрак уриши','health','health',()=>{const h=last('hr');if(!h)return liveHr()+watchRow()+`<div class="card" style="text-align:center;padding:30px 16px;color:var(--mut)">Ҳали юрак уриши киритилмаган. Соат ёки пульсометр кўрсаткичини қўлда ёзинг.</div>${btn('Юрак уришини киритиш',{i:'plus',go:'hrentry'})}`;const p=daily('hr',7),v=p.map(x=>x[1]);let a=Math.min(...v),b=Math.max(...v);if(a===b){a-=5;b+=5}const w=h.bl;return`${liveHr()}<div class="met" style="grid-template-columns:1fr"><div class="card"><span class="h"><span class="ib">${ic(w?'watch':'pulse',19)}</span>Охирги ўлчов</span><strong>${mval(h)}</strong><small>${w?'Соатдан • ':''}зарба/дақ • ${dshort(h.d)} ${h.tm}</small>${w&&h.d===TODAY?`<small>Бугун: ${w.a}–${w.b}, ўртача ${Math.round(w.s/w.n)}</small>`:''}</div></div>${watchRow()}${sec('Ўзгаришлар')}<div class="card">${v.length?chart([{c:'var(--p)',p}],a,b,7,322,185,0):'Ҳали ўлчов йўқ'}</div>${info('Баҳо берилмайди','Бу қиймат фақат қайд этилади. Юрак уриши меъёри ёшга, ҳолатга ва дориларга боғлиқ — натижани шифокор билан муҳокама қилинг.')}${of('hr').some(m=>m.bl)?info('График кунлик ўртачани кўрсатади','Соатдан ўқилган кунларда нуқта кунлик ўртача қиймат, қўлда киритилганда охирги ўлчов.','','chart'):''}${btn('Юрак уришини киритиш',{i:'plus',go:'hrentry'})}`},{s:'Соат ёки пульсометрдан',r:['plus','hrentry','Қўшиш']});
 def('hrentry','Юрак уришини киритиш','health','hr',()=>`${fld('Юрак уриши (зарба/дақиқа)','v',T.pre||(APP?'':'72'),{im:'numeric',max:3})}${fld('Сана ва вақт','dtm',ddot(TODAY)+' • '+now())}<div id="err"></div>${info('Соатдан ўқинг','Ақлли соат ёки пульсометр кўрсатган рақамни киритинг, тахминан эмас. Илова баҳо бермайди.')}<div></div>${btn('Сақлаш',{act:'saveHr'})}`);
 def('symptoms','Ҳафталик саволнома','health','health',()=>`<div style="margin-top:-4px">${bar(50)}</div>`+[['dry','Оғиз қуриши'],['thirst','Тез чанқаш'],['tired','Тез чарчаш'],['head','Бош оғриғи']].map(([k,t])=>`<div class="card" style="padding:12px 14px"><b style="font-size:17px">${t}</b><div class="chips" style="margin-top:10px">${['Ҳа','Йўқ','Билмайман'].map(a=>`<button style="flex:${a.length>4?1.6:1}" class="${S.sym[k]===a?'on':''}" aria-pressed="${S.sym[k]===a}" data-act="sym" data-arg="${k}|${a}">${a}</button>`).join('')}</div></div>`).join('')+btn('Кейинги саволлар',{go:'symptoms2',c:'mt'}),{s:'Ташхис эмас • 1/2'});
@@ -3760,6 +3766,7 @@ const A={
  clinicSave(){const n=$('#cn').value.trim(),p=$('#phone').value;if(!n)return fail('Поликлиника номини киритинг','cn');if(!okPh(p))return fail('Рақамни тўлиқ киритинг: +998 74 123 45 67','phone');S.clinic={n,t:p};go('clinic');toast('Сақланди')},
  a11y(k){S.a11y[k]=!S.a11y[k];upd()},a11ySave(){toast('Созламалар сақланди');go('settings')},readScreen(){if(!say($('#body').innerText.slice(0,1500)))toast(NOVOICE)},
  exp(){const d={профиль:S.profile,ўлчовлар:S.metrics,овқат:S.meals,дорилар:S.meds,кўриклар:[...S.kor,...S.visits],стол:S.diet,сув:S.water,машқ:S.ex,қадам:{...S.hist,[TODAY]:{s:S.steps,w:S.walk}},мақсад:S.goal,уйқу:S.sl,режа:S.rp,белгилар:S.dz,саволлар:S.q};sheet('Маълумот экспорти',`<p>Маълумотларингизнинг тўлиқ нусхаси.</p><textarea class="inp notr" id="ex" readonly rows="9" style="height:auto;font:13px monospace;padding:12px">${esc(JSON.stringify(d,null,1))}</textarea>${btns(btn('Нусха олиш',{act:'copy'}),btn('Юбориш',{k:'s',i:'share',act:'expShare'}))}`)},expShare(){shareText($('#ex').value)},copy(){const e=$('#ex');e.select();(navigator.clipboard?navigator.clipboard.writeText(e.value):Promise.reject()).then(()=>toast('Нусха олинди'),()=>toast('Матн белгиланди, Ctrl+C босинг'))},
+ fitProStore(){N.site('https://play.google.com/store/apps/details?id=com.legend.eFitness.app.android')},
  blFind(){blCheck()},blDev(id){blPick(id)},blOn(){N.bleEnable()},blAgain(){blAuto()},blCopy(){(navigator.clipboard?navigator.clipboard.writeText(BL.sv):Promise.reject()).then(()=>toast('Нусха олинди'),()=>shareText(BL.sv))},
  blJoin(){const d=BL.dev;if(!d)return;S.ble={id:d.id,n:d.n};BL.mode='';BL.step='off';blAuto();draw();toast('Соат уланди')},
  blOff(){sheet('Узилсинми?',`<p>Bluetooth орқали ўқилган пульс фақат шу иловада сақланади. Ўчирилса, тиклаб бўлмайди.</p>${btns(btn('Узиш, ёзувлар қолсин',{act:'blDrop',arg:0}),btn('Узиш ва ўчириш',{k:'d',act:'blDrop',arg:1}))}`)},

@@ -179,7 +179,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void sms(String n, String t) { if (n.matches("\\+?[0-9]{3,15}")) open(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + n)).putExtra("sms_body", t)); }
     @JavascriptInterface public void share(String t) { open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)); }
     @JavascriptInterface public void print(String title) { runOnUiThread(() -> ((PrintManager) getSystemService(PRINT_SERVICE)).print(title, web.createPrintDocumentAdapter(title), null)); }
-    @JavascriptInterface public void site(String u) { if (u.equals("https://aistudio.google.com/apikey") || Ver.url(u) || Ver.tg(u)) open(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); }
+    @JavascriptInterface public void site(String u) { if (u.equals("https://play.google.com/store/apps/details?id=com.legend.eFitness.app.android") || u.equals("https://aistudio.google.com/apikey") || Ver.url(u) || Ver.tg(u)) open(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); }
     /* соат: стандарт Bluetooth пульс хизмати */
     @JavascriptInterface public boolean bleOk() { return getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE); }
     @JavascriptInterface public void bleReady(int n, boolean ask) { runOnUiThread(() -> ble(n, ask)); }

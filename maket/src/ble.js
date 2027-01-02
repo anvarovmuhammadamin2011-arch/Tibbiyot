@@ -1,8 +1,8 @@
 /* ---- соатдан пульс (Bluetooth Heart Rate). Фақат APK'да: уланиш Heart.java'да, ҳолат ва сақлаш шу ерда.
    Фақат илова очиқ турганда ўқилади. Соат манзили билан танилади, номи билан эмас: ёндаги бир хил бегона соат ёзилмасин. */
 const hasBle=()=>APP&&!!N.bleOk&&N.bleOk();
-const BL={n:0,mode:'',step:'off',bpm:null,devs:new Map(),dev:null,sv:'',buf:{},fails:0,scanned:false,hunt:false,ts:[]};
-const BT={scan:15e3,open:25e3,hunt:15e3,wait:6e4,stale:15e3,save:3e4,retry:3e4};
+const BL={n:0,mode:'',step:'off',bpm:null,devs:new Map(),dev:null,sv:'',fit:false,buf:{},fails:0,scanned:false,hunt:false,ts:[]};
+const BT={scan:15e3,open:25e3,hunt:15e3,wait:1e5,stale:15e3,save:3e4,retry:3e4};
 const blLater=(ms,f)=>{const n=BL.n;BL.ts.push(setTimeout(()=>{if(n===BL.n)f()},ms))};
 function blSet(s){BL.step=s;if(cur==='ble'||cur==='hr'||cur==='health')draw(1)}
 /* кун хулосаси: a энг кам, b энг кўп, s йиғинди, n сони, l охиргиси */
@@ -27,7 +27,7 @@ function blLive(v){blAdd(v);BL.fails=0;const f=BL.step!=='live';BL.bpm=v;clearTi
 
 /* текширув */
 function blCheck(){blStop();BL.mode='check';BL.devs.clear();BL.dev=null;BL.sv='';BL.scanned=false;blSet('ask');N.bleReady(BL.n,true)}
-function blPick(id){const d=BL.devs.get(id);if(!d)return;blStop();BL.dev=d;blSet('connect');blLater(BT.open,()=>blEnd('fail'));N.bleOpen(BL.n,id)}
+function blPick(id){const d=BL.devs.get(id);if(!d)return;blStop();BL.sv='';BL.dev=d;blSet('connect');blLater(BT.open,()=>blEnd('fail'));N.bleOpen(BL.n,id)}
 const blEnd=s=>{blStop();blSet(s)};
 function blLeave(){if(BL.mode!=='check')return;blStop();BL.mode='';BL.step='off';blAuto()}
 function blPause(){if(BL.mode==='link'){blStop();BL.step='off'}else if(BL.mode==='check'&&!['ask','off'].includes(BL.step)){blStop();BL.step='idle'}else blFlush()}
@@ -36,7 +36,8 @@ function blResume(){if(BL.mode==='check'){if(BL.step==='off')blCheck()}else blAu
 window.onBle=(n,e,a,b,c)=>{if(n!==BL.n)return;const chk=BL.mode==='check';
   if(e==='ready'){if(!chk)return a==='ok'?blGo():blAway('blocked');if(a!=='ok')return blEnd(a);blSet('scan');blLater(BT.scan,()=>{blStop();BL.scanned=true;blSet('idle')});return N.bleScan(BL.n)}
   if(e==='dev'){if(chk){if(!BL.devs.has(a)){BL.devs.set(a,{id:a,n:b,c});blSet(BL.step)}}else if(BL.hunt&&a===S.ble?.id){blStop();blGo()}return}
+  if(e==='profile'){if(chk)BL.sv=a;return}
   if(e==='no'){if(!chk)return blAway('away');BL.sv=a;return blEnd('no')}
-  if(e==='wait'){BL.ts.forEach(clearTimeout);BL.ts=[];blSet('wait');if(chk)blLater(BT.wait,()=>blEnd('silent'));return}
+  if(e==='wait'){BL.fit=a==='fit';BL.ts.forEach(clearTimeout);BL.ts=[];blSet('wait');if(chk)blLater(BT.wait,()=>blEnd('silent'));return}
   if(e==='hr'){const v=+a;if(!Number.isInteger(v)||v<30||v>250)return;if(!chk)return blLive(v);BL.ts.forEach(clearTimeout);BL.ts=[];BL.bpm=v;return BL.step==='yes'?paint():blSet('yes')}
   if(e==='end'){if(chk)return blEnd(['yes','wait'].includes(BL.step)?'lost':'fail');['wait','live'].includes(BL.step)?blAway('away'):blMiss()}};

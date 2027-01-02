@@ -237,3 +237,10 @@ Egasi backendni to'xtatib turib, serversiz bosiladigan maket so'radi. Admin va s
 - 20 sabzavotning har birida o'z fotosi bor (9 tasi yangi, Wikimedia Commons): sabzavotlar, mavsumiy mahsulotlar va «Уйда нима бор?» sahifalarida.
 - **Dori bosh sahifada:** AI tugmasidan keyin birinchi turadi. Vaqti kelgan dori «Ичдим» tugmasi bilan shu yerda belgilanadi, keyingisi vaqti bilan ko'rinadi. Dori kiritilmagan bo'lsa, qo'shish taklif qilinadi.
 - **Tayyor sog'lom ovqat** (`pp`): hamkor oshxonalar ro'yxati. Admin sahifasidagi «Oshxonalar» bo'limidan qo'shiladi (nomi, matni, hududi, telefon, Telegram). Buyurtma va to'lov oshxona bilan bevosita, ilova foydalanuvchi ma'lumotini bermaydi. Hozir ro'yxat bo'sh, shartnoma yo'q. Admin saqlashi uchun Vercel Blob va `ADMIN_PASSWORD` kerak.
+
+## 2027-01-02: APK 2.16–2.17, FitPro2 braslet
+
+- Foydalanuvchi FitPro2 ilovasi bilan ishlaydigan ekransiz braslet oldi. Brasletning qaysi Bluetooth xizmatlari borligi hali noma'lum.
+- «Соатни улаш» endi ikki yo'lni biladi: standart puls xizmati (0x180D) va FitPro kanali (`FitPro.java`, paketlar Gadgetbridge hujjatidan). FitPro'da o'lchashni ilova o'zi har 45 soniyada boshlaydi, 10 daqiqadan eski o'lchovlar yozilmaydi.
+- Ulangandan keyin xizmatlar ro'yxatini nusxalash mumkin: unda faqat xizmat kodlari va paket turlari bor, puls va manzil yo'q.
+- Qadam va uyqu brasletdan o'qilmaydi. Haqiqiy brasletda sinalmagan, paket o'qilishi hujjatdagi haqiqiy namuna bilan tekshirilgan (`FitProTest`).

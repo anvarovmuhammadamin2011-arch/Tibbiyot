@@ -15,8 +15,8 @@ if(html.includes('fonts.googleapis'))throw Error('ташқи ҳавола қол
 // aapt2 Windows'да ички папкани «assets/img\\x» деб ёзади ва телефон расмни тополмайди, шунинг учун расмлар jar билан қўшилади
 const P=path.join(B,'pics');fs.cpSync(path.join(R,'maket/img'),path.join(P,'assets/img'),{recursive:true});
 // қадам ва уйқу ҳисоби синови
-run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog','Ver','HrPacket','When'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
-for(const c of['StepLogTest','SleepLogTest','VerTest','HrPacketTest','WhenTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
+run(J('javac'),['-encoding','UTF-8','-d',path.join(B,'test'),...['StepLog','SleepLog','Ver','HrPacket','FitPro','When'].flatMap(c=>[path.join(D,`src/uz/soglom/hayot/${c}.java`),path.join(D,`test/${c}Test.java`)])]);
+for(const c of['StepLogTest','SleepLogTest','VerTest','HrPacketTest','FitProTest','WhenTest'])run(J('java'),['-cp',path.join(B,'test'),'uz.soglom.hayot.'+c]);
 run(T('aapt2'),['compile','--dir',path.join(D,'res'),'-o',path.join(B,'res.zip')]);
 run(T('aapt2'),['link','-I',jar,'--manifest',path.join(D,'AndroidManifest.xml'),'-A',path.join(B,'assets'),'--java',path.join(B,'gen'),'-o',path.join(B,'base.apk'),path.join(B,'res.zip')]);
 run(J('javac'),['-encoding','UTF-8','-Xlint:-options','-source','11','-target','11','-classpath',jar,'-d',path.join(B,'cls'),...files(path.join(D,'src'),'.java'),...files(path.join(B,'gen'),'.java')]);
